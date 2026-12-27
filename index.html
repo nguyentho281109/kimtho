@@ -1797,7 +1797,6 @@ body.account-view footer{
 </div>
 
 <script>
-// Cấu hình Discord OAuth2 (nếu có Discord App Client ID, điền vào đây để chuyển hướng OAuth thật)
 const DISCORD_CONFIG = {
   clientId: '',
   redirectUri: window.location.origin + window.location.pathname
@@ -2210,7 +2209,6 @@ accLogoutBtn.addEventListener('click', () => {
   accLoginMsg.textContent = 'Đã đăng xuất.';
 });
 
-// Tự bắt access_token từ Discord OAuth2 nếu quay lại từ discord.com
 if(window.location.hash && window.location.hash.includes('access_token=')){
   const params = new URLSearchParams(window.location.hash.slice(1));
   const token = params.get('access_token');
