@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<title>Minh Hiếu </title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
+:root{
+  --bg:#f4f5f7;
+  --panel:#ffffff;
+  --line:#dfe3e8;
+  --white:#111214;
+  --muted:#5b6068;
+  --accent:#26292e;
+  --hero-bg:#09090b;
+  --on-dark:#f6f6f8;
+  --on-dark-muted:#a4a8b2;
+  --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-flow: cubic-bezier(0.25, 1, 0.5, 1);
+  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+  --font-body: 'Be Vietnam Pro', sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:0;overscroll-behavior-y:none}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+#grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.065;background-image:radial-gradient(#666 0.65px,transparent .65px);background-size:19px 19px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
+
+.cursor-wave{
+  position:fixed;
+  width:56px;
+  height:56px;
+  border:1px solid rgba(240,238,230,.24);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:20;
+  transform:translate3d(-50%,-50%,0) scale(0.08);
+  animation:wave 1.85s var(--ease-smooth) forwards;
+  will-change:transform,opacity;
+}
+@keyframes wave{
+  0%{transform:translate3d(-50%,-50%,0) scale(0.08);opacity:.34}
+  100%{transform:translate3d(-50%,-50%,0) scale(1.22);opacity:0}
+}
+
+.click-burst{
+  position:fixed;
+  width:0;
+  height:0;
+  pointer-events:none;
+  z-index:35;
+  --ink: 245, 245, 247;
+}
+.click-burst.on-light{
+  --ink: 17, 18, 20;
+}
+
+.click-burst .click-core{
+  position:absolute;
+  width:10px;
+  height:10px;
+  margin:-5px 0 0 -5px;
+  border-radius:999px;
+  background:rgba(var(--ink), 0.72);
+  box-shadow:0 0 18px rgba(var(--ink), 0.35);
+  transform:scale(0.3);
+  animation:clickCoreOut 0.55s var(--ease-smooth) forwards;
+  will-change:transform,opacity;
+}
+
+.click-burst .click-ring{
+  position:absolute;
+  width:24px;
+  height:24px;
+  margin:-12px 0 0 -12px;
+  border-radius:999px;
+  border:1.5px solid rgba(var(--ink), 0.58);
+  background:radial-gradient(circle, rgba(var(--ink), 0.11) 0%, rgba(var(--ink), 0) 72%);
+  transform:scale(0.18);
+  animation:clickRingOut var(--dur, 0.85s) var(--ease-smooth) var(--delay, 0s) forwards;
+  will-change:transform,opacity;
+}
+
+.click-burst .click-ring.outer{
+  border-width:1px;
+  border-style:dashed;
+  background:none;
+}
+
+.click-burst .click-spark{
+  position:absolute;
+  width:5px;
+  height:5px;
+  margin:-2.5px 0 0 -2.5px;
+  border-radius:999px;
+  background:rgba(var(--ink), var(--op, 0.85));
+  box-shadow:0 0 8px rgba(var(--ink), 0.3);
+  transform:translate3d(0, 0, 0) scale(0.4);
+  animation:clickSparkFly var(--dur, 0.8s) var(--ease-smooth) var(--delay, 0s) forwards;
+  will-change:transform,opacity;
+}
+
+@keyframes clickCoreOut{
+  0%{opacity:0.9;transform:scale(0.35)}
+  100%{opacity:0;transform:scale(2.8)}
+}
+
+@keyframes clickRingOut{
+  0%{opacity:0.75;transform:scale(0.18)}
+  65%{opacity:0.32}
+  100%{opacity:0;transform:scale(3.6)}
+}
+
+@keyframes clickSparkFly{
+  0%{
+    opacity:0;
+    transform:translate3d(0, 0, 0) scale(0.4);
+  }
+  22%{
+    opacity:var(--op, 0.85);
+  }
+  100%{
+    opacity:0;
+    transform:translate3d(var(--tx), var(--ty), 0) scale(0.15);
+  }
+}
+
+.reveal{
+  opacity:0;
+  transform:translate3d(0, 28px, 0);
+  transition:opacity 1.25s var(--ease-smooth), transform 1.25s var(--ease-smooth);
+  will-change:opacity,transform;
+}
+.reveal.in-view{
+  opacity:1;
+  transform:translate3d(0, 0, 0);
+}
+
+@keyframes leftToRightSweep {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@keyframes heroSheenSweep {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  20% { opacity: 1; }
+  65% { opacity: 0.7; }
+  100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes statusPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; box-shadow: 0 0 0 0 rgba(255,255,255,0.45); }
+  50% { transform: scale(1.25); opacity: 0.65; box-shadow: 0 0 0 6px rgba(255,255,255,0); }
+}
+
+/* Thanh điều hướng Dynamic Island — mượt êm trên GPU */
+.top-nav-wrap{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  z-index:40;
+  pointer-events:none;
+  padding-top:0;
+  transition:padding-top 0.65s var(--ease-smooth);
+  will-change:padding-top;
+}
+.top-nav-wrap.scrolled{
+  padding-top:14px;
+}
+
+.top-nav{
+  position:relative;
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:11px 16px 11px 22px;
+  background:#0a0a0c;
+  border:1px solid #23262d;
+  border-top:none;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 10px 28px rgba(0,0,0,.42);
+  color:#f4f3ef;
+  transform:translate3d(0,0,0) scale(1);
+  transform-origin:top center;
+  transition:
+    transform 0.65s var(--ease-smooth),
+    border-radius 0.65s var(--ease-smooth),
+    border-color 0.5s var(--ease-smooth),
+    background-color 0.5s var(--ease-smooth),
+    box-shadow 0.65s var(--ease-smooth);
+  will-change:transform,border-radius;
+}
+
+.top-nav-wrap.scrolled .top-nav{
+  transform:translate3d(0,0,0) scale(0.92);
+  background:rgba(12,13,16,.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid #2e323c;
+  border-radius:999px;
+  box-shadow:0 14px 36px rgba(0,0,0,.58);
+}
+
+.top-nav .nav-logo{
+  font-family:var(--font-display);
+  font-size:16.5px;
+  font-weight:800;
+  letter-spacing:-0.025em;
+  color:#f4f3ef;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  transition:transform 0.45s var(--ease-smooth);
+}
+.top-nav .nav-logo span{
+  font-family:var(--font-display);
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  color:#8f949e;
+}
+.top-nav .nav-logo:hover{transform:scale(1.03)}
+.top-nav .nav-logo:active{transform:scale(0.97)}
+
+.top-nav .nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+
+.top-nav .nav-item{
+  font-family:var(--font-body);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:-0.005em;
+  line-height:1.25;
+  padding:6px 13px;
+  border-radius:999px;
+  border:1px solid transparent;
+  background:transparent;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background-color 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth), transform 0.45s var(--ease-smooth);
+}
+.top-nav .nav-item span{
+  display:inline-block;
+  background: linear-gradient(90deg, #989ca4 0%, #989ca4 38%, #ffffff 50%, #989ca4 62%, #989ca4 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: leftToRightSweep 5.5s linear infinite;
+}
+.top-nav .nav-item:hover{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(255,255,255,.09);
+  transform:translate3d(0, -1px, 0);
+}
+.top-nav .nav-item.active{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.22);
+}
+.top-nav .nav-item.active span{
+  font-weight:600;
+}
+.top-nav .nav-item:active{transform:scale(0.96)}
+
+.top-nav .nav-cta{
+  font-family:var(--font-display);
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  background:#f4f3ef;
+  color:#111214;
+  padding:8px 16px;
+  border-radius:999px;
+  white-space:nowrap;
+  box-shadow:0 0 12px rgba(244,243,239,.16);
+  transition:background-color 0.4s var(--ease-smooth), transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
+}
+.top-nav .nav-cta span{
+  background: linear-gradient(90deg, #444444 0%, #444444 35%, #000000 50%, #444444 65%, #444444 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: leftToRightSweep 3.5s linear infinite;
+}
+.top-nav .nav-cta:hover{background:#e2dfd7;transform:scale(1.03);box-shadow:0 4px 18px rgba(244,243,239,.24)}
+.top-nav .nav-cta:active{transform:scale(0.96)}
+
+/* Nút tròn góc phải màn hình — mở giao diện tài khoản */
+.floating-account-btn{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:50px;
+  height:50px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.16);
+  background:#09090b;
+  color:#f4f3ef;
+  font-family:var(--font-display);
+  font-size:13px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:45;
+  box-shadow:0 12px 28px rgba(10,10,12,0.28);
+  transition:transform 0.35s var(--ease-smooth), background-color 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+}
+.floating-account-btn:hover{
+  transform:translate3d(0, -3px, 0) scale(1.05);
+  background:#15171c;
+  border-color:rgba(255,255,255,0.32);
+  box-shadow:0 16px 34px rgba(10,10,12,0.38);
+}
+.floating-account-btn:active{
+  transform:scale(0.96);
+}
+.floating-account-btn.has-user::after{
+  content:'';
+  position:absolute;
+  top:7px;
+  right:7px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#34d399;
+  box-shadow:0 0 8px rgba(52,211,153,0.8);
+}
+
+/* Khung trang chủ gọn gàng — góc bo tròn mềm mại */
+.home-shell{
+  min-height:90svh;
+  padding:74px 18px 36px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  background:var(--bg);
+  perspective:1200px;
+}
+.home-shell::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(to right, rgba(17,18,20,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17,18,20,0.03) 1px, transparent 1px);
+  background-size:44px 44px;
+  pointer-events:none;
+  z-index:0;
+}
+
+.hero-header-row{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.brand-tab{
+  height:42px;
+  padding:0 20px 0 16px;
+  background:var(--hero-bg);
+  color:var(--on-dark);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-display);
+  font-size:16.5px;
+  font-weight:700;
+  letter-spacing:-0.025em;
+  border-radius:999px;
+  box-shadow:0 6px 18px rgba(10,10,12,0.12);
+  transition:transform 0.45s var(--ease-smooth), background-color 0.35s var(--ease-smooth);
+}
+.brand-tab:hover{transform:translate3d(0, -1px, 0);background:#141519}
+.brand-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#ffffff;
+  box-shadow:0 0 8px rgba(255,255,255,0.75);
+  animation: statusPulse 2.8s var(--ease-smooth) infinite;
+}
+
+.hero-box{
+  position:relative;
+  z-index:2;
+  flex:1;
+  min-height:420px;
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 40%, rgba(255,255,255,0.11), transparent 72%),
+    radial-gradient(circle at 16% 88%, rgba(255,255,255,0.05), transparent 50%),
+    radial-gradient(circle at 86% 18%, rgba(255,255,255,0.045), transparent 48%),
+    var(--hero-bg);
+  color:var(--on-dark);
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,0.09);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:54px 24px;
+  overflow:hidden;
+  box-shadow:0 22px 52px rgba(10,10,12,0.13);
+  transform-style:preserve-3d;
+  transition:border-color 0.45s var(--ease-smooth), box-shadow 0.55s var(--ease-smooth);
+  will-change:transform;
+}
+.hero-box:hover{
+  border-color:rgba(255,255,255,0.18);
+  box-shadow:0 28px 64px rgba(10,10,12,0.2);
+}
+
+/* Vệt sáng quét chéo tinh tế bên trong khung hero */
+.hero-box::after{
+  content:'';
+  position:absolute;
+  top:-20%;
+  bottom:-20%;
+  left:0;
+  width:42%;
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.035) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  pointer-events:none;
+  animation: heroSheenSweep 9s var(--ease-smooth) infinite;
+}
+
+.hero-badge{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:#d2d5dc;
+  margin-bottom:18px;
+  opacity:0;
+  transform:translate3d(0, 16px, 0);
+  animation:fadeUp 1.05s var(--ease-smooth) 0.06s forwards;
+}
+.hero-badge-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#f4f3ef;
+  animation: statusPulse 2.4s var(--ease-smooth) infinite;
+}
+
+.hero-title{
+  position:relative;
+  margin:0;
+  max-width:780px;
+  font-family:var(--font-display);
+  font-size:clamp(34px, 5.2vw, 66px);
+  font-weight:700;
+  line-height:1.06;
+  letter-spacing:-0.03em;
+  color:var(--on-dark);
+  opacity:0;
+  transform:translate3d(0, 20px, 0);
+  animation:fadeUp 1.15s var(--ease-smooth) 0.18s forwards;
+}
+
+.hero-sub{
+  position:relative;
+  margin:16px 0 0;
+  max-width:520px;
+  font-size:clamp(13.5px, 1.2vw, 15px);
+  font-weight:400;
+  line-height:1.65;
+  color:var(--on-dark-muted);
+  opacity:0;
+  transform:translate3d(0, 18px, 0);
+  animation:fadeUp 1.15s var(--ease-smooth) 0.3s forwards;
+}
+
+.hero-meta-bar{
+  position:relative;
+  margin-top:28px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  flex-wrap:wrap;
+  font-size:11.5px;
+  color:#8f949e;
+  opacity:0;
+  transform:translate3d(0, 12px, 0);
+  animation:fadeUp 1.1s var(--ease-smooth) 0.42s forwards;
+}
+.hero-meta-bar span{
+  transition:color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+}
+.hero-meta-bar span:not(:first-child):not(:last-child){
+  pointer-events:none;
+}
+.hero-meta-bar span strong{
+  color:#e5e7eb;
+  font-weight:600;
+  transition:color 0.35s var(--ease-smooth);
+}
+.hero-meta-bar span:hover strong{
+  color:#ffffff;
+}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translate3d(0, 0, 0)}
+}
+
+.hero-actions{
+  position:relative;
+  z-index:2;
+  margin-top:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  opacity:0;
+  transform:translate3d(0, 16px, 0);
+  animation:fadeUp 1.05s var(--ease-smooth) 0.52s forwards;
+}
+
+.btn-light{
+  position:relative;
+  overflow:hidden;
+  background:#ffffff;
+  color:#111214;
+  border:1px solid #dfe3e9;
+  padding:10px 24px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(17,18,20,0.07);
+  transition:transform 0.45s var(--ease-smooth), background-color 0.35s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
+}
+.btn-light::after{
+  content:'';
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-75%;
+  width:50%;
+  background:linear-gradient(90deg, transparent, rgba(17,18,20,0.08), transparent);
+  transform:skewX(-20deg);
+  transition:left 0.65s var(--ease-smooth);
+}
+.btn-light:hover::after{left:130%}
+.btn-light:hover{
+  background:#f7f8fa;
+  transform:translate3d(0, -2px, 0);
+  box-shadow:0 14px 26px rgba(17,18,20,0.12);
+}
+.btn-light:active{transform:translate3d(0, 0, 0) scale(0.98)}
+
+.btn-dark{
+  position:relative;
+  overflow:hidden;
+  background:#111215;
+  color:#f6f6f8;
+  border:1px solid #262930;
+  padding:10px 24px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(10,10,12,0.14);
+  transition:transform 0.45s var(--ease-smooth), background-color 0.35s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
+}
+.btn-dark::after{
+  content:'';
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-75%;
+  width:50%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+  transform:skewX(-20deg);
+  transition:left 0.65s var(--ease-smooth);
+}
+.btn-dark:hover::after{left:130%}
+.btn-dark:hover{
+  background:#1c1e24;
+  transform:translate3d(0, -2px, 0);
+  box-shadow:0 14px 28px rgba(10,10,12,0.22);
+}
+.btn-dark:active{transform:translate3d(0, 0, 0) scale(0.98)}
+
+/* Các section bên dưới */
+section{
+  position:relative;
+  padding:120px max(7vw,24px);
+  scroll-margin-top:0;
+}
+
+.section-seam{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  pointer-events:none;
+  z-index:4;
+}
+
+.eyebrow{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--muted);margin-bottom:20px}
+
+.sweep-text {
+  background: linear-gradient(90deg, #3a3e45 0%, #3a3e45 35%, #111214 50%, #3a3e45 65%, #3a3e45 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: leftToRightSweep 5s linear infinite;
+}
+
+.sweep-text-subtle {
+  background: linear-gradient(90deg, #6c7078 0%, #6c7078 35%, #25282e 50%, #6c7078 65%, #6c7078 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: leftToRightSweep 5s linear infinite;
+}
+
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px}
+.section-head h2{font-family:var(--font-display);font-size:clamp(40px,5.5vw,78px);letter-spacing:-.035em;line-height:1.02;margin:0;font-weight:700}
+.section-head p{max-width:230px;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 5px}
+
+.work{
+  padding-top:80px;
+  padding-bottom:145px;
+  background:#f4f5f7;
+  color:#111214;
+}
+.work .section-seam{
+  height:48px;
+  background:#050505;
+  clip-path:polygon(0 100%, 0 28px, 11% 28px, 13% 10px, 27% 10px, 29% 0, 100% 0, 100% 100%);
+}
+
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.project{
+  display:block;
+  border:1px solid #dfe3e8;
+  border-radius:20px;
+  overflow:hidden;
+  background:#ffffff;
+  color:#111214;
+  transition:transform 0.85s var(--ease-smooth), border-color 0.55s var(--ease-smooth), box-shadow 0.85s var(--ease-smooth);
+  will-change:transform;
+}
+.project:hover{transform:translate3d(0, -8px, 0) scale(1.008);border-color:#b8bec8;box-shadow:0 22px 44px rgba(15,23,42,.08)}
+.project:active{transform:translate3d(0, -3px, 0) scale(0.992)}
+.project-top{padding:26px 28px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.project-title{font-family:var(--font-display);font-size:19.5px;font-weight:700;letter-spacing:-.025em}
+.project-desc{font-size:12.5px;color:#5b6068;margin-top:8px;line-height:1.65}
+.project-arrow{
+  width:38px;
+  height:38px;
+  border:1px solid #d4d8df;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  flex-shrink:0;
+  color:#111214;
+  transition:transform 0.75s var(--ease-smooth), background-color 0.45s var(--ease-smooth), color 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth);
+}
+.project:hover .project-arrow{background:#111214;color:#ffffff;border-color:#111214;transform:rotate(45deg) scale(1.06)}
+.project-image{height:clamp(220px,31vw,420px);overflow:hidden;background:#f1f3f5}
+.project-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:grayscale(.25);
+  transition:transform 1.5s var(--ease-smooth), filter 1.25s var(--ease-smooth);
+  will-change:transform,filter;
+}
+.project:hover img{transform:scale(1.05);filter:grayscale(0)}
+.project-bottom{padding:18px 28px;color:#5b6068;font-size:11.5px;font-weight:500;letter-spacing:.015em;border-top:1px solid #eef0f3}
+
+.services{
+  padding-top:130px;
+  padding-bottom:150px;
+  background:#050505;
+  color:#f4f3ef;
+  overflow:hidden;
+  --panel:#0d0e11;
+  --line:#24272d;
+  --white:#f4f3ef;
+  --muted:#9a9ea6;
+  --accent:#d4d7dd;
+}
+.services .section-seam{
+  height:42px;
+  background:#ffffff;
+  clip-path:polygon(0 0, 76% 0, 79% 24px, 100% 24px, 100% 100%, 0 100%);
+}
+
+.services .sweep-text {
+  background: linear-gradient(90deg, #92969e 0%, #92969e 35%, #ffffff 50%, #92969e 65%, #92969e 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.services .sweep-text-subtle {
+  background: linear-gradient(90deg, #6e727a 0%, #6e727a 35%, #e5e7eb 50%, #6e727a 65%, #6e727a 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.flow-canvas{
+  position:relative;
+  max-width:1180px;
+  margin:0 auto;
+  padding:10px 0 30px;
+}
+
+.flow-svg-layer{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+.flow-wire-bg{
+  fill:none;
+  stroke:rgba(244,243,239,.14);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.flow-wire-draw{
+  fill:none;
+  stroke:#f4f3ef;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:stroke-dashoffset 0.25s var(--ease-flow);
+}
+
+.flow-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  grid-template-rows:auto auto;
+  column-gap:56px;
+  row-gap:64px;
+  align-items:start;
+}
+
+.flow-card{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:32px 34px;
+  box-shadow:0 16px 42px rgba(0,0,0,.5);
+  will-change:transform,opacity;
+  opacity:0;
+  transform:translate3d(0, 30px, 0) scale(0.988);
+  transition:
+    opacity 1.05s var(--ease-smooth),
+    transform 1.05s var(--ease-smooth),
+    border-color 0.5s var(--ease-smooth);
+}
+.flow-card.is-visible{
+  opacity:1;
+  transform:translate3d(0, 0, 0) scale(1);
+}
+
+.flow-card-main{
+  grid-column:1 / 2;
+  grid-row:1 / 2;
+  padding-top:36px;
+}
+.flow-corner-badge{
+  position:absolute;
+  top:20px;
+  right:20px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(244,243,239,.05);
+  border:1px solid var(--line);
+  font-family:var(--font-display);
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+}
+.flow-card-main h3{
+  font-family:var(--font-display);
+  font-size:clamp(30px,3.2vw,44px);
+  font-weight:700;
+  letter-spacing:-.03em;
+  margin:0 0 12px;
+  padding-right:72px;
+}
+.flow-card-main p{
+  font-size:14px;
+  line-height:1.78;
+  color:var(--muted);
+  margin:0 0 26px;
+  max-width:380px;
+}
+.flow-cta-pill{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 24px;
+  border-radius:999px;
+  background:#f4f3ef;
+  color:#0f1012;
+  font-family:var(--font-body);
+  font-size:14px;
+  font-weight:600;
+  border:0;
+  cursor:pointer;
+  transition:transform 0.5s var(--ease-smooth), background-color 0.4s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+}
+.flow-cta-pill:hover{transform:translate3d(0, -2px, 0);background:#e2dfd7;box-shadow:0 10px 24px rgba(244,243,239,.14)}
+
+.flow-card-preview{
+  grid-column:1 / 2;
+  grid-row:2 / 3;
+  max-width:390px;
+  margin-left:auto;
+  margin-right:auto;
+  background:#090a0c;
+  color:#f4f3ef;
+  border:1px solid #22252b;
+  border-radius:24px;
+  padding:22px 24px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+.flow-preview-top{
+  font-size:11.5px;
+  font-weight:600;
+  color:#b6bac2;
+  margin-bottom:16px;
+}
+.flow-preview-row{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.flow-preview-logo{
+  font-family:var(--font-display);
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  color:#ffffff;
+  padding:14px 13px;
+  border-radius:16px;
+  background:#121418;
+  border:1px solid #23262d;
+  flex-shrink:0;
+}
+.flow-preview-meta strong{
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  color:#ffffff;
+  margin-bottom:4px;
+}
+.flow-preview-meta span{
+  display:block;
+  font-size:11.5px;
+  color:#9ca3af;
+  line-height:1.5;
+}
+.flow-preview-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  font-size:11.5px;
+  font-weight:600;
+  color:#34d399;
+}
+.flow-preview-status::before{
+  content:'';
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#34d399;
+  animation:nodePulse 2.4s var(--ease-smooth) infinite;
+}
+
+.flow-card-steps{
+  grid-column:2 / 3;
+  grid-row:2 / 3;
+  margin-top:-26px;
+}
+.flow-tabs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:22px;
+  flex-wrap:wrap;
+}
+.flow-tab-btn{
+  padding:9px 18px;
+  border-radius:999px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:var(--font-body);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background-color 0.45s var(--ease-smooth), color 0.45s var(--ease-smooth), transform 0.4s var(--ease-smooth);
+}
+.flow-tab-btn:hover{transform:translate3d(0, -1px, 0)}
+.flow-tab-btn.active{
+  background:#f4f3ef;
+  color:#0f1012;
+}
+
+.flow-panel{display:none}
+.flow-panel.active{display:block;animation:panelFade 0.6s var(--ease-smooth)}
+@keyframes panelFade{
+  from{opacity:0;transform:translate3d(0, 10px, 0)}
+  to{opacity:1;transform:translate3d(0, 0, 0)}
+}
+
+.flow-step-item{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  margin-bottom:18px;
+}
+.flow-step-item:last-child{margin-bottom:0}
+.flow-step-num{
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:rgba(244,243,239,.1);
+  color:var(--white);
+  font-family:var(--font-display);
+  font-size:11.5px;
+  font-weight:700;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  margin-top:2px;
+}
+.flow-step-content p{
+  margin:0;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.65;
+  color:var(--white);
+}
+.flow-step-content small{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:3px;
+  line-height:1.6;
+}
+.flow-inline-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+  padding:10px 18px;
+  border-radius:999px;
+  background:#f4f3ef;
+  color:#0f1012;
+  font-family:var(--font-body);
+  font-size:12px;
+  font-weight:600;
+  transition:transform 0.45s var(--ease-smooth), background-color 0.35s var(--ease-smooth);
+}
+.flow-inline-btn:hover{transform:translate3d(0, -2px, 0);background:#e2dfd7}
+
+@keyframes nodePulse{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.32);opacity:.65}
+}
+
+.tools-diagram{
+  margin-top:52px;
+  padding:32px;
+  border-radius:26px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  position:relative;
+  overflow:hidden;
+}
+.tools-diagram-top{
+  display:grid;
+  grid-template-columns:1.1fr 1.9fr;
+  gap:28px;
+  align-items:center;
+}
+.tools-hub{
+  padding:22px 24px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:rgba(244,243,239,.03);
+}
+.tools-hub h3{
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.025em;
+  margin:0 0 10px;
+}
+.tools-hub p{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.8;
+  margin:0;
+}
+.tools-branches{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:18px;
+}
+.branch-card{
+  padding:20px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:#050505;
+  opacity:0;
+  transform:translate3d(0, 18px, 0);
+  transition:opacity 0.95s var(--ease-smooth), transform 0.95s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+}
+.branch-card.is-visible{
+  opacity:1;
+  transform:translate3d(0, 0, 0);
+}
+.branch-card:nth-child(2){transition-delay:0.14s}
+.branch-card:nth-child(3){transition-delay:0.28s}
+.branch-card:hover{border-color:#5c6370;transform:translate3d(0, -3px, 0)}
+.branch-card ul{list-style:none;padding:0;margin:12px 0 0}
+.branch-card li{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:2.2;
+  padding-left:14px;
+  position:relative;
+}
+.branch-card li::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:50%;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  transform:translateY(-50%);
+  background:var(--accent);
+}
+
+.faq{
+  background:#ffffff;
+  padding-bottom:145px;
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:8vw;
+}
+.faq .section-seam{
+  height:36px;
+  background:#f8f9fa;
+  clip-path:polygon(0 0, 32% 0, 35% 18px, 52% 18px, 55% 0, 100% 0, 100% 100%, 0 100%);
+}
+.faq h2{font-family:var(--font-display);font-size:clamp(40px,4.8vw,68px);letter-spacing:-.035em;line-height:1.04;margin:0;font-weight:700}
+.faq-intro{color:var(--muted);font-size:13.5px;margin-top:25px;line-height:1.8}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;padding:26px 0;background:none;border:0;color:var(--white);font-family:var(--font-body);font-weight:500;display:flex;justify-content:space-between;align-items:center;text-align:left;cursor:pointer;font-size:14.5px;transition:color 0.45s var(--ease-smooth), padding-left 0.6s var(--ease-smooth)}
+.faq-q:hover{padding-left:6px}
+.faq-q b{font-size:20px;font-weight:400;color:var(--muted);transition:transform 0.7s var(--ease-smooth), color 0.45s var(--ease-smooth)}
+.faq-a{
+  display:grid;
+  grid-template-rows:0fr;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.85;
+  transition:grid-template-rows 0.75s var(--ease-smooth), padding 0.75s var(--ease-smooth), opacity 0.6s var(--ease-smooth);
+  opacity:0;
+}
+.faq-a > div{overflow:hidden}
+.faq-item.open .faq-a{
+  grid-template-rows:1fr;
+  padding:0 30px 24px 6px;
+  opacity:1;
+}
+.faq-item.open .faq-q b{transform:rotate(45deg);color:var(--white)}
+
+.contact{
+  background:#f8f9fa;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8vw;
+  padding-top:140px;
+  padding-bottom:160px;
+}
+.contact .section-seam{
+  height:32px;
+  background:#ffffff;
+  clip-path:polygon(0 16px, 84% 16px, 87% 0, 100% 0, 100% 100%, 0 100%);
+}
+.contact h2{font-family:var(--font-display);font-size:clamp(48px,6.2vw,92px);letter-spacing:-.035em;line-height:.98;margin:0;font-weight:700}
+.contact-copy{font-size:13.5px;color:var(--muted);line-height:1.9;margin-top:30px;max-width:340px}
+.contact-links{border-top:1px solid var(--line)}
+.contact-link{display:block;padding:26px 0;border-bottom:1px solid var(--line);transition:transform 0.75s var(--ease-smooth), border-color 0.45s var(--ease-smooth), padding-left 0.6s var(--ease-smooth)}
+.contact-link:hover{transform:translate3d(10px, 0, 0);border-color:#9aa1ac;padding-left:6px}
+.contact-link:active{transform:translate3d(6px, 0, 0) scale(0.99)}
+.contact-link small{display:block;color:var(--muted);font-size:11.5px;font-weight:500;margin-bottom:8px;letter-spacing:.03em}
+.contact-link strong{font-family:var(--font-display);font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.02em}
+
+footer{background:#ffffff;border-top:1px solid var(--line);padding:55px max(7vw,24px) 45px;display:flex;justify-content:space-between;gap:30px;align-items:flex-end;color:var(--muted);font-size:11.5px}
+footer .footer-brand{font-family:var(--font-display);color:var(--white);font-size:22px;font-weight:700;margin-bottom:16px;letter-spacing:-0.025em}
+footer p{line-height:1.9;margin:0}
+
+/* Giao diện Tài khoản đồng bộ với trang chủ */
+.account-page{
+  display:none;
+  min-height:100svh;
+  padding:88px 18px 48px;
+  position:relative;
+  background:var(--bg);
+}
+.account-page::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(to right, rgba(17,18,20,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17,18,20,0.03) 1px, transparent 1px);
+  background-size:44px 44px;
+  pointer-events:none;
+  z-index:0;
+}
+body.account-view .account-page{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+body.account-view .home-shell,
+body.account-view section,
+body.account-view footer{
+  display:none;
+}
+
+.account-shell{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:450px;
+}
+.account-top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  margin-bottom:10px;
+}
+.account-brand-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:40px;
+  padding:0 18px;
+  background:var(--hero-bg);
+  color:var(--on-dark);
+  border:0;
+  border-radius:999px;
+  font-family:var(--font-display);
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(10,10,12,0.14);
+  transition:transform 0.4s var(--ease-smooth), background-color 0.35s var(--ease-smooth);
+}
+.account-brand-btn span{
+  color:#8f949e;
+  font-weight:700;
+  font-size:13px;
+}
+.account-brand-btn:hover{
+  transform:translate3d(0, -1px, 0);
+  background:#16181d;
+}
+
+.account-card{
+  position:relative;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,255,255,0.11), transparent 72%),
+    var(--hero-bg);
+  color:var(--on-dark);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:26px;
+  padding:32px 28px 28px;
+  box-shadow:0 24px 56px rgba(10,10,12,0.18);
+  overflow:hidden;
+}
+.account-card::after{
+  content:'';
+  position:absolute;
+  top:-20%;
+  bottom:-20%;
+  left:0;
+  width:42%;
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.035) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  pointer-events:none;
+  animation:heroSheenSweep 9s var(--ease-smooth) infinite;
+}
+
+.account-header{
+  text-align:center;
+  margin-bottom:22px;
+}
+.account-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 13px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:#d2d5dc;
+  margin-bottom:12px;
+}
+.account-badge-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#f4f3ef;
+  animation:statusPulse 2.4s var(--ease-smooth) infinite;
+}
+.account-header h1{
+  font-family:var(--font-display);
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 8px;
+}
+.account-header p{
+  font-size:13px;
+  color:var(--on-dark-muted);
+  margin:0;
+  line-height:1.6;
+}
+
+.account-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  padding:5px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid #24272f;
+  margin-bottom:20px;
+}
+.account-tab{
+  padding:9px 14px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--on-dark-muted);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+}
+.account-tab.active{
+  background:#f4f3ef;
+  color:#111214;
+}
+
+.account-form{
+  display:none;
+}
+.account-form.active{
+  display:block;
+  animation:fadeUp 0.45s var(--ease-smooth) forwards;
+}
+
+.acc-group{
+  margin-bottom:14px;
+}
+.acc-group label{
+  display:block;
+  font-size:12px;
+  font-weight:500;
+  color:#d2d5dc;
+  margin-bottom:6px;
+}
+.acc-input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid #24272f;
+  background:#111216;
+  color:var(--on-dark);
+  font-family:var(--font-body);
+  font-size:13.5px;
+  outline:none;
+  transition:border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+}
+.acc-input::placeholder{
+  color:#6c707a;
+}
+.acc-input:focus{
+  border-color:rgba(244,243,239,0.45);
+  box-shadow:0 0 0 3px rgba(244,243,239,0.08);
+}
+
+.acc-submit-btn{
+  width:100%;
+  margin-top:6px;
+  padding:13px 18px;
+  border:0;
+  border-radius:999px;
+  background:#f4f3ef;
+  color:#111214;
+  font-family:var(--font-display);
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform 0.35s var(--ease-smooth), background-color 0.3s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+}
+.acc-submit-btn:hover{
+  background:#e5e3dc;
+  transform:translate3d(0, -1px, 0);
+  box-shadow:0 10px 24px rgba(244,243,239,0.16);
+}
+
+.acc-divider{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:18px 0 14px;
+  font-size:11px;
+  color:#7c818c;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+.acc-divider::before,
+.acc-divider::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:rgba(255,255,255,0.09);
+}
+
+.acc-providers{
+  display:grid;
+  gap:9px;
+}
+.acc-provider-btn{
+  width:100%;
+  padding:11px 16px;
+  border-radius:999px;
+  border:1px solid #262a33;
+  background:#101115;
+  color:#f4f3ef;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:border-color 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+}
+.acc-provider-btn:hover{
+  border-color:rgba(244,243,239,0.34);
+  background:#17191f;
+  transform:translate3d(0, -1px, 0);
+}
+.acc-provider-btn.discord{
+  background:rgba(244,243,239,0.07);
+  border-color:rgba(244,243,239,0.22);
+}
+
+.acc-session-box{
+  margin-top:16px;
+  padding:12px 14px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.09);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  color:#d2d5dc;
+}
+.acc-logout-btn{
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.16);
+  background:transparent;
+  color:#f4f3ef;
+  font-size:11.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.acc-logout-btn:hover{
+  background:rgba(255,255,255,0.1);
+}
+
+.acc-msg{
+  margin-top:14px;
+  min-height:18px;
+  font-size:12.5px;
+  text-align:center;
+  color:#a7f3d0;
+}
+.acc-msg.error{
+  color:#fca5a5;
+}
+
+@media(max-width:960px){
+  .flow-grid{
+    grid-template-columns:1fr;
+    row-gap:28px;
+  }
+  .flow-card-main,.flow-card-preview,.flow-card-steps{
+    grid-column:1 / -1;
+    grid-row:auto;
+    margin-top:0;
+    max-width:100%;
+  }
+  .flow-svg-layer{display:none}
+  .tools-diagram-top,.tools-branches{grid-template-columns:1fr}
+}
+
+@media(max-width:760px){
+  .home-shell{padding:68px 10px 24px;min-height:auto;perspective:none}
+  .brand-tab{padding:0 16px 0 14px;font-size:15.5px;height:38px}
+  .hero-box{
+    min-height:380px;
+    border-radius:20px;
+    padding:40px 18px;
+    transform:none !important;
+  }
+  .hero-meta-bar{gap:10px 16px}
+  section{padding:90px 22px}
+  .section-head{display:block;margin-bottom:35px}.section-head p{margin-top:22px}
+  .work-grid{grid-template-columns:1fr}.project-image{height:260px}
+  .flow-card{padding:24px}
+  .tools-diagram{padding:22px}
+  .faq,.contact{grid-template-columns:1fr;gap:45px}
+  .top-nav{gap:6px;padding:9px 10px 9px 14px;border-radius:0 0 20px 20px}
+  .top-nav-wrap.scrolled{padding-top:10px}
+  .top-nav-wrap.scrolled .top-nav{transform:translate3d(0,0,0) scale(0.95)}
+  .top-nav .nav-item{font-size:11.5px;padding:5px 8px}
+  .top-nav .nav-cta{font-size:11px;padding:7px 11px}
+  .floating-account-btn{right:14px;bottom:14px;width:46px;height:46px;font-size:12px}
+  footer{padding:40px 22px 60px;display:block}footer>div+div{margin-top:25px}
+  .account-page{padding:76px 12px 32px}
+  .account-card{padding:24px 18px 22px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .flow-card,.branch-card{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div id="grain"></div>
+
+<div class="top-nav-wrap" id="topNavWrap">
+ <nav class="top-nav" aria-label="Điều hướng">
+  <a class="nav-logo" href="#home"><span>[J]</span> Minh Hiếu.</a>
+  <div class="nav-links">
+   <a class="nav-item active" href="#home"><span>Trang chủ</span></a>
+   <a class="nav-item" href="#work"><span>Dự án</span></a>
+   <a class="nav-item" href="#services"><span>Dịch vụ</span></a>
+   <button class="nav-item" type="button" id="openAccountBtn"><span>Tài khoản</span></button>
+  </div>
+  <a class="nav-cta" href="#contact"><span>Đặt thiết kế ↗</span></a>
+ </nav>
+</div>
+
+<button class="floating-account-btn" type="button" id="floatingAccountBtn" aria-label="Mở tài khoản" title="Tài khoản">[J]</button>
+
+<div class="home-shell" id="home">
+  <div class="hero-header-row">
+    <a class="brand-tab" href="#home"><span class="brand-dot"></span>minh hieu</a>
+  </div>
+
+  <main class="hero-box">
+    <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>studio thiết kế &amp; giao diện số</div>
+    <h1 class="hero-title">tư duy độc lập,<br>dấu ấn tuyệt đối.</h1>
+    <p class="hero-sub">hệ thống thiết kế đồ họa &amp; website vận hành chỉn chu cho thương hiệu 24/7.</p>
+    <div class="hero-meta-bar">
+      <span><strong>UI / UX</strong> &amp; Web</span>
+      <span>·</span>
+      <span><strong>Nhận diện</strong> Thương hiệu</span>
+      <span>·</span>
+      <span><strong>Bàn giao</strong> Trọn gói</span>
+    </div>
+  </main>
+
+  <div class="hero-actions">
+    <a class="btn-light" href="#contact">Bắt đầu ngay</a>
+    <a class="btn-dark" href="#services">Khám phá</a>
+  </div>
+</div>
+
+<section class="work" id="work">
+ <div class="section-head reveal">
+  <div><div class="eyebrow">DỰ ÁN TIÊU BIỂU</div><h2 class="sweep-text">Ý tưởng thành hình.<br><span class="sweep-text-subtle">Dấu ấn sáng tạo.</span></h2></div>
+  <p>Các dự án thiết kế đồ họa &amp; website thực tế đã bàn giao.</p>
+ </div>
+ <div class="work-grid">
+  <a class="project reveal" href="https://neya.bar/login" target="_blank" rel="noopener noreferrer">
+   <div class="project-top"><div><div class="project-title sweep-text">july. — Web &amp; Visual Identity</div><div class="project-desc">Thiết kế giao diện website doanh nghiệp và hệ thống nhận diện thị giác đồng bộ</div></div><span class="project-arrow">↗</span></div>
+   <div class="project-image"><img src="https://cdn.phototourl.com/anon/2026-11-21-794e4db0-d11d-42f6-9588-2b87ffe96111.jpg" alt="Thiết kế giao diện website và nhận diện thương hiệu"></div>
+   <div class="project-bottom">Thiết kế Website · Nhận diện thương hiệu · july.bar</div>
+  </a>
+  <a class="project reveal" style="transition-delay:0.14s" href="https://felina.lat" target="_blank" rel="noopener noreferrer">
+   <div class="project-top"><div><div class="project-title sweep-text">felina — Digital Art &amp; UI</div><div class="project-desc">Thiết kế đồ họa số hiện đại kết hợp trải nghiệm giao diện người dùng tối giản</div></div><span class="project-arrow">↗</span></div>
+   <div class="project-image"><img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1400&q=85" alt="Thiết kế đồ họa nghệ thuật số"></div>
+   <div class="project-bottom">Đồ họa số · Giao diện UI/UX · felina.lat</div>
+  </a>
+ </div>
+ <div class="section-seam" aria-hidden="true"></div>
+</section>
+
+<section class="services" id="services">
+ <div class="section-head reveal"><div><div class="eyebrow">DỊCH VỤ CUNG CẤP</div><h2 class="sweep-text">Đồ họa &amp;<br><span class="sweep-text-subtle">thiết kế web.</span></h2></div><p>Từ ý tưởng thương hiệu<br>đến sản phẩm số hoàn chỉnh.</p></div>
+
+ <div class="flow-canvas" id="flowCanvas">
+  <svg class="flow-svg-layer" id="flowSvg" viewBox="0 0 1180 620" preserveAspectRatio="none" aria-hidden="true">
+   <path class="flow-wire-bg" d="M 225 312 L 225 352 Q 225 366 239 366 L 239 366 Q 253 366 253 380 L 253 414"></path>
+   <path class="flow-wire-draw" id="wireLeft" d="M 225 312 L 225 352 Q 225 366 239 366 L 239 366 Q 253 366 253 380 L 253 414"></path>
+
+   <path class="flow-wire-bg" d="M 410 312 L 410 336 Q 410 350 424 350 L 580 350 Q 594 350 594 364 L 594 388"></path>
+   <path class="flow-wire-draw" id="wireRight" d="M 410 312 L 410 336 Q 410 350 424 350 L 580 350 Q 594 350 594 364 L 594 388"></path>
+  </svg>
+
+  <div class="flow-grid">
+   <div class="flow-card flow-card-main" data-flow-card="1">
+    <div class="flow-corner-badge">01 /</div>
+    <h3>Thiết kế Website</h3>
+    <p>Từ bố cục wireframe đến giao diện hoàn chỉnh. Kết hợp tư duy thẩm mỹ và kỹ thuật lập trình để tạo ra website mượt mà, ấn tượng trên mọi thiết bị.</p>
+    <a href="#contact" class="flow-cta-pill">
+     <span>Đặt thiết kế</span>
+     <span>↗</span>
+    </a>
+   </div>
+
+   <div class="flow-card flow-card-preview" data-flow-card="2">
+    <div class="flow-preview-top">Minh Hiếu Studio.</div>
+    <div class="flow-preview-row">
+     <div class="flow-preview-logo">[J]</div>
+     <div class="flow-preview-meta">
+      <strong>Thiết kế độc bản</strong>
+      <span>Giao diện hiện đại &amp; chuẩn trải nghiệm ↗</span>
+      <div class="flow-preview-status">Sẵn sàng nhận dự án</div>
+     </div>
+    </div>
+   </div>
+
+   <div class="flow-card flow-card-steps" data-flow-card="3">
+    <div class="flow-tabs" role="tablist">
+     <button class="flow-tab-btn active" type="button" data-tab="web">Thiết kế Website</button>
+     <button class="flow-tab-btn" type="button" data-tab="graphic">Thiết kế Đồ họa</button>
+    </div>
+
+    <div class="flow-panel active" id="panel-web">
+     <div class="flow-step-item">
+      <div class="flow-step-num">1</div>
+      <div class="flow-step-content">
+       <p>Thiết kế UI/UX độc quyền</p>
+       <small>Website tương thích mọi màn hình</small>
+      </div>
+     </div>
+     <div class="flow-step-item">
+      <div class="flow-step-num">2</div>
+      <div class="flow-step-content">
+       <p>Hiệu ứng chuyển động mượt mà</p>
+       <small>Tối ưu tốc độ &amp; hiển thị</small>
+       <a href="#contact" class="flow-inline-btn">Trao đổi dự án ↗</a>
+      </div>
+     </div>
+    </div>
+
+    <div class="flow-panel" id="panel-graphic">
+     <div class="flow-step-item">
+      <div class="flow-step-num">1</div>
+      <div class="flow-step-content">
+       <p>Thiết kế Logo &amp; Nhận diện thương hiệu</p>
+       <small>Hình ảnh sắc nét &amp; mang bản sắc riêng ↗</small>
+      </div>
+     </div>
+     <div class="flow-step-item">
+      <div class="flow-step-num">2</div>
+      <div class="flow-step-content">
+       <p>Poster, Banner &amp; Ấn phẩm truyền thông</p>
+       <small>Đồ họa mạng xã hội · Minh họa số &amp; Bao bì sản phẩm</small>
+       <a href="#contact" class="flow-inline-btn">Nhận báo giá ↗</a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tools-diagram">
+  <div class="tools-diagram-top">
+   <div class="tools-hub">
+    <div class="eyebrow">CÔNG CỤ SÁNG TẠO</div>
+    <h3 class="sweep-text">Phần mềm &amp; Công nghệ.</h3>
+    <p>Lựa chọn công cụ tối ưu cho từng dự án.</p>
+   </div>
+   <div class="tools-branches">
+    <div class="branch-card" data-branch>
+     <div class="eyebrow">THIẾT KẾ ĐỒ HỌA</div>
+     <ul>
+      <li>Adobe Photoshop</li>
+      <li>Adobe Illustrator</li>
+      <li>Adobe After Effects</li>
+      <li>Blender 3D</li>
+     </ul>
+    </div>
+    <div class="branch-card" data-branch>
+     <div class="eyebrow">UI / UX &amp; PROTOTYPE</div>
+     <ul>
+      <li>Figma</li>
+      <li>Framer</li>
+      <li>Adobe XD</li>
+      <li>Webflow</li>
+     </ul>
+    </div>
+    <div class="branch-card" data-branch>
+     <div class="eyebrow">LẬP TRÌNH WEB</div>
+     <ul>
+      <li>HTML5 / CSS3</li>
+      <li>JavaScript / TypeScript</li>
+      <li>React / Next.js</li>
+      <li>Tailwind CSS</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="section-seam" aria-hidden="true"></div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="reveal"><div class="eyebrow">CÂU HỎI THƯỜNG GẶP</div><h2 class="sweep-text">Giải đáp trước khi<br><span class="sweep-text-subtle">bắt đầu dự án.</span></h2><p class="faq-intro">Những thông tin cơ bản về quy trình thiết kế và hợp tác.</p></div>
+ <div class="reveal">
+  <div class="faq-item"><button class="faq-q">Chi phí thiết kế website và đồ họa được tính như thế nào? <b>+</b></button><div class="faq-a"><div>Chi phí phụ thuộc vào hạng mục yêu cầu (thiết kế logo, bộ nhận diện, ấn phẩm hay website trọn gói) và mức độ chi tiết. Hãy chia sẻ nhu cầu để nhận báo giá cụ thể.</div></div></div>
+  <div class="faq-item"><button class="faq-q">Tôi có nhận được file thiết kế gốc và mã nguồn không? <b>+</b></button><div class="faq-a"><div>Có. Sau khi hoàn tất, bạn sẽ được bàn giao đầy đủ file thiết kế gốc (AI, PSD, Figma) cùng toàn bộ mã nguồn website và hướng dẫn sử dụng.</div></div></div>
+  <div class="faq-item"><button class="faq-q">Thời gian hoàn thành một dự án mất bao lâu? <b>+</b></button><div class="faq-a"><div>Các ấn phẩm đồ họa thường hoàn thiện trong 2–5 ngày. Với website thiết kế riêng, thời gian trung bình từ 1–3 tuần tùy theo quy mô tính năng.</div></div></div>
+  <div class="faq-item"><button class="faq-q">Tôi có thể yêu cầu chỉnh sửa mẫu thiết kế không? <b>+</b></button><div class="faq-a"><div>Có. Mỗi dự án đều có các vòng phản hồi và tinh chỉnh chi tiết để đảm bảo sản phẩm cuối cùng đúng với mong muốn của bạn nhất.</div></div></div>
+ </div>
+ <div class="section-seam" aria-hidden="true"></div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="reveal"><div class="eyebrow">BẠN ĐANG CÓ Ý TƯỞNG?</div><h2 class="sweep-text">Cùng nhau<br><span class="sweep-text-subtle">sáng tạo.</span></h2><p class="contact-copy">Hãy cho tôi biết về thương hiệu, phong cách thiết kế bạn mong muốn và thời gian dự kiến ra mắt.<br><br>Bắt đầu từ một ý tưởng. Tôi sẽ hiện thực hóa nó.</p></div>
+ <div class="contact-links reveal">
+  <a class="contact-link" href="mailto:minhhieu0811@gmail.com"><small>Email · Tư vấn &amp; Báo giá dự án</small><strong class="sweep-text">minhhieu0811@gmail.com ↗</strong></a>
+  <a class="contact-link" href="https://discordapp.com/users/1514250166952132628" target="_blank" rel="noopener"><small>Discord · Trao đổi trực tiếp</small><strong class="sweep-text">Discord ↗</strong></a>
+  <a class="contact-link" href="https://zyo.lol/dangtho09" target="_blank" rel="noopener"><small>Hồ sơ cá nhân</small><strong class="sweep-text">Portfolio &amp; Profile ↗</strong></a>
+ </div>
+ <div class="section-seam" aria-hidden="true"></div>
+</section>
+
+<footer><div><div class="footer-brand sweep-text">[J] Minh Hiếu.</div><p>Thiết kế đồ họa mang bản sắc riêng.<br>Website chuẩn thẩm mỹ &amp; trải nghiệm.</p></div><div><p>© 2026 Minh Hiếu. Đã đăng ký bản quyền.</p><p>Thiết kế bằng sự chỉn chu.</p></div></footer>
+
+<div class="account-page" id="accountPage" aria-hidden="true">
+  <div class="account-shell">
+    <div class="account-top-bar">
+      <button class="account-brand-btn" type="button" id="backHomeBtn" title="Về trang chủ"><span>[J]</span> Minh Hiếu.</button>
+    </div>
+
+    <main class="account-card">
+      <div class="account-header">
+        <div class="account-badge"><span class="account-badge-dot" aria-hidden="true"></span>Cổng tài khoản</div>
+        <h1 id="accHeading">Đăng nhập</h1>
+        <p id="accSub">Tạo tài khoản nhanh rồi đăng nhập, hoặc đăng nhập bằng Discord.</p>
+      </div>
+
+      <div class="account-tabs" role="tablist">
+        <button class="account-tab active" type="button" role="tab" aria-selected="true" data-acc-tab="login">Đăng nhập</button>
+        <button class="account-tab" type="button" role="tab" aria-selected="false" data-acc-tab="register">Tạo tài khoản</button>
+      </div>
+
+      <form class="account-form active" id="accLoginForm" novalidate>
+        <div class="acc-group">
+          <label for="accLoginUser">Tên tài khoản</label>
+          <input class="acc-input" id="accLoginUser" type="text" placeholder="Nhập tên tài khoản đã tạo" required>
+        </div>
+        <div class="acc-group">
+          <label for="accLoginPass">Mật khẩu</label>
+          <input class="acc-input" id="accLoginPass" type="password" placeholder="Nhập mật khẩu" required>
+        </div>
+        <button class="acc-submit-btn" type="submit">Đăng nhập</button>
+
+        <div class="acc-divider">Hoặc</div>
+        <div class="acc-providers">
+          <button class="acc-provider-btn discord" type="button" data-discord-login>
+            <span>Đăng nhập với Discord</span>
+            <span>↗</span>
+          </button>
+        </div>
+        <div class="acc-msg" id="accLoginMsg" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="account-form" id="accRegisterForm">
+        <div class="acc-group">
+          <label for="accRegUser">Tên tài khoản</label>
+          <input class="acc-input" id="accRegUser" type="text" placeholder="Đặt tên tài khoản (ví dụ: minhieu)">
+        </div>
+        <div class="acc-group">
+          <label for="accRegPass">Mật khẩu</label>
+          <input class="acc-input" id="accRegPass" type="password" placeholder="Đặt mật khẩu (tối thiểu 4 ký tự)">
+        </div>
+        <button class="acc-submit-btn" type="button" id="accCreateBtn">Tạo tài khoản</button>
+
+        <div class="acc-divider">Hoặc</div>
+        <div class="acc-providers">
+          <button class="acc-provider-btn discord" type="button" data-discord-login>
+            <span>Đăng nhập với Discord</span>
+            <span>↗</span>
+          </button>
+        </div>
+        <div class="acc-msg" id="accRegisterMsg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="acc-session-box" id="accSessionBox" hidden>
+        <span id="accSessionText">Chưa đăng nhập</span>
+        <button class="acc-logout-btn" type="button" id="accLogoutBtn">Đăng xuất</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+// Cấu hình Discord OAuth2 (nếu có Discord App Client ID, điền vào đây để chuyển hướng OAuth thật)
+const DISCORD_CONFIG = {
+  clientId: '',
+  redirectUri: window.location.origin + window.location.pathname
+};
+
+const heroBox = document.querySelector('.hero-box');
+if(heroBox){
+  let tiltRaf = null;
+  let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0;
+
+  function updateHeroTilt(){
+    curRx += (targetRx - curRx) * 0.1;
+    curRy += (targetRy - curRy) * 0.1;
+    if(window.innerWidth > 760){
+      heroBox.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+    } else {
+      heroBox.style.transform = '';
+    }
+    if(Math.abs(targetRx - curRx) > 0.01 || Math.abs(targetRy - curRy) > 0.01){
+      tiltRaf = requestAnimationFrame(updateHeroTilt);
+    } else {
+      curRx = targetRx;
+      curRy = targetRy;
+      if(window.innerWidth > 760){
+        heroBox.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+      }
+      tiltRaf = null;
+    }
+  }
+
+  heroBox.addEventListener('pointermove', e => {
+    if(e.pointerType === 'touch' || window.innerWidth <= 760) return;
+    const rect = heroBox.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) - 0.5;
+    const ny = ((e.clientY - rect.top) / rect.height) - 0.5;
+    targetRy = nx * 7;
+    targetRx = -ny * 5.6;
+    if(!tiltRaf) tiltRaf = requestAnimationFrame(updateHeroTilt);
+  }, {passive:true});
+
+  heroBox.addEventListener('pointerleave', () => {
+    targetRx = 0;
+    targetRy = 0;
+    if(!tiltRaf) tiltRaf = requestAnimationFrame(updateHeroTilt);
+  }, {passive:true});
+}
+
+let lastWave=0;
+window.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch')return;
+ const now=performance.now();
+ if(now-lastWave<150)return;
+ lastWave=now;
+ const wave=document.createElement('span');
+ wave.className='cursor-wave';
+ wave.style.left=e.clientX+'px';
+ wave.style.top=e.clientY+'px';
+ document.body.appendChild(wave);
+ wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+},{passive:true});
+
+function isLightBackgroundAt(x, y){
+ const el = document.elementFromPoint(x, y);
+ if(!el) return false;
+ if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn')) return false;
+ if(el.closest('.home-shell, .work, .faq, .contact, footer, .btn-light, .account-page')) return true;
+ return true;
+}
+
+function createClickBurst(x, y){
+ const burst = document.createElement('div');
+ burst.className = 'click-burst' + (isLightBackgroundAt(x, y) ? ' on-light' : '');
+ burst.style.left = x + 'px';
+ burst.style.top = y + 'px';
+
+ const frag = document.createDocumentFragment();
+
+ const core = document.createElement('span');
+ core.className = 'click-core';
+ frag.appendChild(core);
+
+ const ringMain = document.createElement('span');
+ ringMain.className = 'click-ring';
+ ringMain.style.setProperty('--dur', '0.82s');
+ ringMain.style.setProperty('--delay', '0s');
+ frag.appendChild(ringMain);
+
+ const ringOuter = document.createElement('span');
+ ringOuter.className = 'click-ring outer';
+ ringOuter.style.setProperty('--dur', '1.05s');
+ ringOuter.style.setProperty('--delay', '0.07s');
+ frag.appendChild(ringOuter);
+
+ const count = 10;
+ for(let i = 0; i < count; i++){
+  const spark = document.createElement('span');
+  spark.className = 'click-spark';
+  const angle = (i * 360 / count) + (i % 2 === 0 ? 0 : 12);
+  const rad = angle * Math.PI / 180;
+  const dist = i % 2 === 0 ? 46 : 34;
+  const tx = Math.cos(rad) * dist;
+  const ty = Math.sin(rad) * dist;
+  spark.style.setProperty('--tx', tx.toFixed(1) + 'px');
+  spark.style.setProperty('--ty', ty.toFixed(1) + 'px');
+  spark.style.setProperty('--delay', (0.02 + (i % 3) * 0.025) + 's');
+  spark.style.setProperty('--dur', (0.72 + (i % 3) * 0.1) + 's');
+  spark.style.setProperty('--op', i % 2 === 0 ? '0.85' : '0.55');
+  frag.appendChild(spark);
+ }
+
+ burst.appendChild(frag);
+ document.body.appendChild(burst);
+ setTimeout(() => burst.remove(), 1200);
+}
+
+window.addEventListener('pointerdown', e => {
+ createClickBurst(e.clientX, e.clientY);
+}, {passive:true});
+
+const topNavWrap = document.getElementById('topNavWrap');
+let navTicking = false;
+function updateNavState(){
+ const scrolled = window.scrollY > 50;
+ topNavWrap.classList.toggle('scrolled', scrolled);
+ navTicking = false;
+}
+updateNavState();
+window.addEventListener('scroll', () => {
+ if(!navTicking){
+  navTicking = true;
+  requestAnimationFrame(updateNavState);
+ }
+}, {passive:true});
+
+const flowCanvas = document.getElementById('flowCanvas');
+const wireLeft = document.getElementById('wireLeft');
+const wireRight = document.getElementById('wireRight');
+const flowCards = [...document.querySelectorAll('.flow-card')];
+const branchCards = [...document.querySelectorAll('[data-branch]')];
+
+function setupWire(path){
+ if(!path) return 0;
+ const len = path.getTotalLength();
+ path.style.strokeDasharray = `${len}`;
+ path.style.strokeDashoffset = `${len}`;
+ return len;
+}
+let wireLeftLen = setupWire(wireLeft);
+let wireRightLen = setupWire(wireRight);
+
+function updateFlowOnScroll(){
+ if(!flowCanvas) return;
+ const rect = flowCanvas.getBoundingClientRect();
+ const vh = window.innerHeight;
+ const start = vh * 0.88;
+ const end = vh * 0.22;
+ const raw = (start - rect.top) / (start - end);
+ const progress = Math.max(0, Math.min(1, raw));
+
+ if(wireLeft){
+  const p1 = Math.max(0, Math.min(1, progress * 1.15));
+  wireLeft.style.strokeDashoffset = `${wireLeftLen * (1 - p1)}`;
+ }
+ if(wireRight){
+  const p2 = Math.max(0, Math.min(1, (progress - 0.12) * 1.25));
+  wireRight.style.strokeDashoffset = `${wireRightLen * (1 - p2)}`;
+ }
+
+ flowCards.forEach((card, idx) => {
+  const threshold = idx === 0 ? 0.06 : idx === 1 ? 0.3 : 0.44;
+  card.classList.toggle('is-visible', progress >= threshold);
+ });
+
+ branchCards.forEach(card => {
+  const bRect = card.getBoundingClientRect();
+  if(bRect.top < vh * 0.9){
+   card.classList.add('is-visible');
+  }
+ });
+}
+updateFlowOnScroll();
+window.addEventListener('scroll', updateFlowOnScroll, {passive:true});
+window.addEventListener('resize', () => {
+ wireLeftLen = setupWire(wireLeft);
+ wireRightLen = setupWire(wireRight);
+ updateFlowOnScroll();
+});
+
+document.querySelectorAll('.flow-tab-btn').forEach(btn => {
+ btn.addEventListener('click', () => {
+  const tab = btn.dataset.tab;
+  document.querySelectorAll('.flow-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.flow-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+ });
+});
+
+let scrollFrame = null;
+function smoothScrollTo(target){
+ const start = window.scrollY;
+ const destination = target.getBoundingClientRect().top + start;
+ const distance = destination - start;
+ const duration = Math.min(1450, Math.max(750, Math.abs(distance) * 0.48));
+ const started = performance.now();
+ if(scrollFrame) cancelAnimationFrame(scrollFrame);
+ if(wheelFrame){ cancelAnimationFrame(wheelFrame); wheelFrame = null; }
+ function step(now){
+  const t = Math.min(1, (now-started)/duration);
+  const eased = 1 - Math.pow(1-t, 5);
+  window.scrollTo(0, start + distance*eased);
+  if(t < 1) scrollFrame = requestAnimationFrame(step);
+  else {
+    scrollFrame = null;
+    wheelTarget = wheelCurrent = window.scrollY;
+  }
+ }
+ scrollFrame = requestAnimationFrame(step);
+}
+
+const openAccountBtn = document.getElementById('openAccountBtn');
+const floatingAccountBtn = document.getElementById('floatingAccountBtn');
+const backHomeBtn = document.getElementById('backHomeBtn');
+const accountPage = document.getElementById('accountPage');
+const accTabs = [...document.querySelectorAll('.account-tab')];
+const accLoginForm = document.getElementById('accLoginForm');
+const accRegisterForm = document.getElementById('accRegisterForm');
+const accHeading = document.getElementById('accHeading');
+const accSub = document.getElementById('accSub');
+const accLoginMsg = document.getElementById('accLoginMsg');
+const accRegisterMsg = document.getElementById('accRegisterMsg');
+const accSessionBox = document.getElementById('accSessionBox');
+const accSessionText = document.getElementById('accSessionText');
+const accLogoutBtn = document.getElementById('accLogoutBtn');
+
+const USERS_KEY = 'mh_demo_users_v1';
+const SESSION_KEY = 'mh_demo_session_v1';
+
+function getSavedUsers(){
+  try {
+    return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+function setSavedUsers(users){
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+function getActiveSession(){
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+  } catch {
+    return null;
+  }
+}
+
+function renderSessionUI(){
+  const session = getActiveSession();
+  if(session){
+    accSessionBox.hidden = false;
+    accSessionText.textContent = `Đã đăng nhập: ${session.username} (${session.method})`;
+    floatingAccountBtn.classList.add('has-user');
+    floatingAccountBtn.title = `Tài khoản: ${session.username}`;
+  } else {
+    accSessionBox.hidden = true;
+    accSessionText.textContent = 'Chưa đăng nhập';
+    floatingAccountBtn.classList.remove('has-user');
+    floatingAccountBtn.title = 'Tài khoản';
+  }
+}
+
+function setActiveSession(username, method){
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ username, method }));
+  renderSessionUI();
+}
+
+function switchAccountTab(tabName){
+  const isLogin = tabName === 'login';
+  accTabs.forEach(t => {
+    const active = t.dataset.accTab === tabName;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', String(active));
+  });
+  accLoginForm.classList.toggle('active', isLogin);
+  accRegisterForm.classList.toggle('active', !isLogin);
+  accHeading.textContent = isLogin ? 'Đăng nhập' : 'Tạo tài khoản';
+  accSub.textContent = isLogin
+    ? 'Nhập tài khoản và mật khẩu đã tạo hoặc đăng nhập bằng Discord.'
+    : 'Đặt tên tài khoản và mật khẩu, sau đó chuyển qua Đăng nhập.';
+  accLoginMsg.textContent = '';
+  accRegisterMsg.textContent = '';
+  accLoginMsg.classList.remove('error');
+  accRegisterMsg.classList.remove('error');
+}
+
+function showAccountView(tabName = 'login'){
+  document.body.classList.add('account-view');
+  accountPage.setAttribute('aria-hidden', 'false');
+  document.querySelectorAll('.top-nav a.nav-item').forEach(a => a.classList.remove('active'));
+  openAccountBtn.classList.add('active');
+  switchAccountTab(tabName);
+  renderSessionUI();
+  window.scrollTo(0, 0);
+  wheelTarget = wheelCurrent = 0;
+}
+
+function hideAccountView(anchorSelector = null){
+  document.body.classList.remove('account-view');
+  accountPage.setAttribute('aria-hidden', 'true');
+  openAccountBtn.classList.remove('active');
+  if(anchorSelector){
+    const target = document.querySelector(anchorSelector);
+    if(target){
+      window.scrollTo(0, target.offsetTop);
+      wheelTarget = wheelCurrent = window.scrollY;
+    }
+  }
+}
+
+openAccountBtn.addEventListener('click', () => showAccountView('login'));
+floatingAccountBtn.addEventListener('click', () => showAccountView('login'));
+backHomeBtn.addEventListener('click', () => hideAccountView('#home'));
+
+accTabs.forEach(tab => {
+  tab.addEventListener('click', () => switchAccountTab(tab.dataset.accTab));
+});
+
+document.getElementById('accCreateBtn').addEventListener('click', () => {
+  const userInput = document.getElementById('accRegUser');
+  const passInput = document.getElementById('accRegPass');
+  const username = userInput.value.trim();
+  const password = passInput.value;
+
+  accRegisterMsg.classList.remove('error');
+  if(!username){
+    accRegisterMsg.classList.add('error');
+    accRegisterMsg.textContent = 'Vui lòng nhập tên tài khoản.';
+    return;
+  }
+  if(password.length < 4){
+    accRegisterMsg.classList.add('error');
+    accRegisterMsg.textContent = 'Mật khẩu cần ít nhất 4 ký tự.';
+    return;
+  }
+
+  const users = getSavedUsers();
+  if(users[username]){
+    accRegisterMsg.classList.add('error');
+    accRegisterMsg.textContent = `Tài khoản "${username}" đã tồn tại.`;
+    return;
+  }
+
+  users[username] = { password };
+  setSavedUsers(users);
+  userInput.value = '';
+  passInput.value = '';
+  document.getElementById('accLoginUser').value = username;
+  document.getElementById('accLoginPass').value = '';
+  switchAccountTab('login');
+  accLoginMsg.textContent = `Đã tạo tài khoản "${username}". Bây giờ hãy nhập mật khẩu để đăng nhập.`;
+});
+
+accLoginForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const username = document.getElementById('accLoginUser').value.trim();
+  const password = document.getElementById('accLoginPass').value;
+  const users = getSavedUsers();
+
+  accLoginMsg.classList.remove('error');
+  if(!username || !password){
+    accLoginMsg.classList.add('error');
+    accLoginMsg.textContent = 'Vui lòng nhập đầy đủ tên tài khoản và mật khẩu.';
+    return;
+  }
+
+  if(!users[username] || users[username].password !== password){
+    accLoginMsg.classList.add('error');
+    accLoginMsg.textContent = 'Sai tên tài khoản hoặc mật khẩu.';
+    return;
+  }
+
+  setActiveSession(username, 'Tài khoản');
+  accLoginMsg.textContent = `Đăng nhập thành công bằng tài khoản "${username}".`;
+});
+
+document.querySelectorAll('[data-discord-login]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if(DISCORD_CONFIG.clientId){
+      const authUrl = new URL('https://discord.com/oauth2/authorize');
+      authUrl.searchParams.set('client_id', DISCORD_CONFIG.clientId);
+      authUrl.searchParams.set('response_type', 'token');
+      authUrl.searchParams.set('redirect_uri', DISCORD_CONFIG.redirectUri);
+      authUrl.searchParams.set('scope', 'identify');
+      window.location.href = authUrl.toString();
+      return;
+    }
+
+    setActiveSession('discord_user', 'Discord');
+    switchAccountTab('login');
+    accLoginMsg.classList.remove('error');
+    accLoginMsg.textContent = 'Đã đăng nhập với Discord (chế độ thử nghiệm; điền clientId vào DISCORD_CONFIG để dùng OAuth thật).';
+  });
+});
+
+accLogoutBtn.addEventListener('click', () => {
+  localStorage.removeItem(SESSION_KEY);
+  renderSessionUI();
+  accLoginMsg.classList.remove('error');
+  accRegisterMsg.classList.remove('error');
+  accLoginMsg.textContent = 'Đã đăng xuất.';
+});
+
+// Tự bắt access_token từ Discord OAuth2 nếu quay lại từ discord.com
+if(window.location.hash && window.location.hash.includes('access_token=')){
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const token = params.get('access_token');
+  if(token){
+    fetch('https://discord.com/api/users/@me', {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.ok ? res.json() : null)
+      .then(profile => {
+        const displayName = profile?.global_name || profile?.username || 'Discord User';
+        setActiveSession(displayName, 'Discord');
+        showAccountView('login');
+        accLoginMsg.textContent = `Đã đăng nhập với Discord: ${displayName}.`;
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      })
+      .catch(() => {});
+  }
+}
+
+renderSessionUI();
+
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+ link.addEventListener('click',e=>{
+  const target=document.querySelector(link.getAttribute('href'));
+  if(!target)return;
+  e.preventDefault();
+  if(document.body.classList.contains('account-view')){
+    hideAccountView(link.getAttribute('href'));
+    return;
+  }
+  smoothScrollTo(target);
+ });
+});
+
+let wheelTarget = window.scrollY;
+let wheelFrame = null;
+let wheelCurrent = window.scrollY;
+
+window.addEventListener('wheel', e=>{
+ if(document.body.classList.contains('account-view')) return;
+ if(e.ctrlKey || Math.abs(e.deltaY) < 4) return;
+ const isTrackpad = e.deltaMode === 0 && Math.abs(e.deltaY) < 45;
+ if(isTrackpad) return;
+
+ e.preventDefault();
+ if(scrollFrame){ cancelAnimationFrame(scrollFrame); scrollFrame = null; }
+
+ const delta = e.deltaMode === 1 ? e.deltaY * 42 : e.deltaY;
+ const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+ wheelTarget = Math.max(0, Math.min(maxScroll, (wheelFrame ? wheelTarget : window.scrollY) + delta * 1.1));
+
+ if(!wheelFrame) wheelCurrent = window.scrollY;
+
+ function wheelStep(){
+  wheelCurrent += (wheelTarget - wheelCurrent) * 0.06;
+  if(Math.abs(wheelTarget - wheelCurrent) < 0.25){
+   window.scrollTo(0, wheelTarget);
+   wheelCurrent = wheelTarget;
+   wheelFrame = null;
+   return;
+  }
+  window.scrollTo(0, wheelCurrent);
+  wheelFrame = requestAnimationFrame(wheelStep);
+ }
+ if(!wheelFrame) wheelFrame = requestAnimationFrame(wheelStep);
+},{passive:false});
+
+window.addEventListener('scroll', ()=>{
+ if(!wheelFrame && !scrollFrame){
+  wheelTarget = wheelCurrent = window.scrollY;
+ }
+},{passive:true});
+
+document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{
+ const item=btn.closest('.faq-item');
+ item.classList.toggle('open');
+}));
+
+const revealObserver = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('in-view');
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+const sections=['home','work','services','faq','contact'].map(id=>document.getElementById(id));
+const navLinks=[...document.querySelectorAll('.top-nav a.nav-item[href^="#"]')];
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting && !document.body.classList.contains('account-view')){
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+ }});
+},{threshold:.45});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
