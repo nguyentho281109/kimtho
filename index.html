@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090b">
-<title>Minh Hiếu </title>
+<title>Minh Hiếu</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
 :root{
@@ -165,7 +166,46 @@ button{font:inherit}
   50% { transform: scale(1.25); opacity: 0.65; box-shadow: 0 0 0 6px rgba(255,255,255,0); }
 }
 
-/* Thanh điều hướng Dynamic Island — mượt êm trên GPU */
+@keyframes panelFade{
+  from{opacity:0;transform:translate3d(0, 10px, 0)}
+  to{opacity:1;transform:translate3d(0, 0, 0)}
+}
+
+/* Animation hiện dần cho trang đăng nhập */
+@keyframes accountPageFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes accountCardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes accountItemFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Thanh điều hướng Dynamic Island */
 .top-nav-wrap{
   position:fixed;
   top:0;
@@ -310,7 +350,7 @@ button{font:inherit}
 .top-nav .nav-cta:hover{background:#e2dfd7;transform:scale(1.03);box-shadow:0 4px 18px rgba(244,243,239,.24)}
 .top-nav .nav-cta:active{transform:scale(0.96)}
 
-/* Nút tròn góc phải màn hình — mở giao diện tài khoản */
+/* Nút tròn góc phải màn hình */
 .floating-account-btn{
   position:fixed;
   right:20px;
@@ -352,7 +392,128 @@ button{font:inherit}
   box-shadow:0 0 8px rgba(52,211,153,0.8);
 }
 
-/* Khung trang chủ gọn gàng — góc bo tròn mềm mại */
+/* Hộp Hồ sơ Discord khi bấm nút Hồ sơ */
+.discord-profile-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(9,9,11,0.56);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:60;
+}
+.discord-profile-modal.open{
+  display:flex;
+  animation:panelFade 0.28s var(--ease-smooth);
+}
+.discord-profile-card{
+  position:relative;
+  width:100%;
+  max-width:360px;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255,255,255,0.12), transparent 72%),
+    var(--hero-bg);
+  color:var(--on-dark);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:26px;
+  padding:26px 24px 24px;
+  box-shadow:0 26px 60px rgba(0,0,0,0.45);
+  text-align:center;
+}
+.discord-profile-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:32px;
+  height:32px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.05);
+  color:#f4f3ef;
+  font-size:15px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.discord-profile-close:hover{
+  background:rgba(255,255,255,0.14);
+}
+.discord-avatar-wrap{
+  width:88px;
+  height:88px;
+  margin:6px auto 14px;
+  border-radius:999px;
+  padding:3px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.08));
+}
+.discord-avatar-img{
+  width:100%;
+  height:100%;
+  border-radius:999px;
+  object-fit:cover;
+  display:block;
+  background:#15171c;
+}
+.discord-profile-name{
+  font-family:var(--font-display);
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  margin:0;
+}
+.discord-profile-tag{
+  font-size:12.5px;
+  color:var(--on-dark-muted);
+  margin-top:4px;
+}
+.discord-profile-status{
+  margin-top:14px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  font-size:12px;
+  color:#d2d5dc;
+  line-height:1.5;
+}
+.discord-profile-actions{
+  margin-top:16px;
+  display:grid;
+  gap:8px;
+}
+.discord-action-btn{
+  width:100%;
+  padding:11px 16px;
+  border-radius:999px;
+  border:0;
+  background:#f4f3ef;
+  color:#111214;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+.discord-action-btn:hover{
+  background:#e4e2da;
+}
+.discord-secondary-btn{
+  width:100%;
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.16);
+  background:transparent;
+  color:#f4f3ef;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.discord-secondary-btn:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+/* Khung trang chủ */
 .home-shell{
   min-height:90svh;
   padding:74px 18px 36px;
@@ -439,7 +600,6 @@ button{font:inherit}
   box-shadow:0 28px 64px rgba(10,10,12,0.2);
 }
 
-/* Vệt sáng quét chéo tinh tế bên trong khung hero */
 .hero-box::after{
   content:'';
   position:absolute;
@@ -968,10 +1128,6 @@ section{
 
 .flow-panel{display:none}
 .flow-panel.active{display:block;animation:panelFade 0.6s var(--ease-smooth)}
-@keyframes panelFade{
-  from{opacity:0;transform:translate3d(0, 10px, 0)}
-  to{opacity:1;transform:translate3d(0, 0, 0)}
-}
 
 .flow-step-item{
   display:flex;
@@ -1154,41 +1310,71 @@ section{
   clip-path:polygon(0 16px, 84% 16px, 87% 0, 100% 0, 100% 100%, 0 100%);
 }
 .contact h2{font-family:var(--font-display);font-size:clamp(48px,6.2vw,92px);letter-spacing:-.035em;line-height:.98;margin:0;font-weight:700}
-.contact-copy{font-size:13.5px;color:var(--muted);line-height:1.9;margin-top:30px;max-width:340px}
-.contact-links{border-top:1px solid var(--line)}
-.contact-link{display:block;padding:26px 0;border-bottom:1px solid var(--line);transition:transform 0.75s var(--ease-smooth), border-color 0.45s var(--ease-smooth), padding-left 0.6s var(--ease-smooth)}
-.contact-link:hover{transform:translate3d(10px, 0, 0);border-color:#9aa1ac;padding-left:6px}
-.contact-link:active{transform:translate3d(6px, 0, 0) scale(0.99)}
-.contact-link small{display:block;color:var(--muted);font-size:11.5px;font-weight:500;margin-bottom:8px;letter-spacing:.03em}
-.contact-link strong{font-family:var(--font-display);font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.02em}
+.contact-copy{font-size:13.5px;color:var(--muted);line-height:1.8;margin-top:20px;max-width:340px}
+.email-btn{
+  display:inline-block;
+  margin-top:34px;
+  background:#111214;
+  color:#ffffff;
+  padding:15px 30px;
+  border-radius:999px;
+  font-family:var(--font-display);
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:0 10px 24px rgba(17,18,20,0.14);
+  transition:transform 0.6s var(--ease-smooth), background-color 0.4s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+}
+.email-btn:hover{transform:translate3d(0, -3px, 0) scale(1.03);background:#25282e;box-shadow:0 16px 32px rgba(17,18,20,0.2)}
+.email-btn:active{transform:scale(0.97)}
+.socials{display:grid;margin-top:10px}
+.socials a{
+  display:flex;
+  justify-content:space-between;
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:13.5px;
+  transition:color 0.5s var(--ease-smooth), padding-left 0.7s var(--ease-smooth);
+}
+.socials a:hover{color:var(--white);padding-left:8px}
 
-footer{background:#ffffff;border-top:1px solid var(--line);padding:55px max(7vw,24px) 45px;display:flex;justify-content:space-between;gap:30px;align-items:flex-end;color:var(--muted);font-size:11.5px}
-footer .footer-brand{font-family:var(--font-display);color:var(--white);font-size:22px;font-weight:700;margin-bottom:16px;letter-spacing:-0.025em}
-footer p{line-height:1.9;margin:0}
+footer{
+  background:#ffffff;
+  color:var(--muted);
+  padding:50px max(7vw,24px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:12px;
+  border-top:1px solid var(--line);
+}
 
-/* Giao diện Tài khoản đồng bộ với trang chủ */
+/* Trang Tài khoản / Đăng nhập */
 .account-page{
   display:none;
   min-height:100svh;
-  padding:88px 18px 48px;
-  position:relative;
+  padding:110px 18px 64px;
   background:var(--bg);
+  position:relative;
+  opacity:0;
 }
 .account-page::before{
   content:'';
-  position:fixed;
+  position:absolute;
   inset:0;
   background-image:
     linear-gradient(to right, rgba(17,18,20,0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(17,18,20,0.03) 1px, transparent 1px);
   background-size:44px 44px;
   pointer-events:none;
-  z-index:0;
 }
 body.account-view .account-page{
   display:flex;
   align-items:center;
   justify-content:center;
+  animation:accountPageFadeIn 0.55s var(--ease-smooth) forwards;
 }
 body.account-view .home-shell,
 body.account-view section,
@@ -1196,329 +1382,280 @@ body.account-view footer{
   display:none;
 }
 
-.account-shell{
+.account-card{
   position:relative;
   z-index:2;
   width:100%;
-  max-width:450px;
+  max-width:430px;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,255,255,0.11), transparent 72%),
+    var(--hero-bg);
+  color:var(--on-dark);
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,0.1);
+  padding:30px 28px 28px;
+  box-shadow:0 24px 60px rgba(10,10,12,0.18);
+  opacity:0;
 }
+body.account-view .account-card{
+  animation:accountCardFadeIn 0.7s var(--ease-smooth) 0.08s forwards;
+}
+
+.acc-anim-item{
+  opacity:0;
+}
+body.account-view .acc-anim-item{
+  animation:accountItemFadeIn 0.55s var(--ease-smooth) var(--stagger, 0s) forwards;
+}
+
 .account-top-bar{
   display:flex;
   align-items:center;
-  justify-content:flex-start;
-  margin-bottom:10px;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:20px;
 }
 .account-brand-btn{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  height:40px;
-  padding:0 18px;
-  background:var(--hero-bg);
-  color:var(--on-dark);
-  border:0;
+  gap:8px;
+  padding:6px 14px;
   border-radius:999px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.05);
+  color:var(--on-dark);
   font-family:var(--font-display);
-  font-size:15px;
-  font-weight:800;
-  letter-spacing:-0.02em;
-  cursor:pointer;
-  box-shadow:0 8px 20px rgba(10,10,12,0.14);
-  transition:transform 0.4s var(--ease-smooth), background-color 0.35s var(--ease-smooth);
-}
-.account-brand-btn span{
-  color:#8f949e;
-  font-weight:700;
   font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background-color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
 }
 .account-brand-btn:hover{
-  transform:translate3d(0, -1px, 0);
-  background:#16181d;
+  background:rgba(255,255,255,0.12);
+  transform:translate3d(-2px, 0, 0);
 }
-
-.account-card{
-  position:relative;
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,255,255,0.11), transparent 72%),
-    var(--hero-bg);
-  color:var(--on-dark);
-  border:1px solid rgba(255,255,255,0.09);
-  border-radius:26px;
-  padding:32px 28px 28px;
-  box-shadow:0 24px 56px rgba(10,10,12,0.18);
-  overflow:hidden;
-}
-.account-card::after{
-  content:'';
-  position:absolute;
-  top:-20%;
-  bottom:-20%;
-  left:0;
-  width:42%;
-  background:linear-gradient(
-    90deg,
-    rgba(255,255,255,0) 0%,
-    rgba(255,255,255,0.035) 50%,
-    rgba(255,255,255,0) 100%
-  );
-  pointer-events:none;
-  animation:heroSheenSweep 9s var(--ease-smooth) infinite;
-}
-
-.account-header{
-  text-align:center;
-  margin-bottom:22px;
-}
-.account-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:5px 13px;
-  border-radius:999px;
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.12);
-  font-size:10.5px;
-  font-weight:500;
-  letter-spacing:0.06em;
-  text-transform:uppercase;
-  color:#d2d5dc;
-  margin-bottom:12px;
-}
-.account-badge-dot{
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:#f4f3ef;
-  animation:statusPulse 2.4s var(--ease-smooth) infinite;
-}
-.account-header h1{
-  font-family:var(--font-display);
-  font-size:28px;
-  font-weight:700;
-  letter-spacing:-0.03em;
-  margin:0 0 8px;
-}
-.account-header p{
-  font-size:13px;
-  color:var(--on-dark-muted);
-  margin:0;
-  line-height:1.6;
-}
-
 .account-tabs{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:6px;
   padding:5px;
   border-radius:999px;
-  background:rgba(255,255,255,0.05);
-  border:1px solid #24272f;
-  margin-bottom:20px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  margin-bottom:22px;
 }
 .account-tab{
   padding:9px 14px;
-  border:0;
   border-radius:999px;
+  border:0;
   background:transparent;
   color:var(--on-dark-muted);
   font-size:13px;
   font-weight:600;
   cursor:pointer;
-  transition:background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+  transition:background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
 }
 .account-tab.active{
   background:#f4f3ef;
   color:#111214;
 }
-
+.account-heading{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:-0.03em;
+}
+.account-sub{
+  margin:8px 0 22px;
+  font-size:13px;
+  line-height:1.6;
+  color:var(--on-dark-muted);
+}
 .account-form{
   display:none;
+  gap:14px;
 }
 .account-form.active{
-  display:block;
-  animation:fadeUp 0.45s var(--ease-smooth) forwards;
+  display:grid;
+  animation:accountItemFadeIn 0.45s var(--ease-smooth) forwards;
 }
-
-.acc-group{
-  margin-bottom:14px;
+.account-field{
+  display:grid;
+  gap:6px;
+  text-align:left;
 }
-.acc-group label{
-  display:block;
+.account-field label{
   font-size:12px;
   font-weight:500;
   color:#d2d5dc;
-  margin-bottom:6px;
 }
-.acc-input{
+.account-field input{
   width:100%;
-  padding:12px 14px;
+  padding:12px 15px;
   border-radius:14px;
-  border:1px solid #24272f;
-  background:#111216;
-  color:var(--on-dark);
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.05);
+  color:#ffffff;
   font-family:var(--font-body);
   font-size:13.5px;
   outline:none;
-  transition:border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+  transition:border-color 0.25s var(--ease-smooth), background-color 0.25s var(--ease-smooth);
 }
-.acc-input::placeholder{
-  color:#6c707a;
+.account-field input:focus{
+  border-color:rgba(255,255,255,0.45);
+  background:rgba(255,255,255,0.08);
 }
-.acc-input:focus{
-  border-color:rgba(244,243,239,0.45);
-  box-shadow:0 0 0 3px rgba(244,243,239,0.08);
-}
-
-.acc-submit-btn{
+.account-submit{
+  margin-top:4px;
   width:100%;
-  margin-top:6px;
-  padding:13px 18px;
-  border:0;
+  padding:12px 18px;
   border-radius:999px;
+  border:0;
   background:#f4f3ef;
   color:#111214;
-  font-family:var(--font-display);
-  font-size:14px;
+  font-size:13.5px;
   font-weight:700;
   cursor:pointer;
-  transition:transform 0.35s var(--ease-smooth), background-color 0.3s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+  transition:transform 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth);
 }
-.acc-submit-btn:hover{
-  background:#e5e3dc;
+.account-submit:hover{
+  background:#e4e2da;
   transform:translate3d(0, -1px, 0);
-  box-shadow:0 10px 24px rgba(244,243,239,0.16);
 }
-
-.acc-divider{
+.account-divider{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:12px;
   margin:18px 0 14px;
-  font-size:11px;
-  color:#7c818c;
-  text-transform:uppercase;
-  letter-spacing:0.06em;
+  font-size:11.5px;
+  color:#8f949e;
 }
-.acc-divider::before,
-.acc-divider::after{
+.account-divider::before,
+.account-divider::after{
   content:'';
   flex:1;
   height:1px;
-  background:rgba(255,255,255,0.09);
+  background:rgba(255,255,255,0.1);
 }
-
-.acc-providers{
-  display:grid;
-  gap:9px;
-}
-.acc-provider-btn{
+.discord-login-btn{
   width:100%;
-  padding:11px 16px;
+  padding:12px 18px;
   border-radius:999px;
-  border:1px solid #262a33;
-  background:#101115;
-  color:#f4f3ef;
+  border:1px solid rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.06);
+  color:#f6f6f8;
   font-size:13px;
   font-weight:600;
-  cursor:pointer;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  transition:border-color 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  transition:background-color 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
 }
-.acc-provider-btn:hover{
-  border-color:rgba(244,243,239,0.34);
-  background:#17191f;
+.discord-login-btn:hover{
+  background:rgba(255,255,255,0.12);
+  border-color:rgba(255,255,255,0.3);
   transform:translate3d(0, -1px, 0);
 }
-.acc-provider-btn.discord{
-  background:rgba(244,243,239,0.07);
-  border-color:rgba(244,243,239,0.22);
+.account-msg{
+  min-height:18px;
+  margin-top:12px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:#34d399;
 }
-
-.acc-session-box{
+.account-msg.error{
+  color:#f87171;
+}
+.account-session-box{
   margin-top:16px;
-  padding:12px 14px;
+  padding:14px 16px;
   border-radius:16px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.09);
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  font-size:12px;
-  color:#d2d5dc;
+  flex-wrap:wrap;
+  font-size:12.5px;
 }
-.acc-logout-btn{
+.account-session-box:not([hidden]){
+  animation:accountItemFadeIn 0.45s var(--ease-smooth) forwards;
+}
+.account-session-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.account-profile-btn{
   padding:6px 12px;
   border-radius:999px;
-  border:1px solid rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.1);
+  color:#ffffff;
+  font-size:11.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.account-profile-btn:hover{
+  background:rgba(255,255,255,0.18);
+}
+.account-logout-btn{
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.18);
   background:transparent;
   color:#f4f3ef;
   font-size:11.5px;
   font-weight:600;
   cursor:pointer;
 }
-.acc-logout-btn:hover{
-  background:rgba(255,255,255,0.1);
+.account-logout-btn:hover{
+  background:rgba(255,255,255,0.12);
 }
 
-.acc-msg{
-  margin-top:14px;
-  min-height:18px;
-  font-size:12.5px;
-  text-align:center;
-  color:#a7f3d0;
-}
-.acc-msg.error{
-  color:#fca5a5;
+@media (prefers-reduced-motion: reduce){
+  body.account-view .account-page,
+  body.account-view .account-card,
+  body.account-view .acc-anim-item,
+  .account-form.active,
+  .account-session-box:not([hidden]){
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
 }
 
-@media(max-width:960px){
-  .flow-grid{
-    grid-template-columns:1fr;
-    row-gap:28px;
-  }
-  .flow-card-main,.flow-card-preview,.flow-card-steps{
-    grid-column:1 / -1;
-    grid-row:auto;
-    margin-top:0;
-    max-width:100%;
-  }
-  .flow-svg-layer{display:none}
-  .tools-diagram-top,.tools-branches{grid-template-columns:1fr}
+@media(max-width:980px){
+  .work-grid,.faq,.contact{grid-template-columns:1fr}
+  .section-head{flex-direction:column;align-items:flex-start}
+  .flow-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:28px}
+  .flow-card-main,.flow-card-preview,.flow-card-steps{grid-column:1 / -1;grid-row:auto;margin-top:0;max-width:none;width:100%}
+  .tools-diagram-top{grid-template-columns:1fr}
+  .tools-branches{grid-template-columns:1fr}
 }
 
 @media(max-width:760px){
-  .home-shell{padding:68px 10px 24px;min-height:auto;perspective:none}
-  .brand-tab{padding:0 16px 0 14px;font-size:15.5px;height:38px}
-  .hero-box{
-    min-height:380px;
-    border-radius:20px;
-    padding:40px 18px;
-    transform:none !important;
-  }
-  .hero-meta-bar{gap:10px 16px}
-  section{padding:90px 22px}
-  .section-head{display:block;margin-bottom:35px}.section-head p{margin-top:22px}
-  .work-grid{grid-template-columns:1fr}.project-image{height:260px}
-  .flow-card{padding:24px}
-  .tools-diagram{padding:22px}
-  .faq,.contact{grid-template-columns:1fr;gap:45px}
-  .top-nav{gap:6px;padding:9px 10px 9px 14px;border-radius:0 0 20px 20px}
-  .top-nav-wrap.scrolled{padding-top:10px}
-  .top-nav-wrap.scrolled .top-nav{transform:translate3d(0,0,0) scale(0.95)}
-  .top-nav .nav-item{font-size:11.5px;padding:5px 8px}
-  .top-nav .nav-cta{font-size:11px;padding:7px 11px}
-  .floating-account-btn{right:14px;bottom:14px;width:46px;height:46px;font-size:12px}
-  footer{padding:40px 22px 60px;display:block}footer>div+div{margin-top:25px}
-  .account-page{padding:76px 12px 32px}
-  .account-card{padding:24px 18px 22px;border-radius:20px}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
- .flow-card,.branch-card{opacity:1!important;transform:none!important}
+  .top-nav{padding:9px 10px 9px 14px;gap:6px;max-width:calc(100vw - 16px);border-radius:0 0 20px 20px}
+  .top-nav-wrap.scrolled .top-nav{transform:translate3d(0,0,0) scale(0.96);border-radius:999px}
+  .top-nav .nav-logo{font-size:14px}
+  .top-nav .nav-logo span{display:none}
+  .top-nav .nav-links{gap:1px}
+  .top-nav .nav-item{font-size:11px;padding:5px 7px}
+  .top-nav .nav-cta{font-size:11px;padding:6px 10px}
+  .home-shell{padding:66px 12px 24px}
+  .hero-header-row{gap:6px}
+  .brand-tab{height:36px;padding:0 14px 0 12px;font-size:14px}
+  .hero-box{min-height:360px;padding:38px 16px;border-radius:20px}
+  .hero-meta-bar{gap:12px;font-size:11px}
+  .flow-card{padding:24px 20px;border-radius:22px}
+  .flow-preview-row{flex-direction:column;align-items:flex-start;gap:12px}
+  .tools-diagram{padding:20px}
+  .floating-account-btn{width:46px;height:46px;right:14px;bottom:14px}
+  .account-card{padding:24px 20px;border-radius:22px}
 }
 </style>
 </head>
@@ -1526,280 +1663,341 @@ body.account-view footer{
 <div id="grain"></div>
 
 <div class="top-nav-wrap" id="topNavWrap">
- <nav class="top-nav" aria-label="Điều hướng">
-  <a class="nav-logo" href="#home"><span>[J]</span> Minh Hiếu.</a>
-  <div class="nav-links">
-   <a class="nav-item active" href="#home"><span>Trang chủ</span></a>
-   <a class="nav-item" href="#work"><span>Dự án</span></a>
-   <a class="nav-item" href="#services"><span>Dịch vụ</span></a>
-   <button class="nav-item" type="button" id="openAccountBtn"><span>Tài khoản</span></button>
-  </div>
-  <a class="nav-cta" href="#contact"><span>Đặt thiết kế ↗</span></a>
- </nav>
+  <nav class="top-nav" aria-label="Điều hướng chính">
+    <a class="nav-logo" href="#home">Minh Hiếu<span>.dev</span></a>
+    <div class="nav-links">
+      <a class="nav-item active" href="#home"><span>Trang chủ</span></a>
+      <a class="nav-item" href="#work"><span>Dự án</span></a>
+      <a class="nav-item" href="#services"><span>Dịch vụ</span></a>
+      <a class="nav-item" href="#faq"><span>Hỏi đáp</span></a>
+      <button class="nav-item" type="button" id="openProfileBtn"><span>Hồ sơ</span></button>
+      <button class="nav-item" type="button" id="openAccountBtn"><span>Tài khoản</span></button>
+    </div>
+    <a class="nav-cta" href="#contact"><span>Liên hệ</span></a>
+  </nav>
 </div>
 
-<button class="floating-account-btn" type="button" id="floatingAccountBtn" aria-label="Mở tài khoản" title="Tài khoản">[J]</button>
+<button class="floating-account-btn" type="button" id="floatingAccountBtn" aria-label="Mở trang tài khoản" title="Tài khoản">TK</button>
+
+<div class="discord-profile-modal" id="discordProfileModal" aria-hidden="true">
+  <div class="discord-profile-card" role="dialog" aria-modal="true" aria-labelledby="discordProfileName">
+    <button class="discord-profile-close" type="button" id="closeProfileBtn" aria-label="Đóng hồ sơ">&times;</button>
+    <div class="discord-avatar-wrap">
+      <img class="discord-avatar-img" id="discordAvatarImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar Discord">
+    </div>
+    <h3 class="discord-profile-name" id="discordProfileName">Chưa có hồ sơ Discord</h3>
+    <div class="discord-profile-tag" id="discordProfileTag">@chua_dang_nhap</div>
+    <div class="discord-profile-status" id="discordProfileStatus">
+      Bấm nút bên dưới để đăng nhập Discord và hiện tên + avatar.
+    </div>
+    <div class="discord-profile-actions">
+      <button class="discord-action-btn" type="button" id="profileDiscordLoginBtn">Đăng nhập với Discord</button>
+      <button class="discord-secondary-btn" type="button" id="profileOpenAccountBtn">Mở trang Tài khoản</button>
+    </div>
+  </div>
+</div>
 
 <div class="home-shell" id="home">
   <div class="hero-header-row">
-    <a class="brand-tab" href="#home"><span class="brand-dot"></span>minh hieu</a>
+    <a class="brand-tab" href="#home"><span class="brand-dot"></span>Minh Hiếu</a>
   </div>
 
-  <main class="hero-box">
-    <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>studio thiết kế &amp; giao diện số</div>
-    <h1 class="hero-title">tư duy độc lập,<br>dấu ấn tuyệt đối.</h1>
-    <p class="hero-sub">hệ thống thiết kế đồ họa &amp; website vận hành chỉn chu cho thương hiệu 24/7.</p>
+  <div class="hero-box">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Website &amp; giao diện hiện đại</div>
+    <h1 class="hero-title">Giao diện gọn gàng<br>cho sản phẩm số</h1>
+    <p class="hero-sub">Thiết kế và phát triển website trực quan, chuyển động mượt mà và dễ sử dụng trên mọi thiết bị.</p>
     <div class="hero-meta-bar">
-      <span><strong>UI / UX</strong> &amp; Web</span>
-      <span>·</span>
-      <span><strong>Nhận diện</strong> Thương hiệu</span>
-      <span>·</span>
-      <span><strong>Bàn giao</strong> Trọn gói</span>
+      <span><strong>Web &amp; UI</strong> Tùy chỉnh theo nhu cầu</span>
+      <span>•</span>
+      <span><strong>Responsive</strong> Máy tính &amp; điện thoại</span>
+      <span>•</span>
+      <span><strong>Hiệu ứng</strong> Chuyển động tinh tế</span>
     </div>
-  </main>
-
-  <div class="hero-actions">
-    <a class="btn-light" href="#contact">Bắt đầu ngay</a>
-    <a class="btn-dark" href="#services">Khám phá</a>
+    <div class="hero-actions">
+      <a class="btn-light" href="#contact">Bắt đầu trao đổi</a>
+      <a class="btn-dark" href="#work">Xem dự án</a>
+    </div>
   </div>
 </div>
 
 <section class="work" id="work">
- <div class="section-head reveal">
-  <div><div class="eyebrow">DỰ ÁN TIÊU BIỂU</div><h2 class="sweep-text">Ý tưởng thành hình.<br><span class="sweep-text-subtle">Dấu ấn sáng tạo.</span></h2></div>
-  <p>Các dự án thiết kế đồ họa &amp; website thực tế đã bàn giao.</p>
- </div>
- <div class="work-grid">
-  <a class="project reveal" href="https://neya.bar/login" target="_blank" rel="noopener noreferrer">
-   <div class="project-top"><div><div class="project-title sweep-text">july. — Web &amp; Visual Identity</div><div class="project-desc">Thiết kế giao diện website doanh nghiệp và hệ thống nhận diện thị giác đồng bộ</div></div><span class="project-arrow">↗</span></div>
-   <div class="project-image"><img src="https://cdn.phototourl.com/anon/2026-11-21-794e4db0-d11d-42f6-9588-2b87ffe96111.jpg" alt="Thiết kế giao diện website và nhận diện thương hiệu"></div>
-   <div class="project-bottom">Thiết kế Website · Nhận diện thương hiệu · july.bar</div>
-  </a>
-  <a class="project reveal" style="transition-delay:0.14s" href="https://felina.lat" target="_blank" rel="noopener noreferrer">
-   <div class="project-top"><div><div class="project-title sweep-text">felina — Digital Art &amp; UI</div><div class="project-desc">Thiết kế đồ họa số hiện đại kết hợp trải nghiệm giao diện người dùng tối giản</div></div><span class="project-arrow">↗</span></div>
-   <div class="project-image"><img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1400&q=85" alt="Thiết kế đồ họa nghệ thuật số"></div>
-   <div class="project-bottom">Đồ họa số · Giao diện UI/UX · felina.lat</div>
-  </a>
- </div>
- <div class="section-seam" aria-hidden="true"></div>
+  <div class="eyebrow"><span class="sweep-text">DỰ ÁN NỔI BẬT</span></div>
+  <div class="section-head reveal">
+    <h2><span class="sweep-text">Những sản phẩm<br>đã thực hiện</span></h2>
+    <p class="sweep-text-subtle">Tập trung vào sự rõ ràng, nhịp điệu bố cục và trải nghiệm đọc mượt mà.</p>
+  </div>
+  <div class="work-grid">
+    <a class="project reveal" href="#contact">
+      <div class="project-top">
+        <div>
+          <div class="project-title">Landing Page Giới Thiệu</div>
+          <div class="project-desc">Bố cục phân tầng rõ ràng, điểm nhấn thị giác mạnh và tốc độ phản hồi nhanh.</div>
+        </div>
+        <div class="project-arrow">&#8599;</div>
+      </div>
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80" alt="Giao diện website giới thiệu">
+      </div>
+      <div class="project-bottom">UI / FRONTEND · 2026</div>
+    </a>
+    <a class="project reveal" href="#contact">
+      <div class="project-top">
+        <div>
+          <div class="project-title">Cổng Thông Tin &amp; Hồ Sơ</div>
+          <div class="project-desc">Kết hợp điều hướng gọn gàng, thẻ thông tin trực quan và tương tác linh hoạt.</div>
+        </div>
+        <div class="project-arrow">&#8599;</div>
+      </div>
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Giao diện bảng thông tin và hồ sơ">
+      </div>
+      <div class="project-bottom">WEB APP · 2026</div>
+    </a>
+  </div>
+  <div class="section-seam"></div>
 </section>
 
 <section class="services" id="services">
- <div class="section-head reveal"><div><div class="eyebrow">DỊCH VỤ CUNG CẤP</div><h2 class="sweep-text">Đồ họa &amp;<br><span class="sweep-text-subtle">thiết kế web.</span></h2></div><p>Từ ý tưởng thương hiệu<br>đến sản phẩm số hoàn chỉnh.</p></div>
-
- <div class="flow-canvas" id="flowCanvas">
-  <svg class="flow-svg-layer" id="flowSvg" viewBox="0 0 1180 620" preserveAspectRatio="none" aria-hidden="true">
-   <path class="flow-wire-bg" d="M 225 312 L 225 352 Q 225 366 239 366 L 239 366 Q 253 366 253 380 L 253 414"></path>
-   <path class="flow-wire-draw" id="wireLeft" d="M 225 312 L 225 352 Q 225 366 239 366 L 239 366 Q 253 366 253 380 L 253 414"></path>
-
-   <path class="flow-wire-bg" d="M 410 312 L 410 336 Q 410 350 424 350 L 580 350 Q 594 350 594 364 L 594 388"></path>
-   <path class="flow-wire-draw" id="wireRight" d="M 410 312 L 410 336 Q 410 350 424 350 L 580 350 Q 594 350 594 364 L 594 388"></path>
-  </svg>
-
-  <div class="flow-grid">
-   <div class="flow-card flow-card-main" data-flow-card="1">
-    <div class="flow-corner-badge">01 /</div>
-    <h3>Thiết kế Website</h3>
-    <p>Từ bố cục wireframe đến giao diện hoàn chỉnh. Kết hợp tư duy thẩm mỹ và kỹ thuật lập trình để tạo ra website mượt mà, ấn tượng trên mọi thiết bị.</p>
-    <a href="#contact" class="flow-cta-pill">
-     <span>Đặt thiết kế</span>
-     <span>↗</span>
-    </a>
-   </div>
-
-   <div class="flow-card flow-card-preview" data-flow-card="2">
-    <div class="flow-preview-top">Minh Hiếu Studio.</div>
-    <div class="flow-preview-row">
-     <div class="flow-preview-logo">[J]</div>
-     <div class="flow-preview-meta">
-      <strong>Thiết kế độc bản</strong>
-      <span>Giao diện hiện đại &amp; chuẩn trải nghiệm ↗</span>
-      <div class="flow-preview-status">Sẵn sàng nhận dự án</div>
-     </div>
-    </div>
-   </div>
-
-   <div class="flow-card flow-card-steps" data-flow-card="3">
-    <div class="flow-tabs" role="tablist">
-     <button class="flow-tab-btn active" type="button" data-tab="web">Thiết kế Website</button>
-     <button class="flow-tab-btn" type="button" data-tab="graphic">Thiết kế Đồ họa</button>
-    </div>
-
-    <div class="flow-panel active" id="panel-web">
-     <div class="flow-step-item">
-      <div class="flow-step-num">1</div>
-      <div class="flow-step-content">
-       <p>Thiết kế UI/UX độc quyền</p>
-       <small>Website tương thích mọi màn hình</small>
-      </div>
-     </div>
-     <div class="flow-step-item">
-      <div class="flow-step-num">2</div>
-      <div class="flow-step-content">
-       <p>Hiệu ứng chuyển động mượt mà</p>
-       <small>Tối ưu tốc độ &amp; hiển thị</small>
-       <a href="#contact" class="flow-inline-btn">Trao đổi dự án ↗</a>
-      </div>
-     </div>
-    </div>
-
-    <div class="flow-panel" id="panel-graphic">
-     <div class="flow-step-item">
-      <div class="flow-step-num">1</div>
-      <div class="flow-step-content">
-       <p>Thiết kế Logo &amp; Nhận diện thương hiệu</p>
-       <small>Hình ảnh sắc nét &amp; mang bản sắc riêng ↗</small>
-      </div>
-     </div>
-     <div class="flow-step-item">
-      <div class="flow-step-num">2</div>
-      <div class="flow-step-content">
-       <p>Poster, Banner &amp; Ấn phẩm truyền thông</p>
-       <small>Đồ họa mạng xã hội · Minh họa số &amp; Bao bì sản phẩm</small>
-       <a href="#contact" class="flow-inline-btn">Nhận báo giá ↗</a>
-      </div>
-     </div>
-    </div>
-   </div>
+  <div class="eyebrow"><span class="sweep-text">QUY TRÌNH &amp; DỊCH VỤ</span></div>
+  <div class="section-head reveal">
+    <h2><span class="sweep-text">Cách triển khai<br>từ ý tưởng</span></h2>
+    <p class="sweep-text-subtle">Chia nhỏ từng bước rõ ràng để dễ theo dõi và chỉnh sửa.</p>
   </div>
- </div>
 
- <div class="tools-diagram">
-  <div class="tools-diagram-top">
-   <div class="tools-hub">
-    <div class="eyebrow">CÔNG CỤ SÁNG TẠO</div>
-    <h3 class="sweep-text">Phần mềm &amp; Công nghệ.</h3>
-    <p>Lựa chọn công cụ tối ưu cho từng dự án.</p>
-   </div>
-   <div class="tools-branches">
-    <div class="branch-card" data-branch>
-     <div class="eyebrow">THIẾT KẾ ĐỒ HỌA</div>
-     <ul>
-      <li>Adobe Photoshop</li>
-      <li>Adobe Illustrator</li>
-      <li>Adobe After Effects</li>
-      <li>Blender 3D</li>
-     </ul>
+  <div class="flow-canvas" id="flowCanvas">
+    <svg class="flow-svg-layer" viewBox="0 0 1180 620" preserveAspectRatio="none" aria-hidden="true">
+      <path class="flow-wire-bg" id="wireLeftBg" d="M 270 215 L 270 335"></path>
+      <path class="flow-wire-draw" id="wireLeft" d="M 270 215 L 270 335"></path>
+      <path class="flow-wire-bg" id="wireRightBg" d="M 520 120 L 790 120 L 790 250"></path>
+      <path class="flow-wire-draw" id="wireRight" d="M 520 120 L 790 120 L 790 250"></path>
+    </svg>
+
+    <div class="flow-grid">
+      <div class="flow-card flow-card-main">
+        <span class="flow-corner-badge">01</span>
+        <h3>Lên khung &amp; giao diện</h3>
+        <p>Xác định mục tiêu trang, cấu trúc nội dung và hệ màu trước khi dựng code.</p>
+        <a class="flow-cta-pill" href="#contact">
+          <span>Trao đổi ý tưởng</span>
+          <span>&#8594;</span>
+        </a>
+      </div>
+
+      <div class="flow-card flow-card-preview">
+        <div class="flow-preview-top">Trạng thái hệ thống</div>
+        <div class="flow-preview-row">
+          <div class="flow-preview-logo">MH</div>
+          <div class="flow-preview-meta">
+            <strong>Minh Hiếu</strong>
+            <span>Giao diện web &amp; tương tác</span>
+            <div class="flow-preview-status">Sẵn sàng hỗ trợ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card flow-card-steps">
+        <div class="flow-tabs">
+          <button class="flow-tab-btn active" type="button" data-tab="build">Dựng giao diện</button>
+          <button class="flow-tab-btn" type="button" data-tab="motion">Chuyển động</button>
+          <button class="flow-tab-btn" type="button" data-tab="polish">Hoàn thiện</button>
+        </div>
+
+        <div class="flow-panel active" id="panel-build">
+          <div class="flow-step-item">
+            <span class="flow-step-num">1</span>
+            <div class="flow-step-content">
+              <p>Xây dựng bố cục chuẩn chỉnh</p>
+              <small>Canh lề, khoảng cách và phân cấp chữ dễ đọc trên mọi cỡ màn hình.</small>
+            </div>
+          </div>
+          <div class="flow-step-item">
+            <span class="flow-step-num">2</span>
+            <div class="flow-step-content">
+              <p>Tích hợp form &amp; tương tác</p>
+              <small>Xử lý trạng thái, thông báo và lưu trữ dữ liệu phía trình duyệt.</small>
+            </div>
+          </div>
+          <a class="flow-inline-btn" href="#faq">Xem câu hỏi thường gặp &#8594;</a>
+        </div>
+
+        <div class="flow-panel" id="panel-motion">
+          <div class="flow-step-item">
+            <span class="flow-step-num">1</span>
+            <div class="flow-step-content">
+              <p>Chuyển động mượt theo cuộn &amp; thao tác</p>
+              <small>Dùng đường cong gia tốc tự nhiên, không gây giật lag.</small>
+            </div>
+          </div>
+          <div class="flow-step-item">
+            <span class="flow-step-num">2</span>
+            <div class="flow-step-content">
+              <p>Tôn trọng thiết lập giảm chuyển động</p>
+              <small>Hỗ trợ prefers-reduced-motion cho trải nghiệm thoải mái.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-panel" id="panel-polish">
+          <div class="flow-step-item">
+            <span class="flow-step-num">1</span>
+            <div class="flow-step-content">
+              <p>Kiểm tra trên nhiều kích thước màn hình</p>
+              <small>Đảm bảo nút bấm, chữ và khung nội dung cân đối trên điện thoại.</small>
+            </div>
+          </div>
+          <div class="flow-step-item">
+            <span class="flow-step-num">2</span>
+            <div class="flow-step-content">
+              <p>Tinh chỉnh chi tiết cuối cùng</p>
+              <small>Rà soát trạng thái trống, thông báo lỗi và độ tương phản.</small>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="branch-card" data-branch>
-     <div class="eyebrow">UI / UX &amp; PROTOTYPE</div>
-     <ul>
-      <li>Figma</li>
-      <li>Framer</li>
-      <li>Adobe XD</li>
-      <li>Webflow</li>
-     </ul>
+
+    <div class="tools-diagram">
+      <div class="tools-diagram-top">
+        <div class="tools-hub">
+          <h3>Công nghệ cốt lõi</h3>
+          <p>Tập trung vào nền tảng web tiêu chuẩn để dễ bảo trì và mở rộng về sau.</p>
+        </div>
+        <div class="tools-branches">
+          <div class="branch-card" data-branch>
+            <strong>Cấu trúc &amp; Kiểu dáng</strong>
+            <ul>
+              <li>HTML5 ngữ nghĩa</li>
+              <li>CSS Variables &amp; Grid</li>
+              <li>Typography rõ ràng</li>
+            </ul>
+          </div>
+          <div class="branch-card" data-branch>
+            <strong>Tương tác</strong>
+            <ul>
+              <li>JavaScript thuần</li>
+              <li>Cuộn &amp; chuyển cảnh mượt</li>
+              <li>Quản lý trạng thái</li>
+            </ul>
+          </div>
+          <div class="branch-card" data-branch>
+            <strong>Tương thích</strong>
+            <ul>
+              <li>Desktop &amp; Mobile</li>
+              <li>Trình duyệt hiện đại</li>
+              <li>Tải trang gọn nhẹ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="branch-card" data-branch>
-     <div class="eyebrow">LẬP TRÌNH WEB</div>
-     <ul>
-      <li>HTML5 / CSS3</li>
-      <li>JavaScript / TypeScript</li>
-      <li>React / Next.js</li>
-      <li>Tailwind CSS</li>
-     </ul>
-    </div>
-   </div>
   </div>
- </div>
- <div class="section-seam" aria-hidden="true"></div>
+  <div class="section-seam"></div>
 </section>
 
 <section class="faq" id="faq">
- <div class="reveal"><div class="eyebrow">CÂU HỎI THƯỜNG GẶP</div><h2 class="sweep-text">Giải đáp trước khi<br><span class="sweep-text-subtle">bắt đầu dự án.</span></h2><p class="faq-intro">Những thông tin cơ bản về quy trình thiết kế và hợp tác.</p></div>
- <div class="reveal">
-  <div class="faq-item"><button class="faq-q">Chi phí thiết kế website và đồ họa được tính như thế nào? <b>+</b></button><div class="faq-a"><div>Chi phí phụ thuộc vào hạng mục yêu cầu (thiết kế logo, bộ nhận diện, ấn phẩm hay website trọn gói) và mức độ chi tiết. Hãy chia sẻ nhu cầu để nhận báo giá cụ thể.</div></div></div>
-  <div class="faq-item"><button class="faq-q">Tôi có nhận được file thiết kế gốc và mã nguồn không? <b>+</b></button><div class="faq-a"><div>Có. Sau khi hoàn tất, bạn sẽ được bàn giao đầy đủ file thiết kế gốc (AI, PSD, Figma) cùng toàn bộ mã nguồn website và hướng dẫn sử dụng.</div></div></div>
-  <div class="faq-item"><button class="faq-q">Thời gian hoàn thành một dự án mất bao lâu? <b>+</b></button><div class="faq-a"><div>Các ấn phẩm đồ họa thường hoàn thiện trong 2–5 ngày. Với website thiết kế riêng, thời gian trung bình từ 1–3 tuần tùy theo quy mô tính năng.</div></div></div>
-  <div class="faq-item"><button class="faq-q">Tôi có thể yêu cầu chỉnh sửa mẫu thiết kế không? <b>+</b></button><div class="faq-a"><div>Có. Mỗi dự án đều có các vòng phản hồi và tinh chỉnh chi tiết để đảm bảo sản phẩm cuối cùng đúng với mong muốn của bạn nhất.</div></div></div>
- </div>
- <div class="section-seam" aria-hidden="true"></div>
+  <div>
+    <div class="eyebrow"><span class="sweep-text">HỎI ĐÁP</span></div>
+    <h2 class="reveal"><span class="sweep-text">Câu hỏi<br>thường gặp</span></h2>
+    <p class="faq-intro reveal">Một vài giải đáp nhanh về cách hoạt động của trang và tài khoản.</p>
+  </div>
+  <div>
+    <div class="faq-item">
+      <button class="faq-q" type="button"><span>Tài khoản tạo trên trang được lưu ở đâu?</span><b>+</b></button>
+      <div class="faq-a"><div>Thông tin tài khoản mẫu và phiên đăng nhập được lưu ngay trong localStorage của trình duyệt trên thiết bị của bạn.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button"><span>Đăng nhập Discord lấy tên và avatar như thế nào?</span><b>+</b></button>
+      <div class="faq-a"><div>Khi cấu hình clientId hợp lệ và đăng nhập qua Discord OAuth2, trang sẽ gọi API /api/users/@me để lấy tên hiển thị, username và ảnh đại diện.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button"><span>Có thể dùng giao diện này trên điện thoại không?</span><b>+</b></button>
+      <div class="faq-a"><div>Có, bố cục và thanh điều hướng đều được căn chỉnh để hiển thị gọn gàng trên cả màn hình nhỏ và màn hình lớn.</div></div>
+    </div>
+  </div>
+  <div class="section-seam"></div>
 </section>
 
 <section class="contact" id="contact">
- <div class="reveal"><div class="eyebrow">BẠN ĐANG CÓ Ý TƯỞNG?</div><h2 class="sweep-text">Cùng nhau<br><span class="sweep-text-subtle">sáng tạo.</span></h2><p class="contact-copy">Hãy cho tôi biết về thương hiệu, phong cách thiết kế bạn mong muốn và thời gian dự kiến ra mắt.<br><br>Bắt đầu từ một ý tưởng. Tôi sẽ hiện thực hóa nó.</p></div>
- <div class="contact-links reveal">
-  <a class="contact-link" href="mailto:minhhieu0811@gmail.com"><small>Email · Tư vấn &amp; Báo giá dự án</small><strong class="sweep-text">minhhieu0811@gmail.com ↗</strong></a>
-  <a class="contact-link" href="https://discordapp.com/users/1514250166952132628" target="_blank" rel="noopener"><small>Discord · Trao đổi trực tiếp</small><strong class="sweep-text">Discord ↗</strong></a>
-  <a class="contact-link" href="https://zyo.lol/dangtho09" target="_blank" rel="noopener"><small>Hồ sơ cá nhân</small><strong class="sweep-text">Portfolio &amp; Profile ↗</strong></a>
- </div>
- <div class="section-seam" aria-hidden="true"></div>
+  <div>
+    <div class="eyebrow"><span class="sweep-text">LIÊN HỆ</span></div>
+    <h2 class="reveal"><span class="sweep-text">Cùng tạo<br>sản phẩm</span></h2>
+    <p class="contact-copy reveal">Nếu bạn cần chỉnh sửa giao diện, hiệu ứng chuyển động hoặc tích hợp tính năng mới, hãy gửi lời nhắn.</p>
+    <a class="email-btn reveal" href="mailto:hello@example.com">Gửi email liên hệ</a>
+  </div>
+  <div class="socials reveal">
+    <a href="#home"><span>Trang chủ</span><span>&#8599;</span></a>
+    <a href="#work"><span>Dự án</span><span>&#8599;</span></a>
+    <a href="#services"><span>Dịch vụ</span><span>&#8599;</span></a>
+    <a href="#faq"><span>Hỏi đáp</span><span>&#8599;</span></a>
+  </div>
+  <div class="section-seam"></div>
 </section>
 
-<footer><div><div class="footer-brand sweep-text">[J] Minh Hiếu.</div><p>Thiết kế đồ họa mang bản sắc riêng.<br>Website chuẩn thẩm mỹ &amp; trải nghiệm.</p></div><div><p>© 2026 Minh Hiếu. Đã đăng ký bản quyền.</p><p>Thiết kế bằng sự chỉn chu.</p></div></footer>
+<footer>
+  <span>&copy; 2026 Minh Hiếu.</span>
+  <span>Thiết kế &amp; phát triển web.</span>
+</footer>
 
 <div class="account-page" id="accountPage" aria-hidden="true">
-  <div class="account-shell">
-    <div class="account-top-bar">
-      <button class="account-brand-btn" type="button" id="backHomeBtn" title="Về trang chủ"><span>[J]</span> Minh Hiếu.</button>
+  <div class="account-card" role="region" aria-label="Tài khoản và đăng nhập">
+    <div class="account-top-bar acc-anim-item">
+      <button class="account-brand-btn" type="button" id="backHomeBtn">&#8592; Trang chủ</button>
+      <span style="font-size:12px;color:#a4a8b2;">Tài khoản</span>
     </div>
 
-    <main class="account-card">
-      <div class="account-header">
-        <div class="account-badge"><span class="account-badge-dot" aria-hidden="true"></span>Cổng tài khoản</div>
-        <h1 id="accHeading">Đăng nhập</h1>
-        <p id="accSub">Tạo tài khoản nhanh rồi đăng nhập, hoặc đăng nhập bằng Discord.</p>
+    <div class="account-tabs acc-anim-item" role="tablist">
+      <button class="account-tab active" type="button" role="tab" aria-selected="true" data-acc-tab="login">Đăng nhập</button>
+      <button class="account-tab" type="button" role="tab" aria-selected="false" data-acc-tab="register">Tạo tài khoản</button>
+    </div>
+
+    <h2 class="account-heading acc-anim-item" id="accHeading">Đăng nhập</h2>
+    <p class="account-sub acc-anim-item" id="accSub">Nhập tài khoản và mật khẩu đã tạo hoặc đăng nhập bằng Discord.</p>
+
+    <form class="account-form active acc-anim-item" id="accLoginForm">
+      <div class="account-field acc-anim-item">
+        <label for="accLoginUser">Tên tài khoản</label>
+        <input id="accLoginUser" type="text" autocomplete="username" placeholder="Nhập tên tài khoản">
       </div>
-
-      <div class="account-tabs" role="tablist">
-        <button class="account-tab active" type="button" role="tab" aria-selected="true" data-acc-tab="login">Đăng nhập</button>
-        <button class="account-tab" type="button" role="tab" aria-selected="false" data-acc-tab="register">Tạo tài khoản</button>
+      <div class="account-field acc-anim-item">
+        <label for="accLoginPass">Mật khẩu</label>
+        <input id="accLoginPass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu">
       </div>
+      <button class="account-submit acc-anim-item" type="submit">Đăng nhập</button>
+      <div class="account-msg acc-anim-item" id="accLoginMsg" aria-live="polite"></div>
+    </form>
 
-      <form class="account-form active" id="accLoginForm" novalidate>
-        <div class="acc-group">
-          <label for="accLoginUser">Tên tài khoản</label>
-          <input class="acc-input" id="accLoginUser" type="text" placeholder="Nhập tên tài khoản đã tạo" required>
-        </div>
-        <div class="acc-group">
-          <label for="accLoginPass">Mật khẩu</label>
-          <input class="acc-input" id="accLoginPass" type="password" placeholder="Nhập mật khẩu" required>
-        </div>
-        <button class="acc-submit-btn" type="submit">Đăng nhập</button>
-
-        <div class="acc-divider">Hoặc</div>
-        <div class="acc-providers">
-          <button class="acc-provider-btn discord" type="button" data-discord-login>
-            <span>Đăng nhập với Discord</span>
-            <span>↗</span>
-          </button>
-        </div>
-        <div class="acc-msg" id="accLoginMsg" role="status" aria-live="polite"></div>
-      </form>
-
-      <div class="account-form" id="accRegisterForm">
-        <div class="acc-group">
-          <label for="accRegUser">Tên tài khoản</label>
-          <input class="acc-input" id="accRegUser" type="text" placeholder="Đặt tên tài khoản (ví dụ: minhieu)">
-        </div>
-        <div class="acc-group">
-          <label for="accRegPass">Mật khẩu</label>
-          <input class="acc-input" id="accRegPass" type="password" placeholder="Đặt mật khẩu (tối thiểu 4 ký tự)">
-        </div>
-        <button class="acc-submit-btn" type="button" id="accCreateBtn">Tạo tài khoản</button>
-
-        <div class="acc-divider">Hoặc</div>
-        <div class="acc-providers">
-          <button class="acc-provider-btn discord" type="button" data-discord-login>
-            <span>Đăng nhập với Discord</span>
-            <span>↗</span>
-          </button>
-        </div>
-        <div class="acc-msg" id="accRegisterMsg" role="status" aria-live="polite"></div>
+    <form class="account-form acc-anim-item" id="accRegisterForm">
+      <div class="account-field acc-anim-item">
+        <label for="accRegUser">Tên tài khoản mới</label>
+        <input id="accRegUser" type="text" autocomplete="username" placeholder="Ít nhất 1 ký tự">
       </div>
-
-      <div class="acc-session-box" id="accSessionBox" hidden>
-        <span id="accSessionText">Chưa đăng nhập</span>
-        <button class="acc-logout-btn" type="button" id="accLogoutBtn">Đăng xuất</button>
+      <div class="account-field acc-anim-item">
+        <label for="accRegPass">Mật khẩu mới</label>
+        <input id="accRegPass" type="password" autocomplete="new-password" placeholder="Ít nhất 4 ký tự">
       </div>
-    </main>
+      <button class="account-submit acc-anim-item" type="button" id="accCreateBtn">Tạo tài khoản</button>
+      <div class="account-msg acc-anim-item" id="accRegisterMsg" aria-live="polite"></div>
+    </form>
+
+    <div class="account-divider acc-anim-item">hoặc</div>
+
+    <button class="discord-login-btn acc-anim-item" type="button" data-discord-login>
+      <span>Đăng nhập với Discord</span>
+    </button>
+
+    <div class="account-session-box acc-anim-item" id="accSessionBox" hidden>
+      <span id="accSessionText">Chưa đăng nhập</span>
+      <div class="account-session-actions">
+        <button class="account-profile-btn" type="button" id="sessionOpenProfileBtn">Hồ sơ</button>
+        <button class="account-logout-btn" type="button" id="accLogoutBtn">Đăng xuất</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-// Cấu hình Discord OAuth2 (nếu có Discord App Client ID, điền vào đây để chuyển hướng OAuth thật)
 const DISCORD_CONFIG = {
-  clientId: '',
+  clientId: '1586736908950569091',
   redirectUri: window.location.origin + window.location.pathname
 };
 
@@ -1862,7 +2060,7 @@ window.addEventListener('pointermove',e=>{
 function isLightBackgroundAt(x, y){
  const el = document.elementFromPoint(x, y);
  if(!el) return false;
- if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn')) return false;
+ if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn, .discord-profile-card')) return false;
  if(el.closest('.home-shell, .work, .faq, .contact, footer, .btn-light, .account-page')) return true;
  return true;
 }
@@ -2017,6 +2215,8 @@ function smoothScrollTo(target){
 }
 
 const openAccountBtn = document.getElementById('openAccountBtn');
+const openProfileBtn = document.getElementById('openProfileBtn');
+const sessionOpenProfileBtn = document.getElementById('sessionOpenProfileBtn');
 const floatingAccountBtn = document.getElementById('floatingAccountBtn');
 const backHomeBtn = document.getElementById('backHomeBtn');
 const accountPage = document.getElementById('accountPage');
@@ -2031,8 +2231,44 @@ const accSessionBox = document.getElementById('accSessionBox');
 const accSessionText = document.getElementById('accSessionText');
 const accLogoutBtn = document.getElementById('accLogoutBtn');
 
+const discordProfileModal = document.getElementById('discordProfileModal');
+const closeProfileBtn = document.getElementById('closeProfileBtn');
+const discordAvatarImg = document.getElementById('discordAvatarImg');
+const discordProfileName = document.getElementById('discordProfileName');
+const discordProfileTag = document.getElementById('discordProfileTag');
+const discordProfileStatus = document.getElementById('discordProfileStatus');
+const profileDiscordLoginBtn = document.getElementById('profileDiscordLoginBtn');
+const profileOpenAccountBtn = document.getElementById('profileOpenAccountBtn');
+
 const USERS_KEY = 'mh_demo_users_v1';
 const SESSION_KEY = 'mh_demo_session_v1';
+const DISCORD_PROFILE_KEY = 'mh_discord_profile_v1';
+const DEFAULT_AVATAR = 'https://cdn.discordapp.com/embed/avatars/0.png';
+
+function playAccountFadeAnimation(){
+  const card = document.querySelector('#accountPage .account-card');
+  if(card){
+    card.style.animation = 'none';
+    void card.offsetHeight;
+    card.style.animation = '';
+  }
+  const items = document.querySelectorAll('#accountPage .acc-anim-item');
+  items.forEach((el, idx) => {
+    el.style.setProperty('--stagger', `${Math.min(idx * 0.045, 0.36)}s`);
+    el.style.animation = 'none';
+    void el.offsetHeight;
+    el.style.animation = '';
+  });
+}
+
+function ensureProfileButtonVisible(){
+  if(openProfileBtn){
+    openProfileBtn.style.display = 'inline-flex';
+  }
+  if(sessionOpenProfileBtn){
+    sessionOpenProfileBtn.style.display = 'inline-flex';
+  }
+}
 
 function getSavedUsers(){
   try {
@@ -2054,7 +2290,74 @@ function getActiveSession(){
   }
 }
 
+function getDiscordProfile(){
+  try {
+    return JSON.parse(localStorage.getItem(DISCORD_PROFILE_KEY) || 'null');
+  } catch {
+    return null;
+  }
+}
+
+function buildDiscordAvatarUrl(userId, avatarHash){
+  if(userId && avatarHash){
+    const ext = avatarHash.startsWith('a_') ? 'gif' : 'png';
+    return `https://cdn.discordapp.com/avatars/${userId}/${avatarHash}.${ext}?size=256`;
+  }
+  try {
+    const idx = userId ? Number((BigInt(userId) >> 22n) % 6n) : 0;
+    return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
+  } catch {
+    return DEFAULT_AVATAR;
+  }
+}
+
+if(discordAvatarImg){
+  discordAvatarImg.onerror = () => {
+    discordAvatarImg.onerror = null;
+    discordAvatarImg.src = DEFAULT_AVATAR;
+  };
+}
+
+function renderDiscordProfileModal(){
+  ensureProfileButtonVisible();
+  const profile = getDiscordProfile();
+  if(profile){
+    const resolvedAvatar = profile.avatarUrl || buildDiscordAvatarUrl(profile.id, profile.avatar) || DEFAULT_AVATAR;
+    discordAvatarImg.src = `${resolvedAvatar}${resolvedAvatar.includes('?') ? '&' : '?'}t=${Date.now()}`;
+    discordProfileName.textContent = profile.displayName || profile.username || 'Discord User';
+    discordProfileTag.textContent = `@${profile.username || 'discord_user'}`;
+    discordProfileStatus.textContent = profile.id
+      ? `Đã kết nối Discord · ID: ${profile.id}`
+      : 'Đã kết nối tài khoản Discord';
+    profileDiscordLoginBtn.textContent = 'Đổi tài khoản Discord';
+    if(openProfileBtn){
+      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${profile.displayName || profile.username || 'Discord'})`;
+    }
+  } else {
+    discordAvatarImg.src = DEFAULT_AVATAR;
+    discordProfileName.textContent = 'Chưa có hồ sơ Discord';
+    discordProfileTag.textContent = '@chua_dang_nhap';
+    discordProfileStatus.textContent = 'Bấm nút bên dưới để đăng nhập Discord và hiện tên + avatar.';
+    profileDiscordLoginBtn.textContent = 'Đăng nhập với Discord';
+    if(openProfileBtn){
+      openProfileBtn.querySelector('span').textContent = 'Hồ sơ';
+    }
+  }
+}
+
+function openDiscordProfileModal(){
+  renderDiscordProfileModal();
+  discordProfileModal.classList.add('open');
+  discordProfileModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeDiscordProfileModal(){
+  discordProfileModal.classList.remove('open');
+  discordProfileModal.setAttribute('aria-hidden', 'true');
+}
+
 function renderSessionUI(){
+  ensureProfileButtonVisible();
   const session = getActiveSession();
   if(session){
     accSessionBox.hidden = false;
@@ -2067,11 +2370,35 @@ function renderSessionUI(){
     floatingAccountBtn.classList.remove('has-user');
     floatingAccountBtn.title = 'Tài khoản';
   }
+  renderDiscordProfileModal();
 }
 
 function setActiveSession(username, method){
   localStorage.setItem(SESSION_KEY, JSON.stringify({ username, method }));
   renderSessionUI();
+}
+
+function startDiscordLogin(){
+  if(DISCORD_CONFIG.clientId){
+    const authUrl = new URL('https://discord.com/oauth2/authorize');
+    authUrl.searchParams.set('client_id', DISCORD_CONFIG.clientId);
+    authUrl.searchParams.set('response_type', 'token');
+    authUrl.searchParams.set('redirect_uri', DISCORD_CONFIG.redirectUri);
+    authUrl.searchParams.set('scope', 'identify');
+    window.location.href = authUrl.toString();
+    return;
+  }
+
+  const demoDiscord = {
+    id: '1514250166952132628',
+    username: 'minhhieu_discord',
+    displayName: 'Minh Hiếu',
+    avatar: null,
+    avatarUrl: 'https://cdn.discordapp.com/embed/avatars/1.png'
+  };
+  localStorage.setItem(DISCORD_PROFILE_KEY, JSON.stringify(demoDiscord));
+  setActiveSession(demoDiscord.displayName, 'Discord');
+  openDiscordProfileModal();
 }
 
 function switchAccountTab(tabName){
@@ -2091,15 +2418,18 @@ function switchAccountTab(tabName){
   accRegisterMsg.textContent = '';
   accLoginMsg.classList.remove('error');
   accRegisterMsg.classList.remove('error');
+  playAccountFadeAnimation();
 }
 
 function showAccountView(tabName = 'login'){
+  closeDiscordProfileModal();
   document.body.classList.add('account-view');
   accountPage.setAttribute('aria-hidden', 'false');
   document.querySelectorAll('.top-nav a.nav-item').forEach(a => a.classList.remove('active'));
   openAccountBtn.classList.add('active');
   switchAccountTab(tabName);
   renderSessionUI();
+  playAccountFadeAnimation();
   window.scrollTo(0, 0);
   wheelTarget = wheelCurrent = 0;
 }
@@ -2108,6 +2438,7 @@ function hideAccountView(anchorSelector = null){
   document.body.classList.remove('account-view');
   accountPage.setAttribute('aria-hidden', 'true');
   openAccountBtn.classList.remove('active');
+  ensureProfileButtonVisible();
   if(anchorSelector){
     const target = document.querySelector(anchorSelector);
     if(target){
@@ -2118,8 +2449,17 @@ function hideAccountView(anchorSelector = null){
 }
 
 openAccountBtn.addEventListener('click', () => showAccountView('login'));
+openProfileBtn.addEventListener('click', openDiscordProfileModal);
+sessionOpenProfileBtn.addEventListener('click', openDiscordProfileModal);
 floatingAccountBtn.addEventListener('click', () => showAccountView('login'));
 backHomeBtn.addEventListener('click', () => hideAccountView('#home'));
+closeProfileBtn.addEventListener('click', closeDiscordProfileModal);
+profileDiscordLoginBtn.addEventListener('click', startDiscordLogin);
+profileOpenAccountBtn.addEventListener('click', () => showAccountView('login'));
+
+discordProfileModal.addEventListener('click', e => {
+  if(e.target === discordProfileModal) closeDiscordProfileModal();
+});
 
 accTabs.forEach(tab => {
   tab.addEventListener('click', () => switchAccountTab(tab.dataset.accTab));
@@ -2184,33 +2524,18 @@ accLoginForm.addEventListener('submit', e => {
 });
 
 document.querySelectorAll('[data-discord-login]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if(DISCORD_CONFIG.clientId){
-      const authUrl = new URL('https://discord.com/oauth2/authorize');
-      authUrl.searchParams.set('client_id', DISCORD_CONFIG.clientId);
-      authUrl.searchParams.set('response_type', 'token');
-      authUrl.searchParams.set('redirect_uri', DISCORD_CONFIG.redirectUri);
-      authUrl.searchParams.set('scope', 'identify');
-      window.location.href = authUrl.toString();
-      return;
-    }
-
-    setActiveSession('discord_user', 'Discord');
-    switchAccountTab('login');
-    accLoginMsg.classList.remove('error');
-    accLoginMsg.textContent = 'Đã đăng nhập với Discord (chế độ thử nghiệm; điền clientId vào DISCORD_CONFIG để dùng OAuth thật).';
-  });
+  btn.addEventListener('click', startDiscordLogin);
 });
 
 accLogoutBtn.addEventListener('click', () => {
   localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(DISCORD_PROFILE_KEY);
   renderSessionUI();
   accLoginMsg.classList.remove('error');
   accRegisterMsg.classList.remove('error');
   accLoginMsg.textContent = 'Đã đăng xuất.';
 });
 
-// Tự bắt access_token từ Discord OAuth2 nếu quay lại từ discord.com
 if(window.location.hash && window.location.hash.includes('access_token=')){
   const params = new URLSearchParams(window.location.hash.slice(1));
   const token = params.get('access_token');
@@ -2218,15 +2543,28 @@ if(window.location.hash && window.location.hash.includes('access_token=')){
     fetch('https://discord.com/api/users/@me', {
       headers: { Authorization: `Bearer ${token}` }
     })
-      .then(res => res.ok ? res.json() : null)
+      .then(res => res.ok ? res.json() : Promise.reject(new Error('Không lấy được thông tin Discord')))
       .then(profile => {
-        const displayName = profile?.global_name || profile?.username || 'Discord User';
+        const displayName = profile.global_name || profile.username || 'Discord User';
+        const avatarUrl = buildDiscordAvatarUrl(profile.id, profile.avatar);
+        localStorage.setItem(DISCORD_PROFILE_KEY, JSON.stringify({
+          id: profile.id,
+          username: profile.username,
+          displayName,
+          avatar: profile.avatar,
+          avatarUrl
+        }));
         setActiveSession(displayName, 'Discord');
-        showAccountView('login');
-        accLoginMsg.textContent = `Đã đăng nhập với Discord: ${displayName}.`;
-        history.replaceState(null, '', window.location.pathname + window.location.search);
+        if(window.location.protocol.startsWith('http')){
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        openDiscordProfileModal();
       })
-      .catch(() => {});
+      .catch(() => {
+        showAccountView('login');
+        accLoginMsg.classList.add('error');
+        accLoginMsg.textContent = 'Không tải được hồ sơ Discord. Hãy kiểm tra lại Redirect URI và Client ID.';
+      });
   }
 }
 
