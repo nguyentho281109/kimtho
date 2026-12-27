@@ -165,7 +165,7 @@ button{font:inherit}
   50% { transform: scale(1.25); opacity: 0.65; box-shadow: 0 0 0 6px rgba(255,255,255,0); }
 }
 
-/* Thanh điều hướng Dynamic Island — mượt êm trên GPU */
+/* Thanh điều hướng Dynamic Island */
 .top-nav-wrap{
   position:fixed;
   top:0;
@@ -352,7 +352,128 @@ button{font:inherit}
   box-shadow:0 0 8px rgba(52,211,153,0.8);
 }
 
-/* Khung trang chủ gọn gàng — góc bo tròn mềm mại */
+/* Hộp Hồ sơ Discord khi bấm nút Hồ sơ */
+.discord-profile-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(9,9,11,0.56);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:60;
+}
+.discord-profile-modal.open{
+  display:flex;
+  animation:panelFade 0.28s var(--ease-smooth);
+}
+.discord-profile-card{
+  position:relative;
+  width:100%;
+  max-width:360px;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255,255,255,0.12), transparent 72%),
+    var(--hero-bg);
+  color:var(--on-dark);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:26px;
+  padding:26px 24px 24px;
+  box-shadow:0 26px 60px rgba(0,0,0,0.45);
+  text-align:center;
+}
+.discord-profile-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:32px;
+  height:32px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.05);
+  color:#f4f3ef;
+  font-size:15px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.discord-profile-close:hover{
+  background:rgba(255,255,255,0.14);
+}
+.discord-avatar-wrap{
+  width:88px;
+  height:88px;
+  margin:6px auto 14px;
+  border-radius:999px;
+  padding:3px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.08));
+}
+.discord-avatar-img{
+  width:100%;
+  height:100%;
+  border-radius:999px;
+  object-fit:cover;
+  display:block;
+  background:#15171c;
+}
+.discord-profile-name{
+  font-family:var(--font-display);
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  margin:0;
+}
+.discord-profile-tag{
+  font-size:12.5px;
+  color:var(--on-dark-muted);
+  margin-top:4px;
+}
+.discord-profile-status{
+  margin-top:14px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  font-size:12px;
+  color:#d2d5dc;
+  line-height:1.5;
+}
+.discord-profile-actions{
+  margin-top:16px;
+  display:grid;
+  gap:8px;
+}
+.discord-action-btn{
+  width:100%;
+  padding:11px 16px;
+  border-radius:999px;
+  border:0;
+  background:#f4f3ef;
+  color:#111214;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+.discord-action-btn:hover{
+  background:#e4e2da;
+}
+.discord-secondary-btn{
+  width:100%;
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.16);
+  background:transparent;
+  color:#f4f3ef;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.discord-secondary-btn:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+/* Khung trang chủ */
 .home-shell{
   min-height:90svh;
   padding:74px 18px 36px;
@@ -439,7 +560,6 @@ button{font:inherit}
   box-shadow:0 28px 64px rgba(10,10,12,0.2);
 }
 
-/* Vệt sáng quét chéo tinh tế bên trong khung hero */
 .hero-box::after{
   content:'';
   position:absolute;
@@ -1533,12 +1653,31 @@ body.account-view footer{
    <a class="nav-item" href="#work"><span>Dự án</span></a>
    <a class="nav-item" href="#services"><span>Dịch vụ</span></a>
    <button class="nav-item" type="button" id="openAccountBtn"><span>Tài khoản</span></button>
+   <button class="nav-item" type="button" id="openProfileBtn"><span>Hồ sơ</span></button>
   </div>
   <a class="nav-cta" href="#contact"><span>Đặt thiết kế ↗</span></a>
  </nav>
 </div>
 
 <button class="floating-account-btn" type="button" id="floatingAccountBtn" aria-label="Mở tài khoản" title="Tài khoản">[J]</button>
+
+<div class="discord-profile-modal" id="discordProfileModal" aria-hidden="true">
+  <div class="discord-profile-card" role="dialog" aria-modal="true" aria-labelledby="discordProfileName">
+    <button class="discord-profile-close" type="button" id="closeProfileBtn" aria-label="Đóng hồ sơ">×</button>
+    <div class="discord-avatar-wrap">
+      <img class="discord-avatar-img" id="discordAvatarImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar Discord">
+    </div>
+    <h2 class="discord-profile-name" id="discordProfileName">Chưa có hồ sơ Discord</h2>
+    <div class="discord-profile-tag" id="discordProfileTag">@chua_dang_nhap</div>
+    <div class="discord-profile-status" id="discordProfileStatus">
+      Đăng nhập bằng Discord để hiển thị tên và ảnh đại diện của bạn tại đây.
+    </div>
+    <div class="discord-profile-actions">
+      <button class="discord-action-btn" type="button" id="profileDiscordLoginBtn">Đăng nhập với Discord</button>
+      <button class="discord-secondary-btn" type="button" id="profileOpenAccountBtn">Mở trang Tài khoản</button>
+    </div>
+  </div>
+</div>
 
 <div class="home-shell" id="home">
   <div class="hero-header-row">
@@ -1861,7 +2000,7 @@ window.addEventListener('pointermove',e=>{
 function isLightBackgroundAt(x, y){
  const el = document.elementFromPoint(x, y);
  if(!el) return false;
- if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn')) return false;
+ if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn, .discord-profile-card')) return false;
  if(el.closest('.home-shell, .work, .faq, .contact, footer, .btn-light, .account-page')) return true;
  return true;
 }
@@ -2016,6 +2155,7 @@ function smoothScrollTo(target){
 }
 
 const openAccountBtn = document.getElementById('openAccountBtn');
+const openProfileBtn = document.getElementById('openProfileBtn');
 const floatingAccountBtn = document.getElementById('floatingAccountBtn');
 const backHomeBtn = document.getElementById('backHomeBtn');
 const accountPage = document.getElementById('accountPage');
@@ -2030,8 +2170,18 @@ const accSessionBox = document.getElementById('accSessionBox');
 const accSessionText = document.getElementById('accSessionText');
 const accLogoutBtn = document.getElementById('accLogoutBtn');
 
+const discordProfileModal = document.getElementById('discordProfileModal');
+const closeProfileBtn = document.getElementById('closeProfileBtn');
+const discordAvatarImg = document.getElementById('discordAvatarImg');
+const discordProfileName = document.getElementById('discordProfileName');
+const discordProfileTag = document.getElementById('discordProfileTag');
+const discordProfileStatus = document.getElementById('discordProfileStatus');
+const profileDiscordLoginBtn = document.getElementById('profileDiscordLoginBtn');
+const profileOpenAccountBtn = document.getElementById('profileOpenAccountBtn');
+
 const USERS_KEY = 'mh_demo_users_v1';
 const SESSION_KEY = 'mh_demo_session_v1';
+const DISCORD_PROFILE_KEY = 'mh_discord_profile_v1';
 
 function getSavedUsers(){
   try {
@@ -2053,6 +2203,53 @@ function getActiveSession(){
   }
 }
 
+function getDiscordProfile(){
+  try {
+    return JSON.parse(localStorage.getItem(DISCORD_PROFILE_KEY) || 'null');
+  } catch {
+    return null;
+  }
+}
+
+function buildDiscordAvatarUrl(userId, avatarHash){
+  if(userId && avatarHash){
+    const ext = avatarHash.startsWith('a_') ? 'gif' : 'png';
+    return `https://cdn.discordapp.com/avatars/${userId}/${avatarHash}.${ext}?size=256`;
+  }
+  const index = userId ? (BigInt(userId) >> 22n) % 6n : 0n;
+  return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
+}
+
+function renderDiscordProfileModal(){
+  const profile = getDiscordProfile();
+  if(profile){
+    discordAvatarImg.src = profile.avatarUrl || buildDiscordAvatarUrl(profile.id, profile.avatar);
+    discordProfileName.textContent = profile.displayName || profile.username || 'Discord User';
+    discordProfileTag.textContent = `@${profile.username || 'discord_user'}`;
+    discordProfileStatus.textContent = profile.id
+      ? `Đã kết nối Discord · ID: ${profile.id}`
+      : 'Đã kết nối tài khoản Discord';
+    profileDiscordLoginBtn.textContent = 'Đổi tài khoản Discord';
+  } else {
+    discordAvatarImg.src = 'https://cdn.discordapp.com/embed/avatars/0.png';
+    discordProfileName.textContent = 'Chưa có hồ sơ Discord';
+    discordProfileTag.textContent = '@chua_dang_nhap';
+    discordProfileStatus.textContent = 'Bấm nút bên dưới để đăng nhập Discord và hiện tên + avatar.';
+    profileDiscordLoginBtn.textContent = 'Đăng nhập với Discord';
+  }
+}
+
+function openDiscordProfileModal(){
+  renderDiscordProfileModal();
+  discordProfileModal.classList.add('open');
+  discordProfileModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeDiscordProfileModal(){
+  discordProfileModal.classList.remove('open');
+  discordProfileModal.setAttribute('aria-hidden', 'true');
+}
+
 function renderSessionUI(){
   const session = getActiveSession();
   if(session){
@@ -2066,11 +2263,38 @@ function renderSessionUI(){
     floatingAccountBtn.classList.remove('has-user');
     floatingAccountBtn.title = 'Tài khoản';
   }
+  renderDiscordProfileModal();
 }
 
 function setActiveSession(username, method){
   localStorage.setItem(SESSION_KEY, JSON.stringify({ username, method }));
   renderSessionUI();
+}
+
+function startDiscordLogin(){
+  if(DISCORD_CONFIG.clientId){
+    const authUrl = new URL('https://discord.com/oauth2/authorize');
+    authUrl.searchParams.set('client_id', DISCORD_CONFIG.clientId);
+    authUrl.searchParams.set('response_type', 'token');
+    authUrl.searchParams.set('redirect_uri', DISCORD_CONFIG.redirectUri);
+    authUrl.searchParams.set('scope', 'identify');
+    window.location.href = authUrl.toString();
+    return;
+  }
+
+  const demoDiscord = {
+    id: '1514250166952132628',
+    username: 'minhhieu_discord',
+    displayName: 'Minh Hiếu',
+    avatar: null,
+    avatarUrl: 'https://cdn.discordapp.com/embed/avatars/1.png'
+  };
+  localStorage.setItem(DISCORD_PROFILE_KEY, JSON.stringify(demoDiscord));
+  setActiveSession(demoDiscord.displayName, 'Discord');
+  closeDiscordProfileModal();
+  showAccountView('login');
+  accLoginMsg.classList.remove('error');
+  accLoginMsg.textContent = 'Đã cập nhật hồ sơ Discord mẫu (thêm clientId để lấy avatar thật từ Discord).';
 }
 
 function switchAccountTab(tabName){
@@ -2093,6 +2317,7 @@ function switchAccountTab(tabName){
 }
 
 function showAccountView(tabName = 'login'){
+  closeDiscordProfileModal();
   document.body.classList.add('account-view');
   accountPage.setAttribute('aria-hidden', 'false');
   document.querySelectorAll('.top-nav a.nav-item').forEach(a => a.classList.remove('active'));
@@ -2117,8 +2342,16 @@ function hideAccountView(anchorSelector = null){
 }
 
 openAccountBtn.addEventListener('click', () => showAccountView('login'));
+openProfileBtn.addEventListener('click', openDiscordProfileModal);
 floatingAccountBtn.addEventListener('click', () => showAccountView('login'));
 backHomeBtn.addEventListener('click', () => hideAccountView('#home'));
+closeProfileBtn.addEventListener('click', closeDiscordProfileModal);
+profileDiscordLoginBtn.addEventListener('click', startDiscordLogin);
+profileOpenAccountBtn.addEventListener('click', () => showAccountView('login'));
+
+discordProfileModal.addEventListener('click', e => {
+  if(e.target === discordProfileModal) closeDiscordProfileModal();
+});
 
 accTabs.forEach(tab => {
   tab.addEventListener('click', () => switchAccountTab(tab.dataset.accTab));
@@ -2183,26 +2416,12 @@ accLoginForm.addEventListener('submit', e => {
 });
 
 document.querySelectorAll('[data-discord-login]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if(DISCORD_CONFIG.clientId){
-      const authUrl = new URL('https://discord.com/oauth2/authorize');
-      authUrl.searchParams.set('client_id', DISCORD_CONFIG.clientId);
-      authUrl.searchParams.set('response_type', 'token');
-      authUrl.searchParams.set('redirect_uri', DISCORD_CONFIG.redirectUri);
-      authUrl.searchParams.set('scope', 'identify');
-      window.location.href = authUrl.toString();
-      return;
-    }
-
-    setActiveSession('discord_user', 'Discord');
-    switchAccountTab('login');
-    accLoginMsg.classList.remove('error');
-    accLoginMsg.textContent = 'Đã đăng nhập với Discord (chế độ thử nghiệm; điền clientId vào DISCORD_CONFIG để dùng OAuth thật).';
-  });
+  btn.addEventListener('click', startDiscordLogin);
 });
 
 accLogoutBtn.addEventListener('click', () => {
   localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(DISCORD_PROFILE_KEY);
   renderSessionUI();
   accLoginMsg.classList.remove('error');
   accRegisterMsg.classList.remove('error');
@@ -2218,7 +2437,16 @@ if(window.location.hash && window.location.hash.includes('access_token=')){
     })
       .then(res => res.ok ? res.json() : null)
       .then(profile => {
-        const displayName = profile?.global_name || profile?.username || 'Discord User';
+        if(!profile) return;
+        const displayName = profile.global_name || profile.username || 'Discord User';
+        const avatarUrl = buildDiscordAvatarUrl(profile.id, profile.avatar);
+        localStorage.setItem(DISCORD_PROFILE_KEY, JSON.stringify({
+          id: profile.id,
+          username: profile.username,
+          displayName,
+          avatar: profile.avatar,
+          avatarUrl
+        }));
         setActiveSession(displayName, 'Discord');
         showAccountView('login');
         accLoginMsg.textContent = `Đã đăng nhập với Discord: ${displayName}.`;
