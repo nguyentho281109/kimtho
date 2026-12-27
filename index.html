@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090b">
-<title>Minh Hiếu & July</title>
+<title>Minh Hiếu </title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
 :root{
@@ -165,46 +165,7 @@ button{font:inherit}
   50% { transform: scale(1.25); opacity: 0.65; box-shadow: 0 0 0 6px rgba(255,255,255,0); }
 }
 
-@keyframes panelFade{
-  from{opacity:0;transform:translate3d(0, 10px, 0)}
-  to{opacity:1;transform:translate3d(0, 0, 0)}
-}
-
-/* Animation hiện dần cho trang đăng nhập */
-@keyframes accountPageFadeIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes accountCardFadeIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes accountItemFadeIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* Thanh điều hướng Dynamic Island */
+/* Thanh điều hướng Dynamic Island — mượt êm trên GPU */
 .top-nav-wrap{
   position:fixed;
   top:0;
@@ -349,7 +310,7 @@ button{font:inherit}
 .top-nav .nav-cta:hover{background:#e2dfd7;transform:scale(1.03);box-shadow:0 4px 18px rgba(244,243,239,.24)}
 .top-nav .nav-cta:active{transform:scale(0.96)}
 
-/* Nút tròn góc phải màn hình */
+/* Nút tròn góc phải màn hình — mở giao diện tài khoản */
 .floating-account-btn{
   position:fixed;
   right:20px;
@@ -391,128 +352,7 @@ button{font:inherit}
   box-shadow:0 0 8px rgba(52,211,153,0.8);
 }
 
-/* Hộp Hồ sơ Discord */
-.discord-profile-modal{
-  position:fixed;
-  inset:0;
-  background:rgba(9,9,11,0.56);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  z-index:60;
-}
-.discord-profile-modal.open{
-  display:flex;
-  animation:panelFade 0.28s var(--ease-smooth);
-}
-.discord-profile-card{
-  position:relative;
-  width:100%;
-  max-width:360px;
-  background:
-    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255,255,255,0.12), transparent 72%),
-    var(--hero-bg);
-  color:var(--on-dark);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:26px;
-  padding:26px 24px 24px;
-  box-shadow:0 26px 60px rgba(0,0,0,0.45);
-  text-align:center;
-}
-.discord-profile-close{
-  position:absolute;
-  top:14px;
-  right:14px;
-  width:32px;
-  height:32px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,0.14);
-  background:rgba(255,255,255,0.05);
-  color:#f4f3ef;
-  font-size:15px;
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-}
-.discord-profile-close:hover{
-  background:rgba(255,255,255,0.14);
-}
-.discord-avatar-wrap{
-  width:88px;
-  height:88px;
-  margin:6px auto 14px;
-  border-radius:999px;
-  padding:3px;
-  background:linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.08));
-}
-.discord-avatar-img{
-  width:100%;
-  height:100%;
-  border-radius:999px;
-  object-fit:cover;
-  display:block;
-  background:#15171c;
-}
-.discord-profile-name{
-  font-family:var(--font-display);
-  font-size:21px;
-  font-weight:700;
-  letter-spacing:-0.02em;
-  margin:0;
-}
-.discord-profile-tag{
-  font-size:12.5px;
-  color:var(--on-dark-muted);
-  margin-top:4px;
-}
-.discord-profile-status{
-  margin-top:14px;
-  padding:10px 14px;
-  border-radius:14px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.08);
-  font-size:12px;
-  color:#d2d5dc;
-  line-height:1.5;
-}
-.discord-profile-actions{
-  margin-top:16px;
-  display:grid;
-  gap:8px;
-}
-.discord-action-btn{
-  width:100%;
-  padding:11px 16px;
-  border-radius:999px;
-  border:0;
-  background:#f4f3ef;
-  color:#111214;
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-}
-.discord-action-btn:hover{
-  background:#e4e2da;
-}
-.discord-secondary-btn{
-  width:100%;
-  padding:10px 16px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,0.16);
-  background:transparent;
-  color:#f4f3ef;
-  font-size:12.5px;
-  font-weight:600;
-  cursor:pointer;
-}
-.discord-secondary-btn:hover{
-  background:rgba(255,255,255,0.08);
-}
-
-/* Khung trang chủ */
+/* Khung trang chủ gọn gàng — góc bo tròn mềm mại */
 .home-shell{
   min-height:90svh;
   padding:74px 18px 36px;
@@ -599,6 +439,7 @@ button{font:inherit}
   box-shadow:0 28px 64px rgba(10,10,12,0.2);
 }
 
+/* Vệt sáng quét chéo tinh tế bên trong khung hero */
 .hero-box::after{
   content:'';
   position:absolute;
@@ -1127,6 +968,10 @@ section{
 
 .flow-panel{display:none}
 .flow-panel.active{display:block;animation:panelFade 0.6s var(--ease-smooth)}
+@keyframes panelFade{
+  from{opacity:0;transform:translate3d(0, 10px, 0)}
+  to{opacity:1;transform:translate3d(0, 0, 0)}
+}
 
 .flow-step-item{
   display:flex;
@@ -1309,71 +1154,41 @@ section{
   clip-path:polygon(0 16px, 84% 16px, 87% 0, 100% 0, 100% 100%, 0 100%);
 }
 .contact h2{font-family:var(--font-display);font-size:clamp(48px,6.2vw,92px);letter-spacing:-.035em;line-height:.98;margin:0;font-weight:700}
-.contact-copy{font-size:13.5px;color:var(--muted);line-height:1.8;margin-top:20px;max-width:340px}
-.email-btn{
-  display:inline-block;
-  margin-top:34px;
-  background:#111214;
-  color:#ffffff;
-  padding:15px 30px;
-  border-radius:999px;
-  font-family:var(--font-display);
-  font-size:13.5px;
-  font-weight:700;
-  box-shadow:0 10px 24px rgba(17,18,20,0.14);
-  transition:transform 0.6s var(--ease-smooth), background-color 0.4s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
-}
-.email-btn:hover{transform:translate3d(0, -3px, 0) scale(1.03);background:#25282e;box-shadow:0 16px 32px rgba(17,18,20,0.2)}
-.email-btn:active{transform:scale(0.97)}
-.socials{display:grid;margin-top:10px}
-.socials a{
-  display:flex;
-  justify-content:space-between;
-  padding:22px 0;
-  border-bottom:1px solid var(--line);
-  color:var(--muted);
-  font-size:13.5px;
-  transition:color 0.5s var(--ease-smooth), padding-left 0.7s var(--ease-smooth);
-}
-.socials a:hover{color:var(--white);padding-left:8px}
+.contact-copy{font-size:13.5px;color:var(--muted);line-height:1.9;margin-top:30px;max-width:340px}
+.contact-links{border-top:1px solid var(--line)}
+.contact-link{display:block;padding:26px 0;border-bottom:1px solid var(--line);transition:transform 0.75s var(--ease-smooth), border-color 0.45s var(--ease-smooth), padding-left 0.6s var(--ease-smooth)}
+.contact-link:hover{transform:translate3d(10px, 0, 0);border-color:#9aa1ac;padding-left:6px}
+.contact-link:active{transform:translate3d(6px, 0, 0) scale(0.99)}
+.contact-link small{display:block;color:var(--muted);font-size:11.5px;font-weight:500;margin-bottom:8px;letter-spacing:.03em}
+.contact-link strong{font-family:var(--font-display);font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.02em}
 
-footer{
-  background:#ffffff;
-  color:var(--muted);
-  padding:50px max(7vw,24px);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-  font-size:12px;
-  border-top:1px solid var(--line);
-}
+footer{background:#ffffff;border-top:1px solid var(--line);padding:55px max(7vw,24px) 45px;display:flex;justify-content:space-between;gap:30px;align-items:flex-end;color:var(--muted);font-size:11.5px}
+footer .footer-brand{font-family:var(--font-display);color:var(--white);font-size:22px;font-weight:700;margin-bottom:16px;letter-spacing:-0.025em}
+footer p{line-height:1.9;margin:0}
 
-/* Trang Tài khoản / Đăng nhập */
+/* Giao diện Tài khoản đồng bộ với trang chủ */
 .account-page{
   display:none;
   min-height:100svh;
-  padding:110px 18px 64px;
-  background:var(--bg);
+  padding:88px 18px 48px;
   position:relative;
-  opacity:0;
+  background:var(--bg);
 }
 .account-page::before{
   content:'';
-  position:absolute;
+  position:fixed;
   inset:0;
   background-image:
     linear-gradient(to right, rgba(17,18,20,0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(17,18,20,0.03) 1px, transparent 1px);
   background-size:44px 44px;
   pointer-events:none;
+  z-index:0;
 }
 body.account-view .account-page{
   display:flex;
   align-items:center;
   justify-content:center;
-  animation:accountPageFadeIn 0.55s var(--ease-smooth) forwards;
 }
 body.account-view .home-shell,
 body.account-view section,
@@ -1381,851 +1196,32 @@ body.account-view footer{
   display:none;
 }
 
-.account-card{
+.account-shell{
   position:relative;
   z-index:2;
   width:100%;
-  max-width:430px;
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,255,255,0.11), transparent 72%),
-    var(--hero-bg);
-  color:var(--on-dark);
-  border-radius:26px;
-  border:1px solid rgba(255,255,255,0.1);
-  padding:30px 28px 28px;
-  box-shadow:0 24px 60px rgba(10,10,12,0.18);
-  opacity:0;
+  max-width:450px;
 }
-body.account-view .account-card{
-  animation:accountCardFadeIn 0.7s var(--ease-smooth) 0.08s forwards;
-}
-
-.acc-anim-item{
-  opacity:0;
-}
-body.account-view .acc-anim-item{
-  animation:accountItemFadeIn 0.55s var(--ease-smooth) var(--stagger, 0s) forwards;
-}
-
 .account-top-bar{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:20px;
+  justify-content:flex-start;
+  margin-bottom:10px;
 }
 .account-brand-btn{
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  padding:6px 14px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,0.14);
-  background:rgba(255,255,255,0.05);
+  gap:6px;
+  height:40px;
+  padding:0 18px;
+  background:var(--hero-bg);
   color:var(--on-dark);
-  font-family:var(--font-display);
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-  transition:background-color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
-}
-.account-brand-btn:hover{
-  background:rgba(255,255,255,0.12);
-  transform:translate3d(-2px, 0, 0);
-}
-.account-tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
-  padding:5px;
-  border-radius:999px;
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.08);
-  margin-bottom:22px;
-}
-.account-tab{
-  padding:9px 14px;
-  border-radius:999px;
   border:0;
-  background:transparent;
-  color:var(--on-dark-muted);
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-  transition:background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
-}
-.account-tab.active{
-  background:#f4f3ef;
-  color:#111214;
-}
-.account-heading{
-  margin:0;
+  border-radius:999px;
   font-family:var(--font-display);
-  font-size:28px;
-  font-weight:700;
-  letter-spacing:-0.03em;
-}
-.account-sub{
-  margin:8px 0 22px;
-  font-size:13px;
-  line-height:1.6;
-  color:var(--on-dark-muted);
-}
-.account-form{
-  display:none;
-  gap:14px;
-}
-.account-form.active{
-  display:grid;
-  animation:accountItemFadeIn 0.45s var(--ease-smooth) forwards;
-}
-.account-field{
-  display:grid;
-  gap:6px;
-  text-align:left;
-}
-.account-field label{
-  font-size:12px;
-  font-weight:500;
-  color:#d2d5dc;
-}
-.account-field input{
-  width:100%;
-  padding:12px 15px;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,0.14);
-  background:rgba(255,255,255,0.05);
-  color:#ffffff;
-  font-family:var(--font-body);
-  font-size:13.5px;
-  outline:none;
-  transition:border-color 0.25s var(--ease-smooth), background-color 0.25s var(--ease-smooth);
-}
-.account-field input:focus{
-  border-color:rgba(255,255,255,0.45);
-  background:rgba(255,255,255,0.08);
-}
-.account-submit{
-  margin-top:4px;
-  width:100%;
-  padding:12px 18px;
-  border-radius:999px;
-  border:0;
-  background:#f4f3ef;
-  color:#111214;
-  font-size:13.5px;
-  font-weight:700;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:-0.02em;
   cursor:pointer;
-  transition:transform 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth);
-}
-.account-submit:hover{
-  background:#e4e2da;
-  transform:translate3d(0, -1px, 0);
-}
-.account-divider{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin:18px 0 14px;
-  font-size:11.5px;
-  color:#8f949e;
-}
-.account-divider::before,
-.account-divider::after{
-  content:'';
-  flex:1;
-  height:1px;
-  background:rgba(255,255,255,0.1);
-}
-.discord-login-btn{
-  width:100%;
-  padding:12px 18px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,0.16);
-  background:rgba(255,255,255,0.06);
-  color:#f6f6f8;
-  font-size:13px;
-  font-weight:600;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  cursor:pointer;
-  transition:background-color 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
-}
-.discord-login-btn:hover{
-  background:rgba(255,255,255,0.12);
-  border-color:rgba(255,255,255,0.3);
-  transform:translate3d(0, -1px, 0);
-}
-.account-msg{
-  min-height:18px;
-  margin-top:12px;
-  font-size:12.5px;
-  line-height:1.5;
-  color:#34d399;
-}
-.account-msg.error{
-  color:#f87171;
-}
-.account-session-box{
-  margin-top:16px;
-  padding:14px 16px;
-  border-radius:16px;
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(255,255,255,0.1);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  font-size:12.5px;
-}
-.account-session-box:not([hidden]){
-  animation:accountItemFadeIn 0.45s var(--ease-smooth) forwards;
-}
-.account-logout-btn{
-  padding:6px 12px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,0.18);
-  background:transparent;
-  color:#f4f3ef;
-  font-size:11.5px;
-  font-weight:600;
-  cursor:pointer;
-}
-.account-logout-btn:hover{
-  background:rgba(255,255,255,0.12);
-}
-
-@media (prefers-reduced-motion: reduce){
-  body.account-view .account-page,
-  body.account-view .account-card,
-  body.account-view .acc-anim-item,
-  .account-form.active,
-  .account-session-box:not([hidden]){
-    animation:none !important;
-    opacity:1 !important;
-    transform:none !important;
-  }
-}
-
-@media(max-width:980px){
-  .work-grid,.faq,.contact{grid-template-columns:1fr}
-  .section-head{flex-direction:column;align-items:flex-start}
-  .flow-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:28px}
-  .flow-card-main,.flow-card-preview,.flow-card-steps{grid-column:1 / -1;grid-row:auto;margin-top:0;max-width:none;width:100%}
-  .tools-diagram-top{grid-template-columns:1fr}
-  .tools-branches{grid-template-columns:1fr}
-}
-
-@media(max-width:760px){
-  .top-nav{padding:9px 10px 9px 14px;gap:6px;max-width:calc(100vw - 16px);border-radius:0 0 20px 20px}
-  .top-nav-wrap.scrolled .top-nav{transform:translate3d(0,0,0) scale(0.96);border-radius:999px}
-  .top-nav .nav-logo{font-size:14px}
-  .top-nav .nav-logo span{display:none}
-  .top-nav .nav-links{gap:1px}
-  .top-nav .nav-item{font-size:11px;padding:5px 7px}
-  .top-nav .nav-cta{font-size:11px;padding:6px 10px}
-  .home-shell{padding:66px 12px 24px}
-  .hero-header-row{gap:6px}
-  .brand-tab{height:36px;padding:0 14px 0 12px;font-size:14px}
-  .hero-box{min-height:360px;padding:38px 16px;border-radius:20px}
-  .hero-meta-bar{gap:12px;font-size:11px}
-  .flow-card{padding:24px 20px;border-radius:22px}
-  .flow-preview-row{flex-direction:column;align-items:flex-start;gap:12px}
-  .tools-diagram{padding:20px}
-  .floating-account-btn{width:46px;height:46px;right:14px;bottom:14px}
-  .account-card{padding:24px 20px;border-radius:22px}
-}
-</style>
-</head>
-<body>
-<div id="grain"></div>
-
-<div class="top-nav-wrap" id="topNavWrap">
-  <nav class="top-nav" aria-label="Điều hướng chính">
-    <a class="nav-logo" href="#home">Minh Hiếu<span>.dev</span></a>
-    <div class="nav-links">
-      <a class="nav-item active" href="#home"><span>Trang chủ</span></a>
-      <a class="nav-item" href="#work"><span>Dự án</span></a>
-      <a class="nav-item" href="#services"><span>Dịch vụ</span></a>
-      <a class="nav-item" href="#faq"><span>Hỏi đáp</span></a>
-      <button class="nav-item" type="button" id="openProfileBtn"><span>Hồ sơ</span></button>
-      <button class="nav-item" type="button" id="openAccountBtn"><span>Tài khoản</span></button>
-    </div>
-    <a class="nav-cta" href="#contact"><span>Liên hệ</span></a>
-  </nav>
-</div>
-
-<button class="floating-account-btn" type="button" id="floatingAccountBtn" aria-label="Mở trang tài khoản" title="Tài khoản">TK</button>
-
-<div class="discord-profile-modal" id="discordProfileModal" aria-hidden="true">
-  <div class="discord-profile-card" role="dialog" aria-modal="true" aria-labelledby="discordProfileName">
-    <button class="discord-profile-close" type="button" id="closeProfileBtn" aria-label="Đóng hồ sơ">&times;</button>
-    <div class="discord-avatar-wrap">
-      <img class="discord-avatar-img" id="discordAvatarImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar Discord">
-    </div>
-    <h3 class="discord-profile-name" id="discordProfileName">Chưa có hồ sơ Discord</h3>
-    <div class="discord-profile-tag" id="discordProfileTag">@chua_dang_nhap</div>
-    <div class="discord-profile-status" id="discordProfileStatus">
-      Bấm nút bên dưới để đăng nhập Discord và hiện tên + avatar.
-    </div>
-    <div class="discord-profile-actions">
-      <button class="discord-action-btn" type="button" id="profileDiscordLoginBtn">Đăng nhập với Discord</button>
-      <button class="discord-secondary-btn" type="button" id="profileOpenAccountBtn">Mở trang Tài khoản</button>
-    </div>
-  </div>
-</div>
-
-<div class="home-shell" id="home">
-  <div class="hero-header-row">
-    <a class="brand-tab" href="#home"><span class="brand-dot"></span>Minh Hiếu</a>
-  </div>
-
-  <div class="hero-box">
-    <div class="hero-badge"><span class="hero-badge-dot"></span>Website &amp; giao diện hiện đại</div>
-    <h1 class="hero-title">Giao diện gọn gàng<br>cho sản phẩm số</h1>
-    <p class="hero-sub">Thiết kế và phát triển website trực quan, chuyển động mượt mà và dễ sử dụng trên mọi thiết bị.</p>
-    <div class="hero-meta-bar">
-      <span><strong>Web &amp; UI</strong> Tùy chỉnh theo nhu cầu</span>
-      <span>•</span>
-      <span><strong>Responsive</strong> Máy tính &amp; điện thoại</span>
-      <span>•</span>
-      <span><strong>Hiệu ứng</strong> Chuyển động tinh tế</span>
-    </div>
-    <div class="hero-actions">
-      <a class="btn-light" href="#contact">Bắt đầu trao đổi</a>
-      <a class="btn-dark" href="#work">Xem dự án</a>
-    </div>
-  </div>
-</div>
-
-<section class="work" id="work">
-  <div class="eyebrow"><span class="sweep-text">DỰ ÁN NỔI BẬT</span></div>
-  <div class="section-head reveal">
-    <h2><span class="sweep-text">Những sản phẩm<br>đã thực hiện</span></h2>
-    <p class="sweep-text-subtle">Tập trung vào sự rõ ràng, nhịp điệu bố cục và trải nghiệm đọc mượt mà.</p>
-  </div>
-  <div class="work-grid">
-    <a class="project reveal" href="#contact">
-      <div class="project-top">
-        <div>
-          <div class="project-title">Landing Page Giới Thiệu</div>
-          <div class="project-desc">Bố cục phân tầng rõ ràng, điểm nhấn thị giác mạnh và tốc độ phản hồi nhanh.</div>
-        </div>
-        <div class="project-arrow">&#8599;</div>
-      </div>
-      <div class="project-image">
-        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80" alt="Giao diện website giới thiệu">
-      </div>
-      <div class="project-bottom">UI / FRONTEND · 2026</div>
-    </a>
-    <a class="project reveal" href="#contact">
-      <div class="project-top">
-        <div>
-          <div class="project-title">Cổng Thông Tin &amp; Hồ Sơ</div>
-          <div class="project-desc">Kết hợp điều hướng gọn gàng, thẻ thông tin trực quan và tương tác linh hoạt.</div>
-        </div>
-        <div class="project-arrow">&#8599;</div>
-      </div>
-      <div class="project-image">
-        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Giao diện bảng thông tin và hồ sơ">
-      </div>
-      <div class="project-bottom">WEB APP · 2026</div>
-    </a>
-  </div>
-  <div class="section-seam"></div>
-</section>
-
-<section class="services" id="services">
-  <div class="eyebrow"><span class="sweep-text">QUY TRÌNH &amp; DỊCH VỤ</span></div>
-  <div class="section-head reveal">
-    <h2><span class="sweep-text">Cách triển khai<br>từ ý tưởng</span></h2>
-    <p class="sweep-text-subtle">Chia nhỏ từng bước rõ ràng để dễ theo dõi và chỉnh sửa.</p>
-  </div>
-
-  <div class="flow-canvas" id="flowCanvas">
-    <svg class="flow-svg-layer" viewBox="0 0 1180 620" preserveAspectRatio="none" aria-hidden="true">
-      <path class="flow-wire-bg" id="wireLeftBg" d="M 270 215 L 270 335"></path>
-      <path class="flow-wire-draw" id="wireLeft" d="M 270 215 L 270 335"></path>
-      <path class="flow-wire-bg" id="wireRightBg" d="M 520 120 L 790 120 L 790 250"></path>
-      <path class="flow-wire-draw" id="wireRight" d="M 520 120 L 790 120 L 790 250"></path>
-    </svg>
-
-    <div class="flow-grid">
-      <div class="flow-card flow-card-main">
-        <span class="flow-corner-badge">01</span>
-        <h3>Lên khung &amp; giao diện</h3>
-        <p>Xác định mục tiêu trang, cấu trúc nội dung và hệ màu trước khi dựng code.</p>
-        <a class="flow-cta-pill" href="#contact">
-          <span>Trao đổi ý tưởng</span>
-          <span>&#8594;</span>
-        </a>
-      </div>
-
-      <div class="flow-card flow-card-preview">
-        <div class="flow-preview-top">Trạng thái hệ thống</div>
-        <div class="flow-preview-row">
-          <div class="flow-preview-logo">MH</div>
-          <div class="flow-preview-meta">
-            <strong>Minh Hiếu</strong>
-            <span>Giao diện web &amp; tương tác</span>
-            <div class="flow-preview-status">Sẵn sàng hỗ trợ</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow-card flow-card-steps">
-        <div class="flow-tabs">
-          <button class="flow-tab-btn active" type="button" data-tab="build">Dựng giao diện</button>
-          <button class="flow-tab-btn" type="button" data-tab="motion">Chuyển động</button>
-          <button class="flow-tab-btn" type="button" data-tab="polish">Hoàn thiện</button>
-        </div>
-
-        <div class="flow-panel active" id="panel-build">
-          <div class="flow-step-item">
-            <span class="flow-step-num">1</span>
-            <div class="flow-step-content">
-              <p>Xây dựng bố cục chuẩn chỉnh</p>
-              <small>Canh lề, khoảng cách và phân cấp chữ dễ đọc trên mọi cỡ màn hình.</small>
-            </div>
-          </div>
-          <div class="flow-step-item">
-            <span class="flow-step-num">2</span>
-            <div class="flow-step-content">
-              <p>Tích hợp form &amp; tương tác</p>
-              <small>Xử lý trạng thái, thông báo và lưu trữ dữ liệu phía trình duyệt.</small>
-            </div>
-          </div>
-          <a class="flow-inline-btn" href="#faq">Xem câu hỏi thường gặp &#8594;</a>
-        </div>
-
-        <div class="flow-panel" id="panel-motion">
-          <div class="flow-step-item">
-            <span class="flow-step-num">1</span>
-            <div class="flow-step-content">
-              <p>Chuyển động mượt theo cuộn &amp; thao tác</p>
-              <small>Dùng đường cong gia tốc tự nhiên, không gây giật lag.</small>
-            </div>
-          </div>
-          <div class="flow-step-item">
-            <span class="flow-step-num">2</span>
-            <div class="flow-step-content">
-              <p>Tôn trọng thiết lập giảm chuyển động</p>
-              <small>Hỗ trợ `prefers-reduced-motion` cho trải nghiệm thoải mái.</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="flow-panel" id="panel-polish">
-          <div class="flow-step-item">
-            <span class="flow-step-num">1</span>
-            <div class="flow-step-content">
-              <p>Kiểm tra trên nhiều kích thước màn hình</p>
-              <small>Đảm bảo nút bấm, chữ và khung nội dung cân đối trên điện thoại.</small>
-            </div>
-          </div>
-          <div class="flow-step-item">
-            <span class="flow-step-num">2</span>
-            <div class="flow-step-content">
-              <p>Tinh chỉnh chi tiết cuối cùng</p>
-              <small>Rà soát trạng thái trống, thông báo lỗi và độ tương phản.</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="tools-diagram">
-      <div class="tools-diagram-top">
-        <div class="tools-hub">
-          <h3>Công nghệ cốt lõi</h3>
-          <p>Tập trung vào nền tảng web tiêu chuẩn để dễ bảo trì và mở rộng về sau.</p>
-        </div>
-        <div class="tools-branches">
-          <div class="branch-card" data-branch>
-            <strong>Cấu trúc &amp; Kiểu dáng</strong>
-            <ul>
-              <li>HTML5 ngữ nghĩa</li>
-              <li>CSS Variables &amp; Grid</li>
-              <li>Typography rõ ràng</li>
-            </ul>
-          </div>
-          <div class="branch-card" data-branch>
-            <strong>Tương tác</strong>
-            <ul>
-              <li>JavaScript thuần</li>
-              <li>Cuộn &amp; chuyển cảnh mượt</li>
-              <li>Quản lý trạng thái</li>
-            </ul>
-          </div>
-          <div class="branch-card" data-branch>
-            <strong>Tương thích</strong>
-            <ul>
-              <li>Desktop &amp; Mobile</li>
-              <li>Trình duyệt hiện đại</li>
-              <li>Tải trang gọn nhẹ</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="section-seam"></div>
-</section>
-
-<section class="faq" id="faq">
-  <div>
-    <div class="eyebrow"><span class="sweep-text">HỎI ĐÁP</span></div>
-    <h2 class="reveal"><span class="sweep-text">Câu hỏi<br>thường gặp</span></h2>
-    <p class="faq-intro reveal">Một vài giải đáp nhanh về cách hoạt động của trang và tài khoản.</p>
-  </div>
-  <div>
-    <div class="faq-item">
-      <button class="faq-q" type="button"><span>Tài khoản tạo trên trang được lưu ở đâu?</span><b>+</b></button>
-      <div class="faq-a"><div>Thông tin tài khoản mẫu và phiên đăng nhập được lưu ngay trong `localStorage` của trình duyệt trên thiết bị của bạn.</div></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" type="button"><span>Đăng nhập Discord lấy tên và avatar như thế nào?</span><b>+</b></button>
-      <div class="faq-a"><div>Khi cấu hình `clientId` hợp lệ và đăng nhập qua Discord OAuth2, trang sẽ gọi API `/api/users/@me` để lấy tên hiển thị, username và ảnh đại diện.</div></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" type="button"><span>Có thể dùng giao diện này trên điện thoại không?</span><b>+</b></button>
-      <div class="faq-a"><div>Có, bố cục và thanh điều hướng đều được căn chỉnh để hiển thị gọn gàng trên cả màn hình nhỏ và màn hình lớn.</div></div>
-    </div>
-  </div>
-  <div class="section-seam"></div>
-</section>
-
-<section class="contact" id="contact">
-  <div>
-    <div class="eyebrow"><span class="sweep-text">LIÊN HỆ</span></div>
-    <h2 class="reveal"><span class="sweep-text">Cùng tạo<br>sản phẩm</span></h2>
-    <p class="contact-copy reveal">Nếu bạn cần chỉnh sửa giao diện, hiệu ứng chuyển động hoặc tích hợp tính năng mới, hãy gửi lời nhắn.</p>
-    <a class="email-btn reveal" href="mailto:hello@example.com">Gửi email liên hệ</a>
-  </div>
-  <div class="socials reveal">
-    <a href="#home"><span>Trang chủ</span><span>&#8599;</span></a>
-    <a href="#work"><span>Dự án</span><span>&#8599;</span></a>
-    <a href="#services"><span>Dịch vụ</span><span>&#8599;</span></a>
-    <a href="#faq"><span>Hỏi đáp</span><span>&#8599;</span></a>
-  </div>
-  <div class="section-seam"></div>
-</section>
-
-<footer>
-  <span>&copy; 2026 Minh Hiếu.</span>
-  <span>Thiết kế &amp; phát triển web.</span>
-</footer>
-
-<div class="account-page" id="accountPage" aria-hidden="true">
-  <div class="account-card" role="region" aria-label="Tài khoản và đăng nhập">
-    <div class="account-top-bar acc-anim-item">
-      <button class="account-brand-btn" type="button" id="backHomeBtn">&#8592; Trang chủ</button>
-      <span style="font-size:12px;color:#a4a8b2;">Tài khoản</span>
-    </div>
-
-    <div class="account-tabs acc-anim-item" role="tablist">
-      <button class="account-tab active" type="button" role="tab" aria-selected="true" data-acc-tab="login">Đăng nhập</button>
-      <button class="account-tab" type="button" role="tab" aria-selected="false" data-acc-tab="register">Tạo tài khoản</button>
-    </div>
-
-    <h2 class="account-heading acc-anim-item" id="accHeading">Đăng nhập</h2>
-    <p class="account-sub acc-anim-item" id="accSub">Nhập tài khoản và mật khẩu đã tạo hoặc đăng nhập bằng Discord.</p>
-
-    <form class="account-form active acc-anim-item" id="accLoginForm">
-      <div class="account-field acc-anim-item">
-        <label for="accLoginUser">Tên tài khoản</label>
-        <input id="accLoginUser" type="text" autocomplete="username" placeholder="Nhập tên tài khoản">
-      </div>
-      <div class="account-field acc-anim-item">
-        <label for="accLoginPass">Mật khẩu</label>
-        <input id="accLoginPass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu">
-      </div>
-      <button class="account-submit acc-anim-item" type="submit">Đăng nhập</button>
-      <div class="account-msg acc-anim-item" id="accLoginMsg" aria-live="polite"></div>
-    </form>
-
-    <form class="account-form acc-anim-item" id="accRegisterForm">
-      <div class="account-field acc-anim-item">
-        <label for="accRegUser">Tên tài khoản mới</label>
-        <input id="accRegUser" type="text" autocomplete="username" placeholder="Ít nhất 1 ký tự">
-      </div>
-      <div class="account-field acc-anim-item">
-        <label for="accRegPass">Mật khẩu mới</label>
-        <input id="accRegPass" type="password" autocomplete="new-password" placeholder="Ít nhất 4 ký tự">
-      </div>
-      <button class="account-submit acc-anim-item" type="button" id="accCreateBtn">Tạo tài khoản</button>
-      <div class="account-msg acc-anim-item" id="accRegisterMsg" aria-live="polite"></div>
-    </form>
-
-    <div class="account-divider acc-anim-item">hoặc</div>
-
-    <button class="discord-login-btn acc-anim-item" type="button" data-discord-login>
-      <span>Đăng nhập với Discord</span>
-    </button>
-
-    <div class="account-session-box acc-anim-item" id="accSessionBox" hidden>
-      <span id="accSessionText">Chưa đăng nhập</span>
-      <button class="account-logout-btn" type="button" id="accLogoutBtn">Đăng xuất</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const DISCORD_CONFIG = {
-  clientId: '1586736908950569091',
-  redirectUri: window.location.origin + window.location.pathname
-};
-
-const heroBox = document.querySelector('.hero-box');
-if(heroBox){
-  let tiltRaf = null;
-  let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0;
-
-  function updateHeroTilt(){
-    curRx += (targetRx - curRx) * 0.1;
-    curRy += (targetRy - curRy) * 0.1;
-    if(window.innerWidth > 760){
-      heroBox.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
-    } else {
-      heroBox.style.transform = '';
-    }
-    if(Math.abs(targetRx - curRx) > 0.01 || Math.abs(targetRy - curRy) > 0.01){
-      tiltRaf = requestAnimationFrame(updateHeroTilt);
-    } else {
-      curRx = targetRx;
-      curRy = targetRy;
-      if(window.innerWidth > 760){
-        heroBox.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
-      }
-      tiltRaf = null;
-    }
-  }
-
-  heroBox.addEventListener('pointermove', e => {
-    if(e.pointerType === 'touch' || window.innerWidth <= 760) return;
-    const rect = heroBox.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) - 0.5;
-    const ny = ((e.clientY - rect.top) / rect.height) - 0.5;
-    targetRy = nx * 7;
-    targetRx = -ny * 5.6;
-    if(!tiltRaf) tiltRaf = requestAnimationFrame(updateHeroTilt);
-  }, {passive:true});
-
-  heroBox.addEventListener('pointerleave', () => {
-    targetRx = 0;
-    targetRy = 0;
-    if(!tiltRaf) tiltRaf = requestAnimationFrame(updateHeroTilt);
-  }, {passive:true});
-}
-
-let lastWave=0;
-window.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch')return;
- const now=performance.now();
- if(now-lastWave<150)return;
- lastWave=now;
- const wave=document.createElement('span');
- wave.className='cursor-wave';
- wave.style.left=e.clientX+'px';
- wave.style.top=e.clientY+'px';
- document.body.appendChild(wave);
- wave.addEventListener('animationend',()=>wave.remove(),{once:true});
-},{passive:true});
-
-function isLightBackgroundAt(x, y){
- const el = document.elementFromPoint(x, y);
- if(!el) return false;
- if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn, .discord-profile-card')) return false;
- if(el.closest('.home-shell, .work, .faq, .contact, footer, .btn-light, .account-page')) return true;
- return true;
-}
-
-function createClickBurst(x, y){
- const burst = document.createElement('div');
- burst.className = 'click-burst' + (isLightBackgroundAt(x, y) ? ' on-light' : '');
- burst.style.left = x + 'px';
- burst.style.top = y + 'px';
-
- const frag = document.createDocumentFragment();
-
- const core = document.createElement('span');
- core.className = 'click-core';
- frag.appendChild(core);
-
- const ringMain = document.createElement('span');
- ringMain.className = 'click-ring';
- ringMain.style.setProperty('--dur', '0.82s');
- ringMain.style.setProperty('--delay', '0s');
- frag.appendChild(ringMain);
-
- const ringOuter = document.createElement('span');
- ringOuter.className = 'click-ring outer';
- ringOuter.style.setProperty('--dur', '1.05s');
- ringOuter.style.setProperty('--delay', '0.07s');
- frag.appendChild(ringOuter);
-
- const count = 10;
- for(let i = 0; i < count; i++){
-  const spark = document.createElement('span');
-  spark.className = 'click-spark';
-  const angle = (i * 360 / count) + (i % 2 === 0 ? 0 : 12);
-  const rad = angle * Math.PI / 180;
-  const dist = i % 2 === 0 ? 46 : 34;
-  const tx = Math.cos(rad) * dist;
-  const ty = Math.sin(rad) * dist;
-  spark.style.setProperty('--tx', tx.toFixed(1) + 'px');
-  spark.style.setProperty('--ty', ty.toFixed(1) + 'px');
-  spark.style.setProperty('--delay', (0.02 + (i % 3) * 0.025) + 's');
-  spark.style.setProperty('--dur', (0.72 + (i % 3) * 0.1) + 's');
-  spark.style.setProperty('--op', i % 2 === 0 ? '0.85' : '0.55');
-  frag.appendChild(spark);
- }
-
- burst.appendChild(frag);
- document.body.appendChild(burst);
- setTimeout(() => burst.remove(), 1200);
-}
-
-window.addEventListener('pointerdown', e => {
- createClickBurst(e.clientX, e.clientY);
-}, {passive:true});
-
-const topNavWrap = document.getElementById('topNavWrap');
-let navTicking = false;
-function updateNavState(){
- const scrolled = window.scrollY > 50;
- topNavWrap.classList.toggle('scrolled', scrolled);
- navTicking = false;
-}
-updateNavState();
-window.addEventListener('scroll', () => {
- if(!navTicking){
-  navTicking = true;
-  requestAnimationFrame(updateNavState);
- }
-}, {passive:true});
-
-const flowCanvas = document.getElementById('flowCanvas');
-const wireLeft = document.getElementById('wireLeft');
-const wireRight = document.getElementById('wireRight');
-const flowCards = [...document.querySelectorAll('.flow-card')];
-const branchCards = [...document.querySelectorAll('[data-branch]')];
-
-function setupWire(path){
- if(!path) return 0;
- const len = path.getTotalLength();
- path.style.strokeDasharray = `${len}`;
- path.style.strokeDashoffset = `${len}`;
- return len;
-}
-let wireLeftLen = setupWire(wireLeft);
-let wireRightLen = setupWire(wireRight);
-
-function updateFlowOnScroll(){
- if(!flowCanvas) return;
- const rect = flowCanvas.getBoundingClientRect();
- const vh = window.innerHeight;
- const start = vh * 0.88;
- const end = vh * 0.22;
- const raw = (start - rect.top) / (start - end);
- const progress = Math.max(0, Math.min(1, raw));
-
- if(wireLeft){
-  const p1 = Math.max(0, Math.min(1, progress * 1.15));
-  wireLeft.style.strokeDashoffset = `${wireLeftLen * (1 - p1)}`;
- }
- if(wireRight){
-  const p2 = Math.max(0, Math.min(1, (progress - 0.12) * 1.25));
-  wireRight.style.strokeDashoffset = `${wireRightLen * (1 - p2)}`;
- }
-
- flowCards.forEach((card, idx) => {
-  const threshold = idx === 0 ? 0.06 : idx === 1 ? 0.3 : 0.44;
-  card.classList.toggle('is-visible', progress >= threshold);
- });
-
- branchCards.forEach(card => {
-  const bRect = card.getBoundingClientRect();
-  if(bRect.top < vh * 0.9){
-   card.classList.add('is-visible');
-  }
- });
-}
-updateFlowOnScroll();
-window.addEventListener('scroll', updateFlowOnScroll, {passive:true});
-window.addEventListener('resize', () => {
- wireLeftLen = setupWire(wireLeft);
- wireRightLen = setupWire(wireRight);
- updateFlowOnScroll();
-});
-
-document.querySelectorAll('.flow-tab-btn').forEach(btn => {
- btn.addEventListener('click', () => {
-  const tab = btn.dataset.tab;
-  document.querySelectorAll('.flow-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-  document.querySelectorAll('.flow-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
- });
-});
-
-let scrollFrame = null;
-function smoothScrollTo(target){
- const start = window.scrollY;
- const destination = target.getBoundingClientRect().top + start;
- const distance = destination - start;
- const duration = Math.min(1450, Math.max(750, Math.abs(distance) * 0.48));
- const started = performance.now();
- if(scrollFrame) cancelAnimationFrame(scrollFrame);
- if(wheelFrame){ cancelAnimationFrame(wheelFrame); wheelFrame = null; }
- function step(now){
-  const t = Math.min(1, (now-started)/duration);
-  const eased = 1 - Math.pow(1-t, 5);
-  window.scrollTo(0, start + distance*eased);
-  if(t < 1) scrollFrame = requestAnimationFrame(step);
-  else {
-    scrollFrame = null;
-    wheelTarget = wheelCurrent = window.scrollY;
-  }
- }
- scrollFrame = requestAnimationFrame(step);
-}
-
-const openAccountBtn = document.getElementById('openAccountBtn');
-const openProfileBtn = document.getElementById('openProfileBtn');
-const floatingAccountBtn = document.getElementById('floatingAccountBtn');
-const backHomeBtn = document.getElementById('backHomeBtn');
-const accountPage = document.getElementById('accountPage');
-const accTabs = [...document.querySelectorAll('.account-tab')];
-const accLoginForm = document.getElementById('accLoginForm');
-const accRegisterForm = document.getElementById('accRegisterForm');
-const accHeading = document.getElementById('accHeading');
-const accSub = document.getElementById('accSub');
-const accLoginMsg = document.getElementById('accLoginMsg');
-const accRegisterMsg = document.getElementById('accRegisterMsg');
-const accSessionBox = document.getElementById('accSessionBox');
-const accSessionText = document.getElementById('accSessionText');
-const accLogoutBtn = document.getElementById('accLogoutBtn');
-
-const discordProfileModal = document.getElementById('discordProfileModal');
-const closeProfileBtn = document.getElementById('closeProfileBtn');
-const discordAvatarImg = document.getElementById('discordAvatarImg');
-const discordProfileName = document.getElementById('discordProfileName');
-const discordProfileTag = document.getElementById('discordProfileTag');
-const discordProfileStatus = document.getElementById('discordProfileStatus');
-const profileDiscordLoginBtn = document.getElementById('profileDiscordLoginBtn');
-const profileOpenAccountBtn = document.getElementById('profileOpenAccountBtn');
-
-const USERS_KEY = 'mh_demo_users_v1';
-const SESSION_KEY = 'mh_demo_session_v1';
-const DISCORD_PROFILE_KEY = 'mh_discord_profile_v1';
-const DEFAULT_AVATAR = 'https://cdn.discordapp.com/embed/avatars/0.png';
-
-function playAccountFadeAnimation(){
-  const card = document.querySelector('#accountPage .account-card');
-  if(card){
-    card.style.animation = 'none';
-    void card.offsetHeight;
-    card.style.animation = '';
-  }
-  const items
+  box-shadow:0 8px 20px rgba(10,10,12,0.14);
+  transition:transform 0.4s var(--ease-smooth), background-color 0.35s var(--ea
