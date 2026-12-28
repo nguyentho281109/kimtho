@@ -2041,7 +2041,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
 (() => {
   // Vừa đăng nhập Discord xong quay lại thì không hỏi lần nữa
   const gate = document.getElementById('gate');
-  if (/access_token=/.test(location.hash) || /[?&]code=/.test(location.search)) { gate.remove(); return; }
+  if (location.hash === '#back' || /access_token=/.test(location.hash) || /[?&]code=/.test(location.search)) { gate.remove(); return; }
 
   const root = document.documentElement;
   const form = gate.querySelector('form'), input = gate.querySelector('input');
@@ -2136,6 +2136,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
    <a class="nav-item" href="#work"><span>Dự án</span></a>
    <a class="nav-item" href="#services"><span>Dịch vụ</span></a>
    <button class="nav-item" type="button" id="openProfileBtn"><span>Hồ sơ</span></button>
+   <a class="nav-item" href="dashboard.html"><span>Điều khiển</span></a>
    <button class="nav-item" type="button" id="openAccountBtn"><span>Tài khoản</span></button>
    <button class="nav-item" type="button" id="appMenuBtn" aria-expanded="false" aria-controls="appMenu"><span>Ứng dụng</span></button>
   </div>
@@ -3436,5 +3437,6 @@ sections.forEach(s=>observer.observe(s));
   });
 })();
 </script>
+
 </body>
 </html>
