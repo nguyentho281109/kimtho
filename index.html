@@ -1234,7 +1234,7 @@ section{
 }
 .flow-card-main h3{
   font-family:var(--font-display);
-  font-size:clamp(30px,3.2vw,44px);
+  font-size:clamp(28px,2.6vw,36px);
   font-weight:700;
   letter-spacing:-.03em;
   margin:0 0 12px;
@@ -1984,6 +1984,148 @@ body.account-view .acc-anim-item{
 </style>
 </head>
 <body>
+<!-- ===== Màn xác minh người máy ===== -->
+<style>
+html.gate-open,html.gate-open body{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:2147483647;overflow:auto;overscroll-behavior:contain;color:#fff;font-family:var(--font-body);
+  background:linear-gradient(155deg,#171719 0%,#2b2b2f 30%,#0d0d0f 62%,#040404 100%);transition:opacity .45s,visibility .45s}
+#gate.done{opacity:0;visibility:hidden}
+#gate .g-wrap{min-height:100%;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:40px;padding:90px 48px 70px}
+#gate .g-logo{position:absolute;top:18px;left:24px;font:800 34px/1 var(--font-display);letter-spacing:-.05em}
+#gate .g-lang{position:absolute;top:22px;right:40px;display:flex;border:1px solid #2c2c30;border-radius:99px;padding:2px}
+#gate .g-lang button{border:0;background:none;color:#85858c;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;cursor:pointer}
+#gate .g-lang button[aria-pressed=true]{background:#fff;color:#000}
+#gate .g-big{justify-self:center;font:800 clamp(120px,23vw,360px)/1.1 var(--font-display);letter-spacing:-.07em;padding:0 .12em .08em 0;transform:rotate(-7deg);user-select:none;
+  background:linear-gradient(160deg,#fff 30%,#8b8b91 46%,#e4e4e6 62%,#737378 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gate .g-form{width:100%;max-width:380px}
+#gate h1{margin:0 0 30px;font:700 clamp(28px,2.6vw,36px)/1.15 var(--font-display);letter-spacing:-.03em;color:#fff}
+#gate .g-row{display:flex;gap:8px;margin-bottom:10px}
+#gate canvas{flex:1;min-width:0;height:72px;border-radius:12px;background:#151518;border:1px solid #2c2c30}
+#gate .g-new{width:56px;border-radius:12px;border:1px solid #2c2c30;background:#151518;color:#fff;font-size:22px;cursor:pointer}
+#gate input{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid #3a3a40;background:#0c0c0e;color:#fff;font:600 18px var(--font-body);letter-spacing:.2em;margin-bottom:10px}
+#gate input::placeholder{color:#77777f;font-weight:400;font-size:14px;letter-spacing:0}
+#gate .g-go{width:100%;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border:0;border-radius:12px;background:#fff;color:#0b0b0d;font-weight:600;font-size:15px;cursor:pointer}
+#gate .g-go:disabled{background:#bababa;cursor:wait}
+#gate .g-spin{width:16px;height:16px;border-radius:50%;border:2px solid #222;border-top-color:transparent;visibility:hidden;animation:gspin .7s linear infinite}
+#gate .g-go:disabled .g-spin{visibility:visible}
+@keyframes gspin{to{transform:rotate(360deg)}}
+#gate .g-msg{margin:16px 0 0;min-height:2.8em;font-size:13px;line-height:1.7;color:#a4a4ab}
+#gate .g-msg.err{color:#ff9d9d}
+#gate :focus-visible{outline:2px solid #fff;outline-offset:2px}
+#gate .g-copy{position:absolute;right:40px;bottom:22px;font-size:12px;color:#85858c}
+@media(max-width:820px){
+  #gate .g-wrap{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:24px;padding:80px 24px 60px}
+  #gate .g-big{font-size:clamp(100px,34vw,200px)}
+}
+@media(prefers-reduced-motion:reduce){#gate,#gate .g-spin{transition:none;animation-duration:2s}}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="g-logo">july</div>
+  <div class="g-lang"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <div class="g-wrap">
+    <div class="g-big" aria-hidden="true">july</div>
+    <form class="g-form" novalidate>
+      <h1 id="gTitle">Xác minh người máy</h1>
+      <div class="g-row">
+        <canvas width="600" height="144" role="img" aria-label="Mã xác minh"></canvas>
+        <button type="button" class="g-new" title="Đổi mã" aria-label="Đổi mã">↻</button>
+      </div>
+      <input type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Nhập mã" placeholder="Nhập 5 ký tự trong ảnh">
+      <button type="submit" class="g-go"><span>Vào trang</span><i class="g-spin"></i></button>
+      <p class="g-msg" role="status">Không phân biệt chữ hoa, chữ thường.</p>
+    </form>
+  </div>
+  <div class="g-copy">© 2026 July</div>
+</div>
+<script>
+(() => {
+  // Vừa đăng nhập Discord xong quay lại thì không hỏi lần nữa
+  const gate = document.getElementById('gate');
+  if (/access_token=/.test(location.hash) || /[?&]code=/.test(location.search)) { gate.remove(); return; }
+
+  const root = document.documentElement;
+  const form = gate.querySelector('form'), input = gate.querySelector('input');
+  const cv = gate.querySelector('canvas'), ctx = cv.getContext('2d');
+  const go = gate.querySelector('.g-go'), msg = gate.querySelector('.g-msg');
+  const newBtn = gate.querySelector('.g-new');
+  const TEXT = {
+    vi: { title:'Xác minh người máy', ph:'Nhập 5 ký tự trong ảnh', go:'Vào trang', hint:'Không phân biệt chữ hoa, chữ thường.', bad:'Mã chưa đúng. Hãy nhập mã mới.', img:'Mã xác minh', box:'Nhập mã', new:'Đổi mã' },
+    en: { title:'Human verification', ph:'Type the 5 characters', go:'Enter site', hint:'Not case-sensitive.', bad:'Wrong code. Try the new one.', img:'Verification code', box:'Enter code', new:'New code' }
+  };
+  let lang = 'vi', code = '', failed = false, locked = [];
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function draw() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    code = Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+    ctx.clearRect(0, 0, 600, 144);
+    for (let i = 0; i < 220; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${rand(.08, .35)})`;
+      ctx.fillRect(rand(0, 600), rand(0, 144), 3, 3);
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    [...code].forEach((c, i) => {
+      ctx.save();
+      ctx.translate(90 + i * 105, 72 + rand(-14, 14));
+      ctx.rotate(rand(-.4, .4));
+      ctx.font = `700 ${rand(62, 80)}px "Be Vietnam Pro", sans-serif`;
+      ctx.fillStyle = '#ececef';
+      ctx.fillText(c, 0, 0);
+      ctx.restore();
+    });
+    for (let i = 0; i < 4; i++) {
+      ctx.strokeStyle = 'rgba(200,200,210,.5)'; ctx.lineWidth = rand(1.5, 3);
+      ctx.beginPath(); ctx.moveTo(0, rand(20, 124));
+      ctx.bezierCurveTo(200, rand(0, 144), 400, rand(0, 144), 600, rand(20, 124));
+      ctx.stroke();
+    }
+    input.value = '';
+  }
+
+  function render() {
+    const t = TEXT[lang];
+    gate.querySelector('h1').textContent = t.title;
+    input.placeholder = t.ph; input.setAttribute('aria-label', t.box);
+    go.querySelector('span').textContent = t.go;
+    cv.setAttribute('aria-label', t.img);
+    newBtn.title = t.new; newBtn.setAttribute('aria-label', t.new);
+    msg.textContent = failed ? t.bad : t.hint;
+    msg.classList.toggle('err', failed);
+    gate.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  }
+
+  function unlock() {
+    gate.classList.add('done');
+    root.classList.remove('gate-open');
+    locked.forEach(el => el.inert = false);
+    setTimeout(() => gate.remove(), 500);
+  }
+
+  root.classList.add('gate-open');
+  // Không cho bấm Tab hoặc cuộn xuyên xuống trang phía sau
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!gate.isConnected || gate.classList.contains('done')) return;
+    locked = [...document.body.children].filter(el => el !== gate && el.tagName !== 'SCRIPT' && !el.inert);
+    locked.forEach(el => el.inert = true);
+  });
+  ['wheel', 'touchmove', 'pointerdown', 'pointermove'].forEach(n => gate.addEventListener(n, e => e.stopPropagation()));
+
+  gate.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; render(); }));
+  newBtn.addEventListener('click', () => { failed = false; draw(); render(); input.focus(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (go.disabled) return;
+    if (input.value.trim().toUpperCase() !== code) { failed = true; draw(); render(); input.focus(); return; }
+    failed = false; render();
+    go.disabled = true;
+    setTimeout(unlock, 700);
+  });
+
+  draw();
+  if (document.fonts) document.fonts.load('700 70px "Be Vietnam Pro"').then(draw, () => {});
+})();
+</script>
+
 <div id="grain"></div>
 
 <div class="top-nav-wrap" id="topNavWrap">
@@ -3296,4 +3438,3 @@ sections.forEach(s=>observer.observe(s));
 </script>
 </body>
 </html>
-```
