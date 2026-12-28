@@ -391,6 +391,220 @@ button{font:inherit}
   box-shadow:0 0 8px rgba(52,211,153,0.8);
 }
 
+/* Khung Chat cộng đồng */
+.chat-widget{
+  position:fixed;
+  right:20px;
+  bottom:82px;
+  width:340px;
+  max-width:calc(100vw - 28px);
+  height:440px;
+  max-height:calc(100svh - 110px);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255,255,255,0.09), transparent 72%),
+    var(--hero-bg);
+  color:var(--on-dark);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:22px;
+  box-shadow:0 24px 56px rgba(0,0,0,0.48);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  z-index:55;
+}
+.chat-widget.open{
+  display:flex;
+  animation:panelFade 0.28s var(--ease-smooth);
+}
+.chat-header{
+  padding:14px 16px;
+  border-bottom:1px solid rgba(255,255,255,0.09);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(255,255,255,0.03);
+}
+.chat-header-info{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.chat-header-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#34d399;
+  box-shadow:0 0 8px rgba(52,211,153,0.8);
+}
+.chat-header h4{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+}
+.chat-header small{
+  display:block;
+  font-size:11px;
+  color:var(--on-dark-muted);
+  margin-top:1px;
+}
+.chat-close-btn{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.05);
+  color:#f4f3ef;
+  font-size:16px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.chat-close-btn:hover{
+  background:rgba(255,255,255,0.15);
+}
+.chat-messages{
+  flex:1;
+  padding:14px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  scroll-behavior:smooth;
+}
+.chat-empty{
+  margin:auto;
+  text-align:center;
+  color:var(--on-dark-muted);
+  font-size:12.5px;
+  line-height:1.6;
+  padding:0 16px;
+}
+.chat-msg{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  max-width:90%;
+}
+.chat-msg.mine{
+  align-self:flex-end;
+  flex-direction:row-reverse;
+}
+.chat-msg-avatar{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  object-fit:cover;
+  flex-shrink:0;
+  background:#15171c;
+  border:1px solid rgba(255,255,255,0.14);
+}
+.chat-msg-body{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.chat-msg.mine .chat-msg-body{
+  align-items:flex-end;
+}
+.chat-msg-meta{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  color:var(--on-dark-muted);
+  padding:0 4px;
+}
+.chat-msg-name{
+  font-weight:600;
+  color:#e5e7eb;
+}
+.chat-admin-badge{
+  font-size:9.5px;
+  font-weight:700;
+  padding:1px 6px;
+  border-radius:999px;
+  background:#f4f3ef;
+  color:#111214;
+  text-transform:uppercase;
+}
+.chat-msg-bubble{
+  padding:9px 12px;
+  border-radius:14px 14px 14px 4px;
+  background:rgba(255,255,255,0.09);
+  border:1px solid rgba(255,255,255,0.08);
+  font-size:12.5px;
+  line-height:1.45;
+  color:#f4f3ef;
+  word-break:break-word;
+}
+.chat-msg.mine .chat-msg-bubble{
+  border-radius:14px 14px 4px 14px;
+  background:#f4f3ef;
+  color:#111214;
+  border-color:#f4f3ef;
+}
+.chat-footer{
+  padding:10px 12px;
+  border-top:1px solid rgba(255,255,255,0.09);
+  background:rgba(0,0,0,0.22);
+}
+.chat-form{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.chat-input{
+  flex:1;
+  padding:9px 13px;
+  border-radius:999px;
+  border:1px solid #2b2f38;
+  background:#111216;
+  color:#f4f3ef;
+  font-family:var(--font-body);
+  font-size:12.5px;
+  outline:none;
+}
+.chat-input:focus{
+  border-color:rgba(244,243,239,0.45);
+}
+.chat-send-btn{
+  padding:9px 14px;
+  border-radius:999px;
+  border:0;
+  background:#f4f3ef;
+  color:#111214;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.chat-send-btn:hover{
+  background:#e2dfd7;
+}
+.chat-login-notice{
+  font-size:12px;
+  color:#d2d5dc;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.chat-login-btn{
+  padding:7px 12px;
+  border-radius:999px;
+  border:0;
+  background:#f4f3ef;
+  color:#111214;
+  font-size:11.5px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
 /* Hộp Hồ sơ khi bấm nút Hồ sơ */
 .discord-profile-modal{
   position:fixed;
@@ -1743,6 +1957,12 @@ body.account-view .acc-anim-item{
   .top-nav .nav-item{font-size:10.5px;padding:5px 6px}
   .top-nav .nav-cta{font-size:10.5px;padding:6px 9px}
   .floating-account-btn{right:14px;bottom:14px;width:46px;height:46px;font-size:12px}
+  .chat-widget{
+    right:14px;
+    bottom:72px;
+    width:calc(100vw - 28px);
+    height:410px;
+  }
   footer{padding:40px 22px 60px;display:block}footer>div+div{margin-top:25px}
   .account-page{padding:76px 12px 32px}
   .account-card{padding:24px 18px 22px;border-radius:20px}
@@ -1766,7 +1986,33 @@ body.account-view .acc-anim-item{
  </nav>
 </div>
 
-<button class="floating-account-btn" type="button" id="floatingAccountBtn" aria-label="Mở tài khoản" title="Tài khoản">[J]</button>
+<button class="floating-account-btn" type="button" id="floatingAccountBtn" aria-label="Mở chat cộng đồng" title="Chat với Admin & mọi người">[J]</button>
+
+<div class="chat-widget" id="chatWidget" aria-hidden="true">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <span class="chat-header-dot" aria-hidden="true"></span>
+      <div>
+        <h4>Phòng Chat Chung</h4>
+        <small>Trao đổi với Admin &amp; thành viên</small>
+      </div>
+    </div>
+    <button class="chat-close-btn" type="button" id="chatCloseBtn" aria-label="Đóng chat">&times;</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="chat-footer" id="chatFooter">
+    <form class="chat-form" id="chatForm" hidden>
+      <input class="chat-input" id="chatInput" type="text" placeholder="Nhập tin nhắn..." autocomplete="off">
+      <button class="chat-send-btn" type="submit">Gửi</button>
+    </form>
+    <div class="chat-login-notice" id="chatLoginNotice">
+      <span>Đăng nhập để gửi tin nhắn</span>
+      <button class="chat-login-btn" type="button" id="chatGoLoginBtn">Đăng nhập</button>
+    </div>
+  </div>
+</div>
 
 <div class="discord-profile-modal" id="discordProfileModal" aria-hidden="true">
   <div class="discord-profile-card" role="dialog" aria-modal="true" aria-labelledby="discordProfileName">
@@ -2117,7 +2363,7 @@ window.addEventListener('pointermove',e=>{
 function isLightBackgroundAt(x, y){
  const el = document.elementFromPoint(x, y);
  if(!el) return false;
- if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn, .discord-profile-card')) return false;
+ if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn, .discord-profile-card, .chat-widget')) return false;
  if(el.closest('.home-shell, .work, .faq, .contact, footer, .btn-light, .account-page')) return true;
  return true;
 }
@@ -2456,12 +2702,12 @@ function renderSessionUI(){
     accSessionBox.hidden = false;
     accSessionText.textContent = `Đã đăng nhập: ${session.username} (${session.method})`;
     floatingAccountBtn.classList.add('has-user');
-    floatingAccountBtn.title = `Tài khoản: ${session.username}`;
+    floatingAccountBtn.title = `Chat với Admin & mọi người · ${session.username}`;
   } else {
     accSessionBox.hidden = true;
     accSessionText.textContent = 'Chưa đăng nhập';
     floatingAccountBtn.classList.remove('has-user');
-    floatingAccountBtn.title = 'Tài khoản';
+    floatingAccountBtn.title = 'Chat với Admin & mọi người';
   }
   renderDiscordProfileModal();
 }
@@ -2544,7 +2790,6 @@ function hideAccountView(anchorSelector = null){
 openAccountBtn.addEventListener('click', () => showAccountView('login'));
 openProfileBtn.addEventListener('click', openDiscordProfileModal);
 sessionOpenProfileBtn.addEventListener('click', openDiscordProfileModal);
-floatingAccountBtn.addEventListener('click', () => showAccountView('login'));
 backHomeBtn.addEventListener('click', () => hideAccountView('#home'));
 closeProfileBtn.addEventListener('click', closeDiscordProfileModal);
 profileDiscordLoginBtn.addEventListener('click', startDiscordLogin);
@@ -2577,6 +2822,7 @@ julyAvatarInput.addEventListener('change', e => {
     users[session.username].avatar = dataUrl;
     setSavedUsers(users);
     renderDiscordProfileModal();
+    renderChatUI();
     discordProfileStatus.textContent = 'Đã cập nhật avatar mới!';
   };
   reader.readAsDataURL(file);
@@ -2592,6 +2838,7 @@ resetAvatarBtn.addEventListener('click', () => {
     setSavedUsers(users);
   }
   renderDiscordProfileModal();
+  renderChatUI();
   discordProfileStatus.textContent = 'Đã đặt lại avatar mặc định.';
 });
 
@@ -2704,6 +2951,157 @@ if(window.location.hash && window.location.hash.includes('access_token=')){
   }
 }
 
+// --- HỆ THỐNG CHAT CHUNG (Admin & Người dùng) ---
+const CHAT_MESSAGES_KEY = 'mh_community_chat_v1';
+const ADMIN_NAMES = ['minhhieu', 'admin', 'minh hiếu'];
+
+const chatWidget = document.getElementById('chatWidget');
+const chatCloseBtn = document.getElementById('chatCloseBtn');
+const chatMessagesEl = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatLoginNotice = document.getElementById('chatLoginNotice');
+const chatGoLoginBtn = document.getElementById('chatGoLoginBtn');
+
+function getChatMessages(){
+  try {
+    return JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveChatMessages(msgs){
+  localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify(msgs));
+}
+
+function getCurrentChatUser(){
+  const session = getActiveSession();
+  if(!session) return null;
+
+  if(session.method === 'Discord'){
+    const dp = getDiscordProfile();
+    return {
+      username: dp?.displayName || dp?.username || session.username,
+      avatar: dp?.avatarUrl || (dp ? buildDiscordAvatarUrl(dp.id, dp.avatar) : DEFAULT_AVATAR),
+      method: 'Discord'
+    };
+  }
+
+  const users = getSavedUsers();
+  const userData = users[session.username] || {};
+  return {
+    username: session.username,
+    avatar: userData.avatar || getDefaultJulyAvatar(session.username),
+    method: 'July'
+  };
+}
+
+function formatChatTime(ts){
+  const d = new Date(ts);
+  return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+}
+
+function escapeHtml(text){
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function renderChatUI(){
+  const currentUser = getCurrentChatUser();
+  if(currentUser){
+    chatForm.hidden = false;
+    chatLoginNotice.hidden = true;
+  } else {
+    chatForm.hidden = true;
+    chatLoginNotice.hidden = false;
+  }
+
+  const msgs = getChatMessages();
+  if(!msgs.length){
+    chatMessagesEl.innerHTML = '<div class="chat-empty">Chưa có tin nhắn nào.<br>Hãy gửi lời chào đến Admin và mọi người nhé!</div>';
+    return;
+  }
+
+  chatMessagesEl.innerHTML = msgs.map(msg => {
+    const isMine = currentUser && msg.username === currentUser.username;
+    const isAdmin = ADMIN_NAMES.includes((msg.username || '').trim().toLowerCase());
+    const avatarSrc = msg.avatar || getDefaultJulyAvatar(msg.username);
+
+    return `
+      <div class="chat-msg ${isMine ? 'mine' : ''}">
+        <img class="chat-msg-avatar" src="${avatarSrc}" alt="${escapeHtml(msg.username)}" onerror="this.src='${DEFAULT_AVATAR}'">
+        <div class="chat-msg-body">
+          <div class="chat-msg-meta">
+            <span class="chat-msg-name">${escapeHtml(msg.username)}</span>
+            ${isAdmin ? '<span class="chat-admin-badge">Admin</span>' : ''}
+            <span>${formatChatTime(msg.time)}</span>
+          </div>
+          <div class="chat-msg-bubble">${escapeHtml(msg.text)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+}
+
+function toggleChatWidget(){
+  const isOpen = chatWidget.classList.toggle('open');
+  chatWidget.setAttribute('aria-hidden', String(!isOpen));
+  if(isOpen){
+    renderChatUI();
+    if(getCurrentChatUser()){
+      setTimeout(() => chatInput.focus(), 100);
+    }
+  }
+}
+
+floatingAccountBtn.addEventListener('click', toggleChatWidget);
+chatCloseBtn.addEventListener('click', () => {
+  chatWidget.classList.remove('open');
+  chatWidget.setAttribute('aria-hidden', 'true');
+});
+chatGoLoginBtn.addEventListener('click', () => {
+  chatWidget.classList.remove('open');
+  chatWidget.setAttribute('aria-hidden', 'true');
+  showAccountView('login');
+});
+
+chatForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const text = chatInput.value.trim();
+  const currentUser = getCurrentChatUser();
+  if(!text || !currentUser) return;
+
+  const msgs = getChatMessages();
+  msgs.push({
+    id: Date.now() + Math.random().toString(36).slice(2, 6),
+    username: currentUser.username,
+    avatar: currentUser.avatar,
+    text,
+    time: Date.now()
+  });
+
+  if(msgs.length > 100) msgs.splice(0, msgs.length - 100);
+
+  saveChatMessages(msgs);
+  chatInput.value = '';
+  renderChatUI();
+});
+
+window.addEventListener('storage', e => {
+  if(e.key === CHAT_MESSAGES_KEY || e.key === SESSION_KEY){
+    renderChatUI();
+  }
+});
+
+const _origRenderSessionUI = renderSessionUI;
+renderSessionUI = function(){
+  _origRenderSessionUI();
+  renderChatUI();
+};
 renderSessionUI();
 
 document.querySelectorAll('a[href^="#"]').forEach(link=>{
@@ -2784,4 +3182,3 @@ sections.forEach(s=>observer.observe(s));
 </script>
 </body>
 </html>
-```
