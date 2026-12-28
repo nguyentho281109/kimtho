@@ -1,4 +1,6 @@
+Dưới đây là toàn bộ file `222.html` đã được gộp đầy đủ phần HTML, CSS và JavaScript mới. Bạn chỉ cần chép toàn bộ đoạn code này đè lên file cũ là dùng được ngay[cite: 1]:
 
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -391,7 +393,7 @@ button{font:inherit}
   box-shadow:0 0 8px rgba(52,211,153,0.8);
 }
 
-/* Hộp Hồ sơ Discord khi bấm nút Hồ sơ */
+/* Hộp Hồ sơ khi bấm nút Hồ sơ */
 .discord-profile-modal{
   position:fixed;
   inset:0;
@@ -455,6 +457,32 @@ button{font:inherit}
   object-fit:cover;
   display:block;
   background:#15171c;
+}
+.avatar-upload-actions{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:8px;
+  margin-bottom:4px;
+}
+.avatar-edit-btn{
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.08);
+  color:#f4f3ef;
+  font-size:11.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background-color 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+}
+.avatar-edit-btn:hover{
+  background:rgba(255,255,255,0.16);
+  transform:translate3d(0, -1px, 0);
+}
+.avatar-edit-btn.danger{
+  color:#fca5a5;
+  border-color:rgba(252,165,165,0.28);
 }
 .discord-profile-name{
   font-family:var(--font-display);
@@ -1746,12 +1774,19 @@ body.account-view .acc-anim-item{
   <div class="discord-profile-card" role="dialog" aria-modal="true" aria-labelledby="discordProfileName">
     <button class="discord-profile-close" type="button" id="closeProfileBtn" aria-label="Đóng hồ sơ">&times;</button>
     <div class="discord-avatar-wrap">
-      <img class="discord-avatar-img" id="discordAvatarImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar Discord">
+      <img class="discord-avatar-img" id="discordAvatarImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar người dùng">
     </div>
-    <h3 class="discord-profile-name" id="discordProfileName">Chưa có hồ sơ Discord</h3>
+
+    <div class="avatar-upload-actions" id="julyAvatarActions" hidden>
+      <input type="file" id="julyAvatarInput" accept="image/*" hidden>
+      <button class="avatar-edit-btn" type="button" id="changeAvatarBtn">Đổi avatar</button>
+      <button class="avatar-edit-btn danger" type="button" id="resetAvatarBtn">Xóa avatar</button>
+    </div>
+
+    <h3 class="discord-profile-name" id="discordProfileName">Chưa đăng nhập</h3>
     <div class="discord-profile-tag" id="discordProfileTag">@chua_dang_nhap</div>
     <div class="discord-profile-status" id="discordProfileStatus">
-      Bấm nút bên dưới để đăng nhập Discord và hiện tên + avatar.
+      Đăng nhập bằng tài khoản July hoặc Discord để xem hồ sơ.
     </div>
     <div class="discord-profile-actions">
       <button class="discord-action-btn" type="button" id="profileDiscordLoginBtn">Đăng nhập với Discord</button>
@@ -2264,6 +2299,11 @@ const discordProfileStatus = document.getElementById('discordProfileStatus');
 const profileDiscordLoginBtn = document.getElementById('profileDiscordLoginBtn');
 const profileOpenAccountBtn = document.getElementById('profileOpenAccountBtn');
 
+const julyAvatarActions = document.getElementById('julyAvatarActions');
+const julyAvatarInput = document.getElementById('julyAvatarInput');
+const changeAvatarBtn = document.getElementById('changeAvatarBtn');
+const resetAvatarBtn = document.getElementById('resetAvatarBtn');
+
 const USERS_KEY = 'mh_demo_users_v1';
 const SESSION_KEY = 'mh_demo_session_v1';
 const DISCORD_PROFILE_KEY = 'mh_discord_profile_v1';
@@ -2322,6 +2362,12 @@ function getDiscordProfile(){
   }
 }
 
+function getDefaultJulyAvatar(username){
+  const letter = (username || 'J').charAt(0).toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="100%" height="100%" fill="#181a20"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f4f3ef" font-family="sans-serif" font-size="112" font-weight="700">${letter}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
 function buildDiscordAvatarUrl(userId, avatarHash){
   if(userId && avatarHash){
     const ext = avatarHash.startsWith('a_') ? 'gif' : 'png';
@@ -2344,28 +2390,53 @@ if(discordAvatarImg){
 
 function renderDiscordProfileModal(){
   ensureProfileButtonVisible();
-  const profile = getDiscordProfile();
-  if(profile){
-    const resolvedAvatar = profile.avatarUrl || buildDiscordAvatarUrl(profile.id, profile.avatar) || DEFAULT_AVATAR;
+  const session = getActiveSession();
+  const discordProfile = getDiscordProfile();
+
+  // Trường hợp 1: Đăng nhập bằng Discord (không cho đổi avatar)
+  if(session && session.method === 'Discord' && discordProfile){
+    const resolvedAvatar = discordProfile.avatarUrl || buildDiscordAvatarUrl(discordProfile.id, discordProfile.avatar) || DEFAULT_AVATAR;
     discordAvatarImg.src = `${resolvedAvatar}${resolvedAvatar.includes('?') ? '&' : '?'}t=${Date.now()}`;
-    discordProfileName.textContent = profile.displayName || profile.username || 'Discord User';
-    discordProfileTag.textContent = `@${profile.username || 'discord_user'}`;
-    discordProfileStatus.textContent = profile.id
-      ? `Đã kết nối Discord · ID: ${profile.id}`
-      : 'Đã kết nối tài khoản Discord';
+    julyAvatarActions.hidden = true;
+    discordProfileName.textContent = discordProfile.displayName || discordProfile.username || 'Discord User';
+    discordProfileTag.textContent = `@${discordProfile.username || 'discord_user'}`;
+    discordProfileStatus.textContent = discordProfile.id
+      ? `Tài khoản Discord (Không thể đổi avatar) · ID: ${discordProfile.id}`
+      : 'Tài khoản Discord (Không thể đổi avatar)';
     profileDiscordLoginBtn.textContent = 'Đổi tài khoản Discord';
     if(openProfileBtn){
-      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${profile.displayName || profile.username || 'Discord'})`;
+      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${discordProfile.displayName || discordProfile.username || 'Discord'})`;
     }
-  } else {
-    discordAvatarImg.src = DEFAULT_AVATAR;
-    discordProfileName.textContent = 'Chưa có hồ sơ Discord';
-    discordProfileTag.textContent = '@chua_dang_nhap';
-    discordProfileStatus.textContent = 'Bấm nút bên dưới để đăng nhập Discord và hiện tên + avatar.';
-    profileDiscordLoginBtn.textContent = 'Đăng nhập với Discord';
+    return;
+  }
+
+  // Trường hợp 2: Đăng nhập bằng tài khoản July (cho phép đổi avatar tùy ý)
+  if(session && session.method === 'Tài khoản'){
+    const users = getSavedUsers();
+    const userData = users[session.username] || {};
+    const customAvatar = userData.avatar;
+
+    discordAvatarImg.src = customAvatar || getDefaultJulyAvatar(session.username);
+    julyAvatarActions.hidden = false;
+    discordProfileName.textContent = session.username;
+    discordProfileTag.textContent = `@${session.username} · July`;
+    discordProfileStatus.textContent = 'Tài khoản tạo bằng July · Bạn có thể đổi avatar tùy ý.';
+    profileDiscordLoginBtn.textContent = 'Liên kết / Đăng nhập Discord';
     if(openProfileBtn){
-      openProfileBtn.querySelector('span').textContent = 'Hồ sơ';
+      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${session.username})`;
     }
+    return;
+  }
+
+  // Trường hợp 3: Chưa đăng nhập
+  discordAvatarImg.src = DEFAULT_AVATAR;
+  julyAvatarActions.hidden = true;
+  discordProfileName.textContent = 'Chưa đăng nhập';
+  discordProfileTag.textContent = '@chua_dang_nhap';
+  discordProfileStatus.textContent = 'Đăng nhập bằng tài khoản July hoặc Discord để xem hồ sơ.';
+  profileDiscordLoginBtn.textContent = 'Đăng nhập với Discord';
+  if(openProfileBtn){
+    openProfileBtn.querySelector('span').textContent = 'Hồ sơ';
   }
 }
 
@@ -2485,6 +2556,47 @@ discordProfileModal.addEventListener('click', e => {
   if(e.target === discordProfileModal) closeDiscordProfileModal();
 });
 
+// Xử lý đổi / xóa avatar cho tài khoản July
+changeAvatarBtn.addEventListener('click', () => {
+  julyAvatarInput.click();
+});
+
+julyAvatarInput.addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    discordProfileStatus.textContent = 'Vui lòng chọn đúng định dạng ảnh.';
+    return;
+  }
+  const session = getActiveSession();
+  if(!session || session.method !== 'Tài khoản') return;
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const dataUrl = ev.target.result;
+    const users = getSavedUsers();
+    if(!users[session.username]) users[session.username] = {};
+    users[session.username].avatar = dataUrl;
+    setSavedUsers(users);
+    renderDiscordProfileModal();
+    discordProfileStatus.textContent = 'Đã cập nhật avatar mới!';
+  };
+  reader.readAsDataURL(file);
+  julyAvatarInput.value = '';
+});
+
+resetAvatarBtn.addEventListener('click', () => {
+  const session = getActiveSession();
+  if(!session || session.method !== 'Tài khoản') return;
+  const users = getSavedUsers();
+  if(users[session.username]){
+    delete users[session.username].avatar;
+    setSavedUsers(users);
+  }
+  renderDiscordProfileModal();
+  discordProfileStatus.textContent = 'Đã đặt lại avatar mặc định.';
+});
+
 accTabs.forEach(tab => {
   tab.addEventListener('click', () => switchAccountTab(tab.dataset.accTab));
 });
@@ -2543,8 +2655,10 @@ accLoginForm.addEventListener('submit', e => {
     return;
   }
 
+  localStorage.removeItem(DISCORD_PROFILE_KEY);
   setActiveSession(username, 'Tài khoản');
   accLoginMsg.textContent = `Đăng nhập thành công bằng tài khoản "${username}".`;
+  openDiscordProfileModal();
 });
 
 document.querySelectorAll('[data-discord-login]').forEach(btn => {
