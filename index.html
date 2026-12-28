@@ -1967,6 +1967,19 @@ body.account-view .acc-anim-item{
   .account-page{padding:76px 12px 32px}
   .account-card{padding:24px 18px 22px;border-radius:20px}
 }
+
+/* Menu tải ứng dụng dưới Dynamic Island */
+.app-menu{position:absolute;top:calc(100% + 10px);left:50%;width:min(300px,calc(100vw - 24px));padding:8px;background:rgba(12,13,16,.96);border:1px solid #2e323c;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.55);color:#f4f3ef;pointer-events:auto;opacity:0;visibility:hidden;transform:translate(-50%,-8px) scale(.96);transform-origin:top center;transition:opacity .25s,transform .45s var(--ease-smooth),visibility .25s}
+.app-menu.open{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.app-os{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;background:none;border:0;border-radius:16px;color:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.app-os small{font-size:11.5px;font-weight:400;color:#8f949e}
+.app-os:hover,.app-os[aria-expanded="true"]{background:#1c1e24}
+.app-download{display:block;margin:6px 6px 10px;padding:10px;text-align:center;border-radius:999px;background:#f4f3ef;color:#0a0a0c;font-size:13px;font-weight:700}
+.app-download[hidden]{display:none}
+.app-menu :focus-visible{outline:2px solid #f4f3ef;outline-offset:2px}
+@media (max-width:560px){.top-nav .nav-logo{font-size:0}.top-nav .nav-logo span{font-size:12.5px}.top-nav .nav-links{gap:0}.top-nav .nav-item{white-space:nowrap}}
+@media (max-width:420px){.top-nav .nav-logo{display:none}.top-nav{padding-left:8px}}
+@media (prefers-reduced-motion:reduce){.app-menu{transition:none}}
 </style>
 </head>
 <body>
@@ -1981,9 +1994,16 @@ body.account-view .acc-anim-item{
    <a class="nav-item" href="#services"><span>Dịch vụ</span></a>
    <button class="nav-item" type="button" id="openProfileBtn"><span>Hồ sơ</span></button>
    <button class="nav-item" type="button" id="openAccountBtn"><span>Tài khoản</span></button>
+   <button class="nav-item" type="button" id="appMenuBtn" aria-expanded="false" aria-controls="appMenu"><span>Ứng dụng</span></button>
   </div>
   <a class="nav-cta" href="#contact"><span>Đặt thiết kế ↗</span></a>
  </nav>
+ <div class="app-menu" id="appMenu">
+  <button class="app-os" type="button" aria-expanded="false" aria-controls="dlWin">Windows <small>máy tính</small></button>
+  <a class="app-download" id="dlWin" href="https://github.com/nguyentho281109/July/releases/latest/download/July-CaiDat.exe" hidden>Tải về</a>
+  <button class="app-os" type="button" aria-expanded="false" aria-controls="dlApk">Android <small>điện thoại</small></button>
+  <a class="app-download" id="dlApk" href="https://github.com/nguyentho281109/July/releases/latest/download/July.apk" hidden>Tải về</a>
+ </div>
 </div>
 
 <button class="floating-account-btn" type="button" id="floatingAccountBtn" aria-label="Mở chat cộng đồng" title="Chat với Admin & mọi người">[J]</button>
@@ -2363,7 +2383,7 @@ window.addEventListener('pointermove',e=>{
 function isLightBackgroundAt(x, y){
  const el = document.elementFromPoint(x, y);
  if(!el) return false;
- if(el.closest('.hero-box, .brand-tab, .top-nav, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn, .discord-profile-card, .chat-widget')) return false;
+ if(el.closest('.hero-box, .brand-tab, .top-nav, .app-menu, .services, .btn-dark, .account-card, .account-brand-btn, .floating-account-btn, .discord-profile-card, .chat-widget')) return false;
  if(el.closest('.home-shell, .work, .faq, .contact, footer, .btn-light, .account-page')) return true;
  return true;
 }
@@ -3179,6 +3199,34 @@ const observer=new IntersectionObserver(entries=>{
  }});
 },{threshold:.45});
 sections.forEach(s=>observer.observe(s));
+// --- MENU TẢI ỨNG DỤNG ---
+(() => {
+  const btn = document.getElementById('appMenuBtn');
+  const menu = document.getElementById('appMenu');
+  // Đang chạy trong app thì không cần nút tải
+  if(window.Capacitor || navigator.userAgent.includes('Electron')){
+    btn.hidden = true;
+    return;
+  }
+  const options = menu.querySelectorAll('.app-os');
+  const setOpen = open => {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if(!open) options.forEach(o => choose(o, false));
+  };
+  function choose(option, show){
+    option.setAttribute('aria-expanded', String(show));
+    document.getElementById(option.getAttribute('aria-controls')).hidden = !show;
+  }
+  btn.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  options.forEach(option => option.addEventListener('click', () => {
+    options.forEach(o => choose(o, o === option));
+  }));
+  document.addEventListener('click', e => {
+    if(!menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') setOpen(false); });
+})();
 </script>
 </body>
 </html>
