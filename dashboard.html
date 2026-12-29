@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bảng điều khiển · [J] Minh Hiếu</title>
+<title>Bảng điều khiển · [J] July</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <style>
@@ -721,8 +722,8 @@
             </section>
             <section id="community">
                 <h1>Cộng đồng</h1>
-                <button class="pri" id="share">Lưu thẻ hiện tại thành mẫu</button>
-                <p class="note">Các mẫu dưới đây là ví dụ, chỉ lưu trên máy bạn.</p>
+                <button class="pri" id="share">Chia sẻ thẻ hiện tại lên cộng đồng</button>
+                <p class="note">Mọi mẫu được chia sẻ ở đây sẽ hiển thị cho tất cả người dùng theo thời gian thực.</p>
                 <div class="grid" id="presets"></div>
             </section>
             <section id="assets">
@@ -799,6 +800,8 @@
             let currentUser = null;
             let signedUrls = {};
             let saveTimer = null;
+            let communityPresets = [];
+            let communityChannel = null;
 
             let S = {
                 name: 'July',
@@ -896,6 +899,45 @@
                 }
             }
 
+            async function loadCommunityPresets() {
+                if (!sb) return;
+                const { data, error } = await sb
+                    .from('community_presets')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(100);
+
+                if (!error && Array.isArray(data)) {
+                    communityPresets = data;
+                    render();
+                }
+            }
+
+            function subscribeCommunity() {
+                if (!sb || communityChannel) return;
+                communityChannel = sb
+                    .channel('community-presets-realtime')
+                    .on('postgres_changes', {
+                        event: 'INSERT',
+                        schema: 'public',
+                        table: 'community_presets'
+                    }, (payload) => {
+                        if (!communityPresets.some(p => p.id === payload.new.id)) {
+                            communityPresets = [payload.new, ...communityPresets];
+                            render();
+                        }
+                    })
+                    .on('postgres_changes', {
+                        event: 'DELETE',
+                        schema: 'public',
+                        table: 'community_presets'
+                    }, (payload) => {
+                        communityPresets = communityPresets.filter(p => p.id !== payload.old.id);
+                        render();
+                    })
+                    .subscribe();
+            }
+
             async function loadFromSupabase() {
                 if (!sb) return;
                 const { data: { user } } = await sb.auth.getUser();
@@ -942,7 +984,7 @@
             };
             const el = (tag, props = {}, ...kids) => {
                 const n = Object.assign(document.createElement(tag), props);
-                n.append(...kids);
+                n.append(...kids.filter(k => k !== null && k !== undefined && k !== false));
                 return n;
             };
             const btn = (text, fn) => el('button', {
@@ -991,20 +1033,33 @@
                 $('#log').replaceChildren(...(S.log.length ? S.log : ['Chưa có hoạt động.']).map(t => el('div', {
                     textContent: t
                 })));
-                $('#presets').replaceChildren(...S.presets.map(p => el('div', {
+
+                const listPresets = communityPresets.length ? communityPresets : S.presets;
+                $('#presets').replaceChildren(...listPresets.map(p => el('div', {
                     className: 'box'
-                }, el('b', {
-                    textContent: p.t
-                }), el('div', {
-                    className: 'note',
-                    textContent: p.details
-                }), btn('Dùng mẫu', () => {
-                    const { t, ...card } = p;
-                    Object.assign(S, card);
-                    start = Date.now();
-                    log('Dùng mẫu ' + t);
-                    location.hash = 'profile';
-                }))));
+                },
+                    el('b', { textContent: p.t }),
+                    p.author_name ? el('div', { className: 'note', textContent: 'Bởi ' + p.author_name }) : null,
+                    el('div', { className: 'note', textContent: p.details || '' }),
+                    btn('Dùng mẫu', () => {
+                        const { id, created_at, user_id, author_name, t, ...card } = p;
+                        Object.assign(S, card);
+                        start = Date.now();
+                        log('Dùng mẫu ' + t);
+                        location.hash = 'profile';
+                    }),
+                    (p.id && currentUser && p.user_id === currentUser.id)
+                        ? btn('Xóa', async () => {
+                            const { error } = await sb.from('community_presets').delete().eq('id', p.id);
+                            if (error) {
+                                $('#msg').textContent = 'Lỗi xóa mẫu: ' + error.message;
+                            } else {
+                                communityPresets = communityPresets.filter(x => x.id !== p.id);
+                                log('Đã xóa mẫu ' + p.t);
+                            }
+                        })
+                        : null
+                )));
 
                 const paths = Array.isArray(S.imagePaths) ? S.imagePaths : [];
                 $('#gallery').replaceChildren(...paths.map((path, i) => {
@@ -1067,16 +1122,33 @@
                 start = Date.now();
                 tick();
             };
-            $('#share').onclick = () => {
-                const { name, details, state, type } = S;
-                S.presets.push({
+            $('#share').onclick = async () => {
+                if (!currentUser || !sb) {
+                    $('#msg').textContent = 'Bạn cần đăng nhập ở Trang chủ để chia sẻ mẫu lên cộng đồng.';
+                    return;
+                }
+                const { name, details, state, type, b1, u1, b2, u2 } = S;
+                const author_name = currentUser.user_metadata?.username || currentUser.email || 'Thành viên';
+                const { error } = await sb.from('community_presets').insert({
+                    user_id: currentUser.id,
+                    author_name,
                     t: name || 'Mẫu của tôi',
-                    name,
-                    details,
-                    state,
-                    type
+                    name: name || '',
+                    details: details || '',
+                    state: state || '',
+                    type: type || 'Playing',
+                    b1: b1 || '',
+                    u1: u1 || '',
+                    b2: b2 || '',
+                    u2: u2 || ''
                 });
-                log('Lưu mẫu mới');
+
+                if (error) {
+                    $('#msg').textContent = 'Lỗi khi chia sẻ mẫu: ' + error.message;
+                } else {
+                    log('Đã chia sẻ mẫu lên cộng đồng');
+                    $('#msg').textContent = 'Đã chia sẻ mẫu lên cộng đồng!';
+                }
                 save();
                 render();
             };
@@ -1185,9 +1257,8 @@
             }
             route();
             loadFromSupabase();
+            loadCommunityPresets();
+            subscribeCommunity();
         </script>
     </body>
 </html>
-
-
-
