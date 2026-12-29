@@ -1,1088 +1,422 @@
 <!DOCTYPE html>
 <html lang="vi">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>July ·Bảng Điều khiển</title>
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap'); @view-transition {
-                navigation: auto
-            }
-
-            :root {
-                color-scheme: light;
-                --ease: cubic-bezier(.19,1,.22,1);
-                --line: #dfe3e8;
-                --muted: #5b6068;
-                --display: 'Bricolage Grotesque','Be Vietnam Pro',sans-serif
-            }
-
-            * {
-                box-sizing: border-box
-            }
-
-            [hidden] {
-                display: none!important
-            }
-
-            body {
-                margin: 0;
-                background: #f4f5f7;
-                color: #111214;
-                font: 14px/1.55 'Be Vietnam Pro',system-ui,sans-serif;
-                min-height: 100vh;
-                overflow-x: hidden
-            }
-
-            body::before {
-                content: "";
-                position: fixed;
-                inset: 0;
-                pointer-events: none;
-                opacity: .065;
-                background-image: radial-gradient(#666 .65px,transparent .65px);
-                background-size: 19px 19px
-            }
-
-            aside {
-                position: fixed;
-                top: 0;
-                left: 50%;
-                translate: -50% 0;
-                z-index: 5;
-                width: max-content;
-                max-width: calc(100vw - 12px);
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 10px 12px 10px 22px;
-                background: #0a0a0c;
-                color: #f4f3ef;
-                border: 1px solid #23262d;
-                border-radius: 0 0 26px 26px;
-                box-shadow: 0 10px 28px #0006;
-                animation: island 1s var(--ease);
-                transition: top .65s var(--ease),border-radius .65s var(--ease),scale .65s var(--ease)
-            }
-
-            aside.scrolled {
-                top: 12px;
-                border-radius: 99px;
-                scale: .95
-            }
-
-            aside b {
-                font: 800 18px var(--display);
-                letter-spacing: -.04em
-            }
-
-            nav {
-                position: relative;
-                display: flex;
-                gap: 2px;
-                min-width: 0;
-                overflow-x: auto;
-                scrollbar-width: none
-            }
-
-            nav a {
-                position: relative;
-                z-index: 1;
-                color: #a4a8b2;
-                text-decoration: none;
-                padding: 7px 11px;
-                font-size: 13px;
-                font-weight: 500;
-                white-space: nowrap;
-                transition: color .4s
-            }
-
-            nav a[aria-current],nav a:hover {
-                color: #fff
-            }
-
-            #pill {
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                width: 0;
-                border-radius: 99px;
-                background: #27292f;
-                border: 1px solid #3a3d45;
-                transition: left .65s var(--ease),width .65s var(--ease)
-            }
-
-            .back {
-                flex: none;
-                background: #f4f3ef;
-                color: #0a0a0c;
-                text-decoration: none;
-                font-size: 12.5px;
-                font-weight: 700;
-                padding: 7px 14px;
-                border-radius: 99px;
-                transition: scale .4s var(--ease)
-            }
-
-            .back:hover {
-                scale: 1.05
-            }
-
-            main {
-                position: relative;
-                max-width: 1060px;
-                margin: auto;
-                padding: 100px clamp(16px,4vw,40px) 60px
-            }
-
-            h1 {
-                font: 800 clamp(34px,6vw,58px)/1.1 var(--display);
-                letter-spacing: -.04em;
-                margin: 0 0 24px
-            }
-
-            .box {
-                background: #fff;
-                border: 1px solid var(--line);
-                border-radius: 24px;
-                padding: 20px;
-                margin-bottom: 14px;
-                transition: translate .6s var(--ease),box-shadow .6s var(--ease)
-            }
-
-            .box:hover {
-                translate: 0 -3px;
-                box-shadow: 0 16px 34px #11121414
-            }
-
-            .two {
-                display: grid;
-                grid-template-columns: minmax(0,1fr) 340px;
-                gap: 16px;
-                align-items: start
-            }
-
-            .two>.card {
-                position: sticky;
-                top: 90px
-            }
-
-            .grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fill,minmax(190px,1fr));
-                gap: 12px
-            }
-
-            label {
-                display: block;
-                color: var(--muted);
-                font-size: 12px;
-                margin-bottom: 12px
-            }
-
-            input:not([type=checkbox]),select,textarea {
-                display: block;
-                width: 100%;
-                margin-top: 5px;
-                padding: 11px 13px;
-                border-radius: 14px;
-                border: 1px solid var(--line);
-                background: #f8f9fa;
-                color: #111214;
-                font: inherit;
-                transition: border-color .3s,box-shadow .5s var(--ease),background .3s
-            }
-
-            input:focus,select:focus,textarea:focus {
-                outline: 0;
-                border-color: #26292e;
-                background: #fff;
-                box-shadow: 0 0 0 4px #26292e1a
-            }
-
-            label.sw {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 12px;
-                font-size: 14px;
-                color: #111214
-            }
-
-            .sw input {
-                appearance: none;
-                width: 44px;
-                height: 24px;
-                border-radius: 99px;
-                background: #cfd3da;
-                position: relative;
-                cursor: pointer;
-                flex: none;
-                margin: 0;
-                transition: background .4s var(--ease)
-            }
-
-            .sw input::after {
-                content: "";
-                position: absolute;
-                width: 18px;
-                height: 18px;
-                border-radius: 50%;
-                background: #fff;
-                top: 3px;
-                left: 3px;
-                transition: translate .55s cubic-bezier(.34,1.56,.64,1)
-            }
-
-            .sw input:checked {
-                background: #111214
-            }
-
-            .sw input:checked::after {
-                translate: 20px 0
-            }
-
-            button {
-                font: inherit;
-                font-size: 13px;
-                font-weight: 600;
-                border: 0;
-                border-radius: 99px;
-                padding: 8px 15px;
-                background: #eceef1;
-                color: #111214;
-                cursor: pointer;
-                margin: 4px 4px 0 0;
-                transition: scale .4s var(--ease),translate .4s var(--ease),background .3s
-            }
-
-            button:hover {
-                translate: 0 -2px;
-                background: #e2e5ea
-            }
-
-            button:active {
-                scale: .94
-            }
-
-            button.pri,button.pri:hover {
-                background: #111214;
-                color: #fff
-            }
-
-            .card {
-                background: #1e1f22;
-                color: #f2f2f4;
-                border-radius: 20px;
-                padding: 18px;
-                overflow-wrap: anywhere;
-                box-shadow: 0 20px 40px #11121426
-            }
-
-            .card .note {
-                color: #a4a8b2
-            }
-
-            .row {
-                display: flex;
-                gap: 12px;
-                align-items: center
-            }
-
-            .art {
-                position: relative;
-                width: 84px;
-                height: 84px;
-                flex: none
-            }
-
-            .art .big {
-                width: 100%;
-                height: 100%;
-                border-radius: 12px
-            }
-
-            .art .small {
-                position: absolute;
-                right: -5px;
-                bottom: -5px;
-                width: 28px;
-                height: 28px;
-                border-radius: 50%;
-                border: 3px solid #1e1f22
-            }
-
-            img {
-                background: #cfd3da;
-                object-fit: cover
-            }
-
-            .time {
-                color: #3ecf74;
-                font-variant-numeric: tabular-nums
-            }
-
-            .links a {
-                display: block;
-                margin-top: 8px;
-                padding: 9px;
-                text-align: center;
-                border-radius: 10px;
-                background: #35373c;
-                color: #fff;
-                text-decoration: none;
-                font-weight: 600
-            }
-
-            .thumb {
-                width: 100%;
-                aspect-ratio: 1;
-                border-radius: 18px;
-                transition: scale .6s var(--ease)
-            }
-
-            .thumb:hover {
-                scale: 1.04
-            }
-
-            .note {
-                color: var(--muted);
-                font-size: 12px
-            }
-
-            .ring {
-                position: fixed;
-                width: 30px;
-                height: 30px;
-                margin: -15px;
-                border-radius: 50%;
-                border: 1.5px solid #11121488;
-                pointer-events: none;
-                z-index: 9
-            }
-
-            section>* {
-                animation: rise .8s var(--ease) both
-            }
-
-            section>:nth-child(2) {
-                animation-delay: .08s
-            }
-
-            section>:nth-child(3) {
-                animation-delay: .16s
-            }
-
-            section>:nth-child(4) {
-                animation-delay: .24s
-            }
-
-            @keyframes rise {
-                from {
-                    opacity: 0;
-                    transform: translateY(22px) scale(.985);
-                    filter: blur(6px)
-                }
-            }
-
-            @keyframes island {
-                from {
-                    transform: translateY(-100%) scaleX(.5);
-                    opacity: 0
-                }
-            }
-
-            @media(max-width: 860px) {
-                aside {
-                    width:calc(100vw - 12px);
-                    gap: 8px;
-                    padding: 8px
-                }
-
-                aside b {
-                    display: none
-                }
-
-                nav {
-                    flex: 1
-                }
-
-                .back {
-                    font-size: 0;
-                    padding: 7px 11px
-                }
-
-                .back::after {
-                    content: "←";
-                    font-size: 14px
-                }
-
-                .two {
-                    grid-template-columns: minmax(0,1fr)
-                }
-
-                .two>.card {
-                    position: static;
-                    order: -1
-                }
-            }
-
-            @media(prefers-reduced-motion:reduce) {
-                @view-transition {
-                    navigation: none
-                }
-
-                *,*::after {
-                    animation: none!important;
-                    transition: none!important
-                }
-            }
-        </style>
-        <style>
-            :root {
-                color-scheme: dark;
-                --line: #2a2a30;
-                --muted: #a4a8b2
-            }
-
-            html {
-                background: #050506
-            }
-
-            body {
-                background: none;
-                color: #f6f6f8
-            }
-
-            html::before {
-                content: "";
-                position: fixed;
-                inset: -20%;
-                z-index: -1;
-                background: radial-gradient(40% 35% at 25% 25%,#ffffff26,transparent 70%),radial-gradient(35% 40% at 80% 65%,#ffffff17,transparent 70%),linear-gradient(155deg,#171719,#27272b 32%,#0b0b0d 62%,#030303);
-                animation: glow 14s ease-in-out infinite alternate
-            }
-
-            @keyframes glow {
-                to {
-                    transform: translate(5%,4%) rotate(3deg)
-                }
-            }
-
-            body::before {
-                opacity: .12
-            }
-
-            .box {
-                background: #121215cc;
-                backdrop-filter: blur(14px)
-            }
-
-            .box:hover {
-                box-shadow: 0 16px 34px #0008;
-                border-color: #4a4a52
-            }
-
-            input:not([type=checkbox]),select,textarea {
-                background: #0c0c0e;
-                color: #fff
-            }
-
-            input:focus,select:focus,textarea:focus {
-                background: #101013;
-                border-color: #fff;
-                box-shadow: 0 0 0 4px #ffffff1f
-            }
-
-            label.sw {
-                color: #f6f6f8
-            }
-
-            .sw input {
-                background: #3a3a41
-            }
-
-            .sw input:checked {
-                background: #fff
-            }
-
-            .sw input:checked::after {
-                background: #000
-            }
-
-            button {
-                background: #25252a;
-                color: #fff
-            }
-
-            button:hover {
-                background: #34343b
-            }
-
-            button.pri,button.pri:hover {
-                background: #fff;
-                color: #000
-            }
-
-            .ring {
-                border-color: #fff9
-            }
-
-            h1 {
-                background: linear-gradient(160deg,#fff 40%,#8b8b91);
-                -webkit-background-clip: text;
-                background-clip: text;
-                color: transparent
-            }
-
-            svg.ic {
-                width: 17px;
-                height: 17px;
-                flex: none;
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 1.8;
-                stroke-linecap: round;
-                stroke-linejoin: round
-            }
-
-            nav a {
-                display: flex;
-                align-items: center;
-                gap: 7px
-            }
-
-            .q {
-                display: flex;
-                align-items: center;
-                gap: 14px;
-                padding: 13px 0;
-                border-bottom: 1px solid var(--line)
-            }
-
-            .q:last-child {
-                border: 0
-            }
-
-            .q>div {
-                margin-right: auto
-            }
-
-            .q .sw {
-                margin: 0
-            }
-
-            .q>a {
-                color: var(--muted);
-                text-decoration: none;
-                font-size: 22px;
-                padding: 0 4px
-            }
-
-            @media(max-width: 1100px) {
-                nav a:not([aria-current]) span {
-                    display:none
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <aside>
-            <b>july</b>
-            <nav aria-label="Điều khiển">
-                <span id="pill"></span>
-                <a href="#home">Tổng quan</a>
-                <a href="#profile">Hồ sơ</a>
-                <a href="#community">Cộng đồng</a>
-                <a href="#assets">Kho ảnh</a>
-                <a href="#voice">Treo Voice</a>
-                <a href="#reply">Trả lời tự động</a>
-                <a href="#shortcuts">Shortcuts</a>
-            </nav>
-            <a class="back" href="index.html#back" aria-label="Về trang chính">Trang chính</a>
-        </aside>
-        <main>
-            <p class="note" id="msg" role="status">Bản demo: chưa kết nối máy chủ hay Discord. Thay đổi được tự lưu trên trình duyệt này.</p>
-            <section id="home">
-                <h1>Tổng quan</h1>
-                <div class="box row">
-                    <img id="avatar" alt="" width="64" height="64" style="border-radius:50%">
-                    <div style="margin-right:auto">
-                        <b data-o="name"></b>
-                        <div class="note">
-                            Đã mở <span id="up"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="two">
-                    <div class="box">
-                        <b>Điều khiển nhanh</b>
-                        <div class="q" data-i="voice">
-                            <div>
-                                <b>Treo Voice</b>
-                                <div class="note">Giữ kênh thoại (demo)</div>
-                            </div>
-                            <label class="sw">
-                                <input type="checkbox" data-k="voiceOn" aria-label="Treo Voice">
-                            </label>
-                            <a href="#voice" aria-label="Mở Treo Voice">›</a>
-                        </div>
-                        <div class="q" data-i="profile">
-                            <div>
-                                <b>Rich Presence</b>
-                                <div class="note">Chỉnh thẻ hồ sơ</div>
-                            </div>
-                            <a href="#profile" aria-label="Mở Rich Presence">›</a>
-                        </div>
-                        <div class="q" data-i="reply">
-                            <div>
-                                <b>Trả lời tự động</b>
-                                <div class="note">Tin nhắn khi bạn bận (demo)</div>
-                            </div>
-                            <label class="sw">
-                                <input type="checkbox" data-k="replyOn" aria-label="Trả lời tự động">
-                            </label>
-                            <a href="#reply" aria-label="Mở Trả lời tự động">›</a>
-                        </div>
-                        <div class="q" data-i="shortcuts">
-                            <div>
-                                <b>Shortcuts</b>
-                                <div class="note">Lệnh nhiều bước</div>
-                            </div>
-                            <a href="#shortcuts" aria-label="Mở Shortcuts">›</a>
-                        </div>
-                    </div>
-                    <div class="box">
-                        <b>Nhật ký hoạt động</b>
-                        <div id="log" class="note"></div>
-                    </div>
-                </div>
-            </section>
-            <section id="profile">
-                <h1>Hồ sơ</h1>
-                <div class="two">
-                    <div class="box">
-                        <label>
-                            Tên<input data-k="name" maxlength="128">
-                        </label>
-                        <label>
-                            Chi tiết<input data-k="details" maxlength="128">
-                        </label>
-                        <label>
-                            Trạng thái<input data-k="state" maxlength="128">
-                        </label>
-                        <label>
-                            Loại hoạt động
-                            <select data-k="type">
-                                <option value="Playing">Đang chơi</option>
-                                <option value="Watching">Đang xem</option>
-                                <option value="Listening to">Đang nghe</option>
-                                <option value="Streaming">Đang stream</option>
-                            </select>
-                        </label>
-                        <label>
-                            Chữ trên nút 1<input data-k="b1" maxlength="32">
-                        </label>
-                        <label>
-                            Link nút 1<input data-k="u1" type="url" placeholder="https://">
-                        </label>
-                        <label>
-                            Chữ trên nút 2<input data-k="b2" maxlength="32">
-                        </label>
-                        <label>
-                            Link nút 2<input data-k="u2" type="url" placeholder="https://">
-                        </label>
-                        <label class="sw">
-                            Hiện đồng hồ<input type="checkbox" data-k="timer">
-                        </label>
-                        <button id="restart">Chạy lại đồng hồ</button>
-                        <p class="note">Đổi ảnh trong mục Kho ảnh.</p>
-                    </div>
-                    <div class="card">
-                        <div class="note" id="head"></div>
-                        <div class="row">
-                            <div class="art">
-                                <img class="big" alt="">
-                                <img class="small" alt="">
-                            </div>
-                            <div>
-                                <b data-o="name"></b>
-                                <div data-o="details"></div>
-                                <div data-o="state"></div>
-                                <div class="time" id="time"></div>
-                            </div>
-                        </div>
-                        <div class="links"></div>
-                    </div>
-                </div>
-            </section>
-            <section id="community">
-                <h1>Cộng đồng</h1>
-                <button class="pri" id="share">Lưu thẻ hiện tại thành mẫu</button>
-                <p class="note">Các mẫu dưới đây là ví dụ, chỉ lưu trên máy bạn.</p>
-                <div class="grid" id="presets"></div>
-            </section>
-            <section id="assets">
-                <h1>Kho ảnh</h1>
-                <div class="box">
-                    <label>
-                        Tải ảnh lên<input type="file" id="file" accept="image/*" multiple>
-                    </label>
-                </div>
-                <div class="grid" id="gallery"></div>
-            </section>
-            <section id="voice">
-                <h1>Treo Voice</h1>
-                <div class="two">
-                    <div class="box">
-                        <label>
-                            Tên kênh<input data-k="channel">
-                        </label>
-                        <label class="sw">
-                            Kết nối<input type="checkbox" data-k="voiceOn">
-                        </label>
-                        <label class="sw">
-                            Mic<input type="checkbox" data-k="mic">
-                        </label>
-                        <label class="sw">
-                            Tai nghe<input type="checkbox" data-k="ear">
-                        </label>
-                    </div>
-                    <div class="card">
-                        🔊 <b data-o="channel"></b>
-                        <div data-o="name"></div>
-                        <div class="note" id="vs"></div>
-                    </div>
-                </div>
-            </section>
-            <section id="reply">
-                <h1>Trả lời tự động</h1>
-                <div class="two">
-                    <div class="box">
-                        <label class="sw">
-                            Bật<input type="checkbox" data-k="replyOn">
-                        </label>
-                        <label>
-                            Tin nhắn<textarea data-k="reply" rows="5"></textarea>
-                        </label>
-                    </div>
-                    <div class="card">
-                        <b data-o="name"></b>
-                        <div data-o="reply" style="white-space:pre-wrap"></div>
-                    </div>
-                </div>
-            </section>
-            <section id="shortcuts">
-                <h1>Shortcuts</h1>
-                <div class="box">
-                    <label>
-                        Tên lệnh<input id="cmd" placeholder=".work">
-                    </label>
-                    <label>
-                        Các bước, mỗi dòng một bước<textarea id="steps" rows="4"></textarea>
-                    </label>
-                    <button class="pri" id="addCmd">Thêm lệnh</button>
-                </div>
-                <div class="grid" id="cmds"></div>
-            </section>
-        </main>
-        <script>
-            const KEY = 'july_dash'
-              , $ = s => document.querySelector(s)
-              , $$ = s => document.querySelectorAll(s);
-            const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAADU3PAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
-            let S = {
-                name: 'July',
-                details: 'Đang làm web',
-                state: 'Việt Nam',
-                type: 'Playing',
-                b1: '',
-                u1: '',
-                b2: '',
-                u2: '',
-                timer: true,
-                big: '',
-                small: '',
-                channel: 'Chill cùng July',
-                voiceOn: false,
-                mic: false,
-                ear: true,
-                replyOn: false,
-                reply: 'Mình đang bận, sẽ trả lời bạn sau nhé!',
-                images: [],
-                cmds: [],
-                log: [],
-                presets: [{
-                    t: 'Đang code',
-                    name: 'July',
-                    details: 'Sửa lỗi lúc nửa đêm',
-                    state: 'Đừng làm phiền',
-                    type: 'Playing'
-                }, {
-                    t: 'Nghe nhạc',
-                    name: 'Lofi',
-                    details: 'Thư giãn',
-                    state: 'Tai nghe đã bật',
-                    type: 'Listening to'
-                }, {
-                    t: 'Xem phim',
-                    name: 'Tối cuối tuần',
-                    details: 'Đang xem phim',
-                    state: 'Có bắp rang',
-                    type: 'Watching'
-                }]
-            };
-            try {
-                Object.assign(S, JSON.parse(localStorage.getItem(KEY)))
-            } catch (e) {}
-            let start = Date.now()
-              , voiceStart = Date.now();
-            const opened = Date.now();
-
-            const save = () => {
-                try {
-                    localStorage.setItem(KEY, JSON.stringify(S))
-                } catch (e) {
-                    $('#msg').textContent = 'Bộ nhớ trình duyệt đã đầy, thay đổi mới chưa được lưu. Hãy xóa bớt ảnh.'
-                }
-            }
-            ;
-            const log = t => {
-                S.log = [new Date().toLocaleTimeString('vi') + ' · ' + t, ...S.log].slice(0, 8)
-            }
-            ;
-            const el = (tag, props={}, ...kids) => {
-                const n = Object.assign(document.createElement(tag), props);
-                n.append(...kids);
-                return n
-            }
-            ;
-            const btn = (text, fn) => el('button', {
-                textContent: text,
-                onclick: () => {
-                    fn();
-                    save();
-                    render()
-                }
-            });
-            const clock = from => {
-                const s = Math.floor((Date.now() - from) / 1000);
-                return [s / 3600, s / 60 % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':')
-            }
-            ;
-            function tick() {
-                $('#up').textContent = clock(opened);
-                $('#time').textContent = S.timer ? clock(start) : '';
-                $('#vs').textContent = S.voiceOn ? 'Đã kết nối (demo) ' + clock(voiceStart) + (S.mic ? '' : ' · tắt mic') + (S.ear ? '' : ' · tắt tai nghe') : 'Chưa kết nối'
-            }
-            function render() {
-                $$('[data-k]').forEach(f => {
-                    const v = S[f.dataset.k];
-                    if (f.type === 'checkbox')
-                        f.checked = v;
-                    else if (f !== document.activeElement)
-                        f.value = v
-                }
-                );
-                $$('[data-o]').forEach(o => o.textContent = S[o.dataset.o]);
-                $('#head').textContent = S.type;
-                $('.big').src = S.big || BLANK;
-                $('.small').src = S.small || BLANK;
-                $('.small').hidden = !S.small;
-                $('#avatar').src = S.big || BLANK;
-                $('.links').replaceChildren(...[1, 2].filter(i => S['b' + i]).map(i => el('a', {
-                    textContent: S['b' + i],
-                    ...(/^https?:\/\//i.test(S['u' + i]) ? {
-                        href: S['u' + i],
-                        target: '_blank',
-                        rel: 'noopener'
-                    } : {})
-                })));
-                $('#log').replaceChildren(...(S.log.length ? S.log : ['Chưa có hoạt động.']).map(t => el('div', {
-                    textContent: t
-                })));
-                $('#presets').replaceChildren(...S.presets.map(p => el('div', {
-                    className: 'box'
-                }, el('b', {
-                    textContent: p.t
-                }), el('div', {
-                    className: 'note',
-                    textContent: p.details
-                }), btn('Dùng mẫu', () => {
-                    const {t, ...card} = p;
-                    Object.assign(S, card);
-                    start = Date.now();
-                    log('Dùng mẫu ' + t);
-                    location.hash = 'profile'
-                }
-                ))));
-                $('#gallery').replaceChildren(...S.images.map( (src, i) => el('div', {}, el('img', {
-                    src,
-                    className: 'thumb',
-                    alt: 'Ảnh ' + (i + 1)
-                }), btn('Ảnh lớn', () => {
-                    S.big = src;
-                    log('Đổi ảnh lớn')
-                }
-                ), btn('Ảnh nhỏ', () => {
-                    S.small = src;
-                    log('Đổi ảnh nhỏ')
-                }
-                ), btn('Xóa', () => {
-                    S.images.splice(i, 1);
-                    if (S.big === src)
-                        S.big = '';
-                    if (S.small === src)
-                        S.small = ''
-                }
-                ))));
-                $('#cmds').replaceChildren(...S.cmds.map( (c, i) => el('div', {
-                    className: 'box'
-                }, el('b', {
-                    textContent: c.n
-                }), el('ol', {}, ...c.s.map(x => el('li', {
-                    textContent: x
-                }))), btn('Xóa', () => S.cmds.splice(i, 1)))));
-                tick();
-            }
-            function route() {
-                const id = $('section' + (location.hash || '#home')) ? location.hash.slice(1) || 'home' : 'home';
-                $$('section').forEach(s => s.hidden = s.id !== id);
-                $$('aside a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-                movePill();
-                scrollTo(0, 0)
-            }
-            document.addEventListener('input', e => {
-                const f = e.target
-                  , k = f.dataset.k;
-                if (!k)
-                    return;
-                S[k] = f.type === 'checkbox' ? f.checked : f.value;
-                if (k === 'voiceOn') {
-                    voiceStart = Date.now();
-                    log(f.checked ? 'Bật Treo Voice (demo)' : 'Tắt Treo Voice')
-                }
-                if (k === 'replyOn')
-                    log(f.checked ? 'Bật trả lời tự động (demo)' : 'Tắt trả lời tự động');
-                save();
-                render()
-            }
-            );
-            $('#restart').onclick = () => {
-                start = Date.now();
-                tick()
-            }
-            ;
-            $('#share').onclick = () => {
-                const {name, details, state, type} = S;
-                S.presets.push({
-                    t: name || 'Mẫu của tôi',
-                    name,
-                    details,
-                    state,
-                    type
-                });
-                log('Lưu mẫu mới');
-                save();
-                render()
-            }
-            ;
-            $('#addCmd').onclick = () => {
-                const n = $('#cmd').value.trim()
-                  , s = $('#steps').value.split('\n').map(x => x.trim()).filter(Boolean);
-                if (!n || !s.length) {
-                    $('#msg').textContent = 'Hãy nhập tên lệnh và ít nhất một bước.';
-                    return
-                }
-                S.cmds.push({
-                    n,
-                    s
-                });
-                $('#cmd').value = $('#steps').value = '';
-                log('Thêm lệnh ' + n);
-                save();
-                render()
-            }
-            ;
-            $('#file').onchange = async e => {
-                for (const file of e.target.files) {
-                    try {
-                        const img = await createImageBitmap(file)
-                          , c = el('canvas', {
-                            width: 256,
-                            height: 256
-                        })
-                          , m = Math.min(img.width, img.height);
-                        c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 256, 256);
-                        S.images.unshift(c.toDataURL('image/webp', .85));
-                        log('Tải lên ' + file.name)
-                    } catch (err) {
-                        $('#msg').textContent = 'Không đọc được ảnh ' + file.name
-                    }
-                }
-                e.target.value = '';
-                save();
-                render()
-            }
-            ;
-
-            const ICONS = {
-                home: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
-                profile: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
-                community: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 010 6.5M18 15c2.5.6 4 2.3 4 5',
-                assets: 'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8.5h.01',
-                voice: 'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3',
-                reply: 'M4 5h16v11H10l-6 4z',
-                shortcuts: 'M13 3L5 14h6l-1 7 8-11h-6z'
-            };
-            const icon = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
-            $$('nav a').forEach(a => {
-                a.title = a.textContent;
-                a.innerHTML = icon(a.hash.slice(1)) + '<span>' + a.textContent + '</span>'
-            }
-            );
-            $$('.q').forEach(q => q.insertAdjacentHTML('afterbegin', icon(q.dataset.i)));
-            function movePill() {
-                const a = $('nav a[aria-current]')
-                  , n = $('nav');
-                if (!a)
-                    return;
-                $('#pill').style.cssText = `left:${a.offsetLeft}px;width:${a.offsetWidth}px`;
-                n.scrollTo({
-                    left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2,
-                    behavior: 'smooth'
-                })
-            }
-            addEventListener('resize', movePill);
-            document.fonts.ready.then(movePill);
-            addEventListener('scroll', () => $('aside').classList.toggle('scrolled', scrollY > 30), {
-                passive: true
-            });
-            addEventListener('pointerdown', e => {
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches)
-                    return;
-                const r = el('span', {
-                    className: 'ring'
-                });
-                r.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`;
-                document.body.append(r);
-                r.animate([{
-                    scale: .2,
-                    opacity: .8
-                }, {
-                    scale: 2.4,
-                    opacity: 0
-                }], {
-                    duration: 700,
-                    easing: 'cubic-bezier(.19,1,.22,1)'
-                }).onfinish = () => r.remove()
-            }
-            );
-            addEventListener('hashchange', route);
-            setInterval(tick, 1000);
-            render();
-            route();
-        </script>
-    </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng điều khiển · [J] Minh Hiếu</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap');
+:root{
+  --bg:#f4f5f7;--panel:#ffffff;--line:#dfe3e8;--ink:#111214;--muted:#5b6068;
+  --accent:#09090b;--accent-fg:#f6f6f8;--ease:cubic-bezier(.19,1,.22,1);
+  --font-display:'Bricolage Grotesque','Be Vietnam Pro',sans-serif;
+  --font-body:'Be Vietnam Pro',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-.025em}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a,.nav button{padding:8px 14px;border-radius:999px;border:1px solid transparent;background:transparent;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .25s var(--ease),border-color .25s var(--ease)}
+.nav a:hover,.nav button:hover{background:#e9ecef}
+.nav a.active{background:var(--accent);color:var(--accent-fg)}
+
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 0 22px}
+.page-head h1{margin:0;font-family:var(--font-display);font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.page-head p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.sync-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sync-pill b{color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat strong{display:block;margin-top:6px;font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-.03em}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:20px}
+.panel-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.panel-top h2{margin:0;font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.02em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600;cursor:pointer;transition:transform .25s var(--ease),background-color .25s var(--ease)}
+.btn:hover{background:#f0f2f5}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn-primary:hover{background:#1c1e24}
+.btn-danger{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+.btn-danger:hover{background:#fee2e2}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.todo-form{display:flex;gap:10px;margin-bottom:16px}
+.todo-form input{flex:1;min-width:0;padding:11px 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);outline:none;font-size:14px}
+.todo-form input:focus{border-color:var(--ink);background:var(--panel)}
+
+.filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.filter{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer}
+.filter.active{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+
+.todo-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:background-color .2s var(--ease)}
+.todo:hover{background:#fafbfc}
+.todo input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink);cursor:pointer;flex-shrink:0}
+.todo-title{flex:1;min-width:0;word-break:break-word;font-size:14px}
+.todo.done .todo-title{text-decoration:line-through;color:var(--muted)}
+.todo-del{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:8px;font-size:15px;line-height:1}
+.todo-del:hover{color:#b91c1c;background:#fef2f2}
+
+.drop{border:1.5px dashed #b9c0ca;border-radius:16px;padding:24px;text-align:center;background:#fafbfc;cursor:pointer;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.drop:hover,.drop.drag{border-color:var(--ink);background:#f1f3f6}
+.drop p{margin:0;font-size:13.5px;font-weight:500}
+.drop small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.drop input{display:none}
+
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:16px}
+.img-card{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f8f9fa;aspect-ratio:4/3}
+.img-card img{width:100%;height:100%;object-fit:cover;display:block}
+.img-del{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:999px;border:0;background:rgba(17,18,20,.78);color:#fff;font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.img-del:hover{background:#b91c1c}
+
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 12px 28px rgba(0,0,0,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease);z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:720px){
+  .stats{grid-template-columns:1fr}
+  .todo-form{flex-direction:column}
+  .todo-form .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span class="brand-dot"></span>[J] Minh Hiếu</a>
+    <nav class="nav" aria-label="Điều hướng">
+      <a href="index.html">Trang chủ</a>
+      <a href="profile.html">Hồ sơ</a>
+      <a class="active" href="dashboard.html">Bảng điều khiển</a>
+      <button type="button" id="authBtn">Đăng nhập</button>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <div>
+      <h1>Bảng điều khiển</h1>
+      <p id="subInfo">Công việc và ảnh riêng của tài khoản · Đồng bộ qua Supabase.</p>
+    </div>
+    <div class="sync-pill">Tài khoản: <b id="who">Chưa đăng nhập</b></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Tổng công việc</span><strong id="stTotal">0</strong></div>
+    <div class="stat"><span>Đang làm</span><strong id="stOpen">0</strong></div>
+    <div class="stat"><span>Ảnh đã lưu</span><strong id="stImgs">0</strong></div>
+  </div>
+
+  <section class="panel" aria-labelledby="todoHeading">
+    <div class="panel-top">
+      <h2 id="todoHeading">Công việc</h2>
+      <button class="btn btn-danger" type="button" id="clearDone">Xóa việc đã xong</button>
+    </div>
+
+    <form class="todo-form" id="todoForm">
+      <input id="todoInput" type="text" placeholder="Thêm đầu việc mới..." autocomplete="off" maxlength="200">
+      <button class="btn btn-primary" type="submit">Thêm</button>
+    </form>
+
+    <div class="filters" role="tablist">
+      <button class="filter active" type="button" data-f="all">Tất cả</button>
+      <button class="filter" type="button" data-f="open">Đang làm</button>
+      <button class="filter" type="button" data-f="done">Đã xong</button>
+    </div>
+
+    <ul class="todo-list" id="todoList"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="imgHeading">
+    <div class="panel-top">
+      <h2 id="imgHeading">Ảnh cá nhân (Riêng từng tài khoản)</h2>
+      <button class="btn" type="button" id="pickImg">Tải ảnh lên</button>
+    </div>
+
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" multiple>
+      <p>Kéo thả ảnh vào đây hoặc bấm để chọn</p>
+      <small>Ảnh tải lên bucket riêng (user-assets/&lt;user_id&gt;/...) · Tự tối ưu trước khi lưu</small>
+    </label>
+
+    <div class="img-grid" id="imgGrid"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const sb = window.sb;
+  const DEF = () => ({ todos: [], imagePaths: [] });
+  let S = DEF(), filter = 'all', currentUser = null, signedUrls = {};
+
+  const $ = id => document.getElementById(id);
+  const toast = m => {
+    const t = $('toast');
+    t.textContent = m;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+  };
+
+  function optimizeImage(file, maxW = 1200, q = .82) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const s = Math.min(1, maxW / img.width);
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * s);
+          c.height = Math.round(img.height * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(blob => {
+            if (!blob) return rej(new Error('Không nén được ảnh'));
+            res(blob);
+          }, 'image/webp', q);
+        };
+        img.onerror = rej;
+        img.src = r.result;
+      };
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function refreshSignedUrls() {
+    signedUrls = {};
+    if (!currentUser || !sb || !Array.isArray(S.imagePaths) || !S.imagePaths.length) return;
+    for (const path of S.imagePaths) {
+      const { data } = await sb.storage.from('user-assets').createSignedUrl(path, 3600);
+      if (data?.signedUrl) signedUrls[path] = data.signedUrl;
+    }
+  }
+
+  async function saveRemote() {
+    if (!currentUser || !sb) return;
+    const { error } = await sb.from('user_dashboards').upsert({
+      user_id: currentUser.id,
+      state: S,
+      updated_at: new Date().toISOString()
+    });
+    if (error) {
+      toast('Lỗi lưu dữ liệu: ' + error.message);
+    }
+  }
+
+  async function loadUserDashboard() {
+    if (!sb) return;
+    const { data: { user } } = await sb.auth.getUser();
+    currentUser = user || null;
+
+    if (!currentUser) {
+      $('who').textContent = 'Chưa đăng nhập';
+      $('authBtn').textContent = 'Đăng nhập';
+      $('subInfo').textContent = 'Đăng nhập tài khoản để lưu công việc và ảnh riêng trên Supabase.';
+      S = DEF();
+      signedUrls = {};
+      render();
+      return;
+    }
+
+    const label = currentUser.user_metadata?.username || currentUser.email || 'Thành viên';
+    $('who').textContent = label;
+    $('authBtn').textContent = 'Đăng xuất';
+    $('subInfo').textContent = `Đang đồng bộ dữ liệu riêng của tài khoản "${label}" trên mọi thiết bị.`;
+
+    const { data } = await sb
+      .from('user_dashboards')
+      .select('state')
+      .eq('user_id', currentUser.id)
+      .maybeSingle();
+
+    const raw = data?.state || {};
+    S = {
+      todos: Array.isArray(raw.todos) ? raw.todos : [],
+      imagePaths: Array.isArray(raw.imagePaths) ? raw.imagePaths : []
+    };
+    await refreshSignedUrls();
+    render();
+  }
+
+  function render() {
+    const todos = S.todos || [], imgs = S.imagePaths || [];
+    $('stTotal').textContent = todos.length;
+    $('stOpen').textContent = todos.filter(t => !t.done).length;
+    $('stImgs').textContent = imgs.length;
+
+    const shown = todos.filter(t => filter === 'open' ? !t.done : filter === 'done' ? t.done : true);
+    const list = $('todoList');
+    list.innerHTML = '';
+    if (!shown.length) {
+      list.innerHTML = '<li class="empty">Chưa có công việc nào trong mục này.</li>';
+    } else {
+      for (const t of shown) {
+        const li = document.createElement('li');
+        li.className = 'todo' + (t.done ? ' done' : '');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.checked = !!t.done;
+        cb.addEventListener('change', async () => {
+          t.done = cb.checked;
+          render();
+          await saveRemote();
+        });
+        const span = document.createElement('span');
+        span.className = 'todo-title'; span.textContent = t.title;
+        const del = document.createElement('button');
+        del.className = 'todo-del'; del.type = 'button'; del.title = 'Xóa'; del.textContent = '×';
+        del.addEventListener('click', async () => {
+          S.todos = S.todos.filter(x => x.id !== t.id);
+          render();
+          await saveRemote();
+          toast('Đã xóa');
+        });
+        li.append(cb, span, del);
+        list.append(li);
+      }
+    }
+
+    const grid = $('imgGrid');
+    grid.innerHTML = '';
+    if (!currentUser) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Hãy đăng nhập để tải và xem kho ảnh riêng của tài khoản.</div>';
+      return;
+    }
+    if (!imgs.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Chưa có ảnh nào.</div>';
+      return;
+    }
+
+    imgs.forEach((path, idx) => {
+      const card = document.createElement('div');
+      card.className = 'img-card';
+      const im = document.createElement('img');
+      im.src = signedUrls[path] || '';
+      im.alt = 'Ảnh ' + (idx + 1);
+      im.loading = 'lazy';
+      const del = document.createElement('button');
+      del.className = 'img-del'; del.type = 'button'; del.title = 'Xóa ảnh'; del.textContent = '×';
+      del.addEventListener('click', async () => {
+        if (sb) {
+          await sb.storage.from('user-assets').remove([path]);
+        }
+        S.imagePaths.splice(idx, 1);
+        delete signedUrls[path];
+        render();
+        await saveRemote();
+        toast('Đã xóa ảnh');
+      });
+      card.append(im, del);
+      grid.append(card);
+    });
+  }
+
+  $('todoForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!currentUser) {
+      toast('Vui lòng đăng nhập trước');
+      location.href = 'index.html#account';
+      return;
+    }
+    const v = $('todoInput').value.trim();
+    if (!v) return;
+    S.todos.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: v, done: false });
+    $('todoInput').value = '';
+    render();
+    await saveRemote();
+  });
+
+  $('clearDone').addEventListener('click', async () => {
+    if (!currentUser) return;
+    S.todos = S.todos.filter(t => !t.done);
+    render();
+    await saveRemote();
+    toast('Đã dọn việc hoàn thành');
+  });
+
+  document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); filter = b.dataset.f; render();
+  }));
+
+  async function addFiles(files) {
+    if (!currentUser || !sb) {
+      toast('Vui lòng đăng nhập để tải ảnh lên');
+      location.href = 'index.html#account';
+      return;
+    }
+    const list = [...files].filter(f => f.type.startsWith('image/'));
+    if (!list.length) return toast('Chỉ hỗ trợ file ảnh');
+    toast('Đang tải ảnh lên Supabase...');
+    let added = 0;
+    for (const f of list) {
+      try {
+        const blob = await optimizeImage(f);
+        const path = `${currentUser.id}/dash_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.webp`;
+        const { error } = await sb.storage.from('user-assets').upload(path, blob, {
+          contentType: 'image/webp',
+          upsert: false
+        });
+        if (!error) {
+          S.imagePaths.unshift(path);
+          const { data } = await sb.storage.from('user-assets').createSignedUrl(path, 3600);
+          if (data?.signedUrl) signedUrls[path] = data.signedUrl;
+          added++;
+        } else {
+          toast('Lỗi tải ảnh: ' + error.message);
+        }
+      } catch {
+        toast('Không đọc được một file ảnh');
+      }
+    }
+    if (added) {
+      render();
+      await saveRemote();
+      toast(`Đã lưu ${added} ảnh`);
+    }
+  }
+
+  $('pickImg').addEventListener('click', () => {
+    if (!currentUser) {
+      toast('Vui lòng đăng nhập trước');
+      location.href = 'index.html#account';
+      return;
+    }
+    $('file').click();
+  });
+  $('file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+  $('authBtn').addEventListener('click', async () => {
+    if (currentUser && sb) {
+      await sb.auth.signOut();
+      toast('Đã đăng xuất');
+      await loadUserDashboard();
+    } else {
+      location.href = 'index.html#account';
+    }
+  });
+
+  if (sb) {
+    sb.auth.onAuthStateChange(() => { loadUserDashboard(); });
+  }
+  loadUserDashboard();
+})();
+</script>
+</body>
 </html>
