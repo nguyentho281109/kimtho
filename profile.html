@@ -51,35 +51,66 @@ button:hover,.btn:hover{translate:0 -2px}button:active{scale:.95}
 <script>
 const $=id=>document.getElementById(id);
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const session=read('mh_demo_session_v1',null), dc=read('mh_discord_profile_v1',null), users=read('mh_demo_users_v1',{}), customs=read('mh_discord_custom_v1',{});
-const isDc=session?.method==='Discord'&&dc, isJuly=session?.method==='Tài khoản'&&users[session.username];
 const say=t=>$('msg').textContent=t;
-if(!isDc&&!isJuly){$('guest').hidden=false}else{
+const sb=window.sb;
+const isUrl=v=>/^(https?:|data:)/i.test(v);
+const sign=async path=>{
+  if(!path||isUrl(path))return path||'';
+  const {data}=await sb.storage.from('user-assets').createSignedUrl(path,3600);
+  return data?.signedUrl||'';
+};
+(async()=>{
+  const session=read('mh_demo_session_v1',null), dc=read('mh_discord_profile_v1',null), customs=read('mh_discord_custom_v1',{});
+  const isDc=session?.method==='Discord'&&dc;
+  // Tài khoản July đăng nhập qua Supabase nên hỏi thẳng Supabase
+  let user=null;
+  if(!isDc&&sb){try{user=(await sb.auth.getSession()).data.session?.user||null}catch(e){}}
+  if(!isDc&&!user){$('guest').hidden=false;return}
   $('me').hidden=false;
-  const u=isJuly?users[session.username]:null;
-  if(u&&!u.id){u.id=String(Date.now())+String(Math.floor(Math.random()*1e5)).padStart(5,'0');try{localStorage.setItem('mh_demo_users_v1',JSON.stringify(users))}catch(e){}}
-  const login=isDc?dc.username:session.username;
-  const letter=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#2a2a31"/><text x="128" y="168" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="120" font-weight="700">${login.charAt(0).toUpperCase().replace(/[<&]/,'J')}</text></svg>`;
-  const base={name:isDc?(dc.displayName||dc.username):session.username,avatar:isDc?dc.avatarUrl:'data:image/svg+xml,'+encodeURIComponent(letter),banner:isDc?dc.bannerUrl||'':''};
-  // Chỉ lưu những gì người dùng tự đổi, phần còn lại luôn lấy theo mặc định
-  let mine=isDc?{...customs[dc.id]}:{name:u.displayName,avatar:u.avatar,banner:u.banner};
+  let login, base, mine, paths={}, pending={}, failed=null;
+  const letter=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#2a2a31"/><text x="128" y="168" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="120" font-weight="700">${n.charAt(0).toUpperCase().replace(/[<&]/,'J')}</text></svg>`);
+  if(isDc){
+    login=dc.username;
+    base={name:dc.displayName||dc.username,avatar:dc.avatarUrl,banner:dc.bannerUrl||''};
+    mine={...customs[dc.id]};
+  }else{
+    login=user.user_metadata?.username||(user.email||'member').split('@')[0];
+    const {data,error}=await sb.from('user_profiles').select('*').eq('user_id',user.id).maybeSingle();
+    failed=error;
+    base={name:login,avatar:letter(login),banner:''};
+    paths={avatar:data?.avatar_url||'',banner:data?.banner_url||''};
+    mine={name:data?.display_name||login,avatar:await sign(paths.avatar),banner:await sign(paths.banner)};
+  }
   const show=()=>{
-    const name=(mine.name||'').trim()||base.name;
-    $('title').textContent=name;
+    $('title').textContent=(mine.name||'').trim()||base.name;
     $('avatar').src=mine.avatar||base.avatar;
     const bg=mine.banner||base.banner;
+    $('banner').style.background='';
     $('banner').style.backgroundImage=bg?`url("${bg}")`:'';
     if(!bg&&isDc&&dc.accentColor!=null)$('banner').style.background='#'+dc.accentColor.toString(16).padStart(6,'0');
   };
-  const persist=ok=>{
+  const persist=async ok=>{
+    if(isDc){
+      try{customs[dc.id]=mine;localStorage.setItem('mh_discord_custom_v1',JSON.stringify(customs));say(ok)}
+      catch(e){say('Bộ nhớ trình duyệt đã đầy. Hãy chọn ảnh nhỏ hơn.')}
+      return;
+    }
+    $('save').disabled=$('reset').disabled=true;say('Đang lưu...');
     try{
-      if(isDc){customs[dc.id]=mine;localStorage.setItem('mh_discord_custom_v1',JSON.stringify(customs))}
-      else{Object.assign(u,{displayName:mine.name,avatar:mine.avatar,banner:mine.banner});localStorage.setItem('mh_demo_users_v1',JSON.stringify(users))}
+      for(const [key,blob] of Object.entries(pending)){
+        const path=`${user.id}/${key}.webp`;
+        const {error}=await sb.storage.from('user-assets').upload(path,blob,{upsert:true,contentType:blob.type});
+        if(error)throw error;
+        paths[key]=path;delete pending[key];
+      }
+      const {error}=await sb.from('user_profiles').upsert({user_id:user.id,display_name:(mine.name||'').trim()||login,avatar_url:paths.avatar,banner_url:paths.banner,updated_at:new Date().toISOString()});
+      if(error)throw error;
       say(ok);
-    }catch(e){say('Bộ nhớ trình duyệt đã đầy. Hãy chọn ảnh nhỏ hơn.')}
+    }catch(e){say('Lưu không thành công: '+e.message)}
+    $('save').disabled=$('reset').disabled=false;
   };
   $('tag').textContent='@'+login+(isDc?' · Discord':' · July');
-  $('uid').textContent=isDc?dc.id:u.id;
+  $('uid').textContent=isDc?dc.id:user.id;
   $('source').textContent=isDc?'ID lấy từ Discord. Tên và ảnh bạn đổi ở đây chỉ áp dụng trên July.':'Tên đăng nhập không đổi. Bạn có thể đổi tên hiển thị.';
   $('reset').textContent=isDc?'Lấy lại từ Discord':'Đặt lại mặc định';
   $('name').value=mine.name||base.name;
@@ -90,18 +121,20 @@ if(!isDc&&!isJuly){$('guest').hidden=false}else{
       const img=await createImageBitmap(f),c=Object.assign(document.createElement('canvas'),{width:w,height:h});
       const s=Math.max(w/img.width,h/img.height);
       c.getContext('2d').drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s);
-      mine[key]=c.toDataURL('image/webp',.85);show();say('Chưa lưu.');
+      mine[key]=c.toDataURL('image/webp',.85);
+      if(!isDc)pending[key]=await new Promise(r=>c.toBlob(r,'image/webp',.85));
+      show();say('Chưa lưu.');
     }catch(e){say('Không đọc được ảnh này.')}
     input.value='';
   };
   pick($('fa'),'avatar',256,256);pick($('fb'),'banner',1200,420);
   $('save').onclick=()=>{
-    // Tên trùng mặc định thì không lưu, để còn tự cập nhật theo Discord
     mine.name=(mine.name||'').trim();if(!mine.name||mine.name===base.name)delete mine.name;
     $('name').value=mine.name||base.name;show();persist('Đã lưu.');
   };
-  $('reset').onclick=()=>{mine={};$('name').value=base.name;show();persist('Đã đặt lại.')};
+  $('reset').onclick=()=>{mine={};pending={};paths={avatar:'',banner:''};$('name').value=base.name;show();persist('Đã đặt lại.')};
   $('copy').onclick=()=>navigator.clipboard?.writeText($('uid').textContent).then(()=>say('Đã sao chép ID.'),()=>say('Không sao chép được.'));
   show();
-}
+  if(failed){say('Không tải được hồ sơ: '+failed.message);$('save').disabled=$('reset').disabled=true}
+})();
 </script></body></html>
