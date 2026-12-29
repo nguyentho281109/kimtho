@@ -1982,6 +1982,12 @@ body.account-view .acc-anim-item{
 @media (max-width:420px){.top-nav .nav-logo{display:none}.top-nav{padding-left:8px}}
 @media (prefers-reduced-motion:reduce){.app-menu{transition:none}}
 </style>
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<style>
+#profileDiscordLoginBtn::before,[data-discord-login]>span:first-child::before{content:"";display:inline-block;width:18px;height:18px;margin-right:9px;vertical-align:-4px;background:currentColor;
+-webkit-mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/discord.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/discord.svg) center/contain no-repeat}
+@media(max-width:480px){.top-nav .nav-cta{display:none}.top-nav .nav-links{gap:0;min-width:0;overflow-x:auto;scrollbar-width:none}.top-nav{padding-left:6px;padding-right:6px}.top-nav .nav-item{font-size:10px;padding:5px 4px}}
+</style>
 </head>
 <body>
 <!-- ===== Màn xác minh người máy ===== -->
@@ -2041,7 +2047,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
 (() => {
   // Vừa đăng nhập Discord xong quay lại thì không hỏi lần nữa
   const gate = document.getElementById('gate');
-  if (location.hash === '#back' || /access_token=/.test(location.hash) || /[?&]code=/.test(location.search)) { gate.remove(); return; }
+  if (location.hash === '#back' || location.hash === '#account' || /access_token=/.test(location.hash) || /[?&]code=/.test(location.search)) { gate.remove(); return; }
 
   const root = document.documentElement;
   const form = gate.querySelector('form'), input = gate.querySelector('input');
@@ -2814,7 +2820,7 @@ function renderDiscordProfileModal(){
       : 'Tài khoản Discord (Không thể đổi avatar)';
     profileDiscordLoginBtn.textContent = 'Đổi tài khoản Discord';
     if(openProfileBtn){
-      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${discordProfile.displayName || discordProfile.username || 'Discord'})`;
+      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${JSON.parse(localStorage.getItem('mh_discord_custom_v1') || '{}')[discordProfile.id]?.name || discordProfile.displayName || discordProfile.username || 'Discord'})`;
     }
     return;
   }
@@ -2832,7 +2838,7 @@ function renderDiscordProfileModal(){
     discordProfileStatus.textContent = 'Tài khoản tạo bằng July · .';
     profileDiscordLoginBtn.textContent = 'Liên kết / Đăng nhập Discord';
     if(openProfileBtn){
-      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${session.username})`;
+      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${userData.displayName || session.username})`;
     }
     return;
   }
@@ -2953,8 +2959,8 @@ function hideAccountView(anchorSelector = null){
 }
 
 openAccountBtn.addEventListener('click', () => showAccountView('login'));
-openProfileBtn.addEventListener('click', openDiscordProfileModal);
-sessionOpenProfileBtn.addEventListener('click', openDiscordProfileModal);
+openProfileBtn.addEventListener('click', () => { location.href = 'profile.html'; });
+sessionOpenProfileBtn.addEventListener('click', () => { location.href = 'profile.html'; });
 backHomeBtn.addEventListener('click', () => hideAccountView('#home'));
 closeProfileBtn.addEventListener('click', closeDiscordProfileModal);
 profileDiscordLoginBtn.addEventListener('click', startDiscordLogin);
@@ -3100,13 +3106,15 @@ if(window.location.hash && window.location.hash.includes('access_token=')){
           username: profile.username,
           displayName,
           avatar: profile.avatar,
-          avatarUrl
+          avatarUrl,
+          bannerUrl: profile.banner ? `https://cdn.discordapp.com/banners/${profile.id}/${profile.banner}.${profile.banner.startsWith('a_') ? 'gif' : 'png'}?size=1024` : '',
+          accentColor: profile.accent_color
         }));
         setActiveSession(displayName, 'Discord');
         if(window.location.protocol.startsWith('http')){
           history.replaceState(null, '', window.location.pathname + window.location.search);
         }
-        openDiscordProfileModal();
+        location.href = 'profile.html';
       })
       .catch(() => {
         showAccountView('login');
@@ -3438,5 +3446,6 @@ sections.forEach(s=>observer.observe(s));
 })();
 </script>
 
+<script>if(location.hash === '#account') showAccountView('login');</script>
 </body>
 </html>
