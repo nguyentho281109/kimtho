@@ -7,151 +7,176 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap');
-:root{
-  --bg:#f4f5f7;--panel:#ffffff;--line:#dfe3e8;--ink:#111214;--muted:#5b6068;
-  --accent:#09090b;--accent-fg:#f6f6f8;--ease:cubic-bezier(.19,1,.22,1);
-  --font-display:'Bricolage Grotesque','Be Vietnam Pro',sans-serif;
-  --font-body:'Be Vietnam Pro',sans-serif;
-}
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
+:root{--bg:#f4f5f7;--panel:#ffffff;--line:#dfe3e8;--white:#111214;--muted:#5b6068;--hero-bg:#09090b;--on-dark:#f6f6f8;--on-dark-muted:#a4a8b2;--ease-smooth:cubic-bezier(0.19,1,0.22,1);--font-display:'Bricolage Grotesque','Be Vietnam Pro',sans-serif;--font-body:'Be Vietnam Pro',sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{margin:0;background:var(--bg);color:var(--white);font-family:var(--font-body);font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 
-.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-.025em}
-.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--ink)}
-.nav{display:flex;flex-wrap:wrap;gap:6px}
-.nav a,.nav button{padding:8px 14px;border-radius:999px;border:1px solid transparent;background:transparent;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .25s var(--ease),border-color .25s var(--ease)}
-.nav a:hover,.nav button:hover{background:#e9ecef}
-.nav a.active{background:var(--accent);color:var(--accent-fg)}
+@keyframes fadeUp{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes statusPulse{0%,100%{transform:scale(1);opacity:.95;box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{transform:scale(1.25);opacity:.65;box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+@keyframes sweep{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.sweep-text{background:linear-gradient(90deg,#3a3e45 0%,#3a3e45 35%,#111214 50%,#3a3e45 65%,#3a3e45 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sweep 5s linear infinite}
 
-.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 0 22px}
-.page-head h1{margin:0;font-family:var(--font-display);font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
-.page-head p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
-.sync-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--muted)}
-.sync-pill b{color:var(--ink)}
+.shell{max-width:1180px;margin:0 auto;padding:22px 18px 72px;position:relative;z-index:1}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand-tab{height:40px;padding:0 18px 0 15px;background:var(--hero-bg);color:var(--on-dark);display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:15.5px;font-weight:700;letter-spacing:-0.025em;border-radius:999px;box-shadow:0 6px 18px rgba(10,10,12,.12)}
+.brand-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.75);animation:statusPulse 2.8s var(--ease-smooth) infinite}
 
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.stat span{display:block;font-size:12px;color:var(--muted)}
-.stat strong{display:block;margin-top:6px;font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-.03em}
+.nav-pills{display:inline-flex;align-items:center;gap:4px;padding:5px;background:var(--hero-bg);border:1px solid #23262d;border-radius:999px;box-shadow:0 8px 24px rgba(10,10,12,.16)}
+.nav-pills a,.nav-pills button{font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:999px;border:0;background:transparent;color:#c7cbd3;cursor:pointer;white-space:nowrap;transition:background-color .3s var(--ease-smooth),color .3s var(--ease-smooth)}
+.nav-pills a:hover,.nav-pills button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-pills a.active{background:#f4f3ef;color:#111214;font-weight:600}
 
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:20px}
-.panel-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.panel-top h2{margin:0;font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.hero-banner{background:radial-gradient(ellipse 65% 55% at 50% 35%,rgba(255,255,255,.11),transparent 72%),var(--hero-bg);color:var(--on-dark);border-radius:24px;border:1px solid rgba(255,255,255,.09);padding:28px 28px 26px;box-shadow:0 20px 46px rgba(10,10,12,.12);animation:fadeUp .8s var(--ease-smooth) both}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-banner h1{margin:0;font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-0.03em;line-height:1.08}
+.hero-banner p{margin:8px 0 0;color:var(--on-dark-muted);font-size:13.5px;line-height:1.6}
+.session-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:12px;color:#e5e7eb}
+.session-badge strong{color:#fff}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600;cursor:pointer;transition:transform .25s var(--ease),background-color .25s var(--ease)}
-.btn:hover{background:#f0f2f5}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-.btn-primary:hover{background:#1c1e24}
-.btn-danger{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
-.btn-danger:hover{background:#fee2e2}
-.btn:disabled{opacity:.55;cursor:not-allowed}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(15,23,42,.04);animation:fadeUp .85s var(--ease-smooth) both}
+.stat-label{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat-val{margin-top:6px;font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-0.03em}
+.stat-sub{margin-top:4px;font-size:12px;color:var(--muted)}
 
-.todo-form{display:flex;gap:10px;margin-bottom:16px}
-.todo-form input{flex:1;min-width:0;padding:11px 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);outline:none;font-size:14px}
-.todo-form input:focus{border-color:var(--ink);background:var(--panel)}
+.main-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(15,23,42,.04);animation:fadeUp .9s var(--ease-smooth) both}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-head h2{margin:0;font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-0.025em}
 
-.filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.filter{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer}
-.filter.active{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.todo-form{display:flex;gap:8px;margin-bottom:14px}
+.todo-input{flex:1;min-width:0;padding:11px 15px;border-radius:999px;border:1px solid var(--line);background:#f8f9fb;font-size:13.5px;outline:none;transition:border-color .25s var(--ease-smooth),background-color .25s var(--ease-smooth)}
+.todo-input:focus{border-color:#111214;background:#fff}
 
-.todo-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.todo{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:background-color .2s var(--ease)}
-.todo:hover{background:#fafbfc}
-.todo input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink);cursor:pointer;flex-shrink:0}
-.todo-title{flex:1;min-width:0;word-break:break-word;font-size:14px}
-.todo.done .todo-title{text-decoration:line-through;color:var(--muted)}
-.todo-del{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:8px;font-size:15px;line-height:1}
-.todo-del:hover{color:#b91c1c;background:#fef2f2}
+.btn{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#111214;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .3s var(--ease-smooth),background-color .25s var(--ease-smooth),border-color .25s var(--ease-smooth)}
+.btn:hover{background:#f1f3f6;border-color:#c6ccd4;transform:translate3d(0,-1px,0)}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:#111215;color:#f6f6f8;border-color:#262930}
+.btn-dark:hover{background:#1e2027}
+.btn-sm{padding:6px 12px;font-size:11.5px}
 
-.drop{border:1.5px dashed #b9c0ca;border-radius:16px;padding:24px;text-align:center;background:#fafbfc;cursor:pointer;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
-.drop:hover,.drop.drag{border-color:var(--ink);background:#f1f3f6}
-.drop p{margin:0;font-size:13.5px;font-weight:500}
-.drop small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
-.drop input{display:none}
+.filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.filter-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer}
+.filter-btn.active{background:#111214;color:#fff;border-color:#111214}
 
-.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:16px}
-.img-card{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f8f9fa;aspect-ratio:4/3}
-.img-card img{width:100%;height:100%;object-fit:cover;display:block}
-.img-del{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:999px;border:0;background:rgba(17,18,20,.78);color:#fff;font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.img-del:hover{background:#b91c1c}
+.todo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.todo-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #eaedf1;border-radius:14px;background:#fafbfc;transition:background-color .25s var(--ease-smooth)}
+.todo-item:hover{background:#f3f5f8}
+.todo-item input[type="checkbox"]{width:17px;height:17px;accent-color:#111214;cursor:pointer}
+.todo-text{flex:1;font-size:13.5px;line-height:1.45;word-break:break-word}
+.todo-item.done .todo-text{text-decoration:line-through;color:var(--muted)}
+.todo-del{border:0;background:transparent;color:#8a9099;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:8px}
+.todo-del:hover{color:#dc2626;background:rgba(220,38,38,.08)}
 
-.empty{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px}
-.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 12px 28px rgba(0,0,0,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease);z-index:50}
+.dropzone{border:1.5px dashed #c5cbd4;border-radius:16px;padding:22px 16px;text-align:center;background:#fafbfc;cursor:pointer;transition:border-color .3s var(--ease-smooth),background-color .3s var(--ease-smooth)}
+.dropzone:hover,.dropzone.dragover{border-color:#111214;background:#f1f3f6}
+.dropzone p{margin:0;font-size:13px;font-weight:600}
+.dropzone small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gallery-item{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:#f1f3f5}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-del{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:999px;border:0;background:rgba(17,18,20,.78);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.gallery-del:hover{background:#dc2626}
+
+.empty-state{text-align:center;padding:22px 12px;color:var(--muted);font-size:13px}
+.toast{position:fixed;right:20px;bottom:20px;background:#111214;color:#f6f6f8;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 12px 28px rgba(0,0,0,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s var(--ease-smooth),transform .3s var(--ease-smooth);z-index:60}
 .toast.show{opacity:1;transform:translateY(0)}
 
-@media(max-width:720px){
-  .stats{grid-template-columns:1fr}
+@media(max-width:860px){
+  .stats-grid{grid-template-columns:1fr}
+  .main-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .nav-pills{width:100%;justify-content:space-between;overflow-x:auto}
+  .nav-pills a,.nav-pills button{padding:6px 10px;font-size:11.5px}
   .todo-form{flex-direction:column}
   .todo-form .btn{width:100%}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="index.html"><span class="brand-dot"></span>[J] Minh Hiếu</a>
-    <nav class="nav" aria-label="Điều hướng">
+<div class="shell">
+  <div class="top-bar">
+    <a class="brand-tab" href="index.html"><span class="brand-dot"></span>[J] Minh Hiếu</a>
+    <nav class="nav-pills" aria-label="Điều hướng">
       <a href="index.html">Trang chủ</a>
       <a href="profile.html">Hồ sơ</a>
       <a class="active" href="dashboard.html">Bảng điều khiển</a>
-      <button type="button" id="authBtn">Đăng nhập</button>
+      <button type="button" id="dashAuthBtn">Đăng nhập</button>
     </nav>
-  </header>
-
-  <div class="page-head">
-    <div>
-      <h1>Bảng điều khiển</h1>
-      <p id="subInfo">Công việc và ảnh riêng của tài khoản · Đồng bộ qua Supabase.</p>
-    </div>
-    <div class="sync-pill">Tài khoản: <b id="who">Chưa đăng nhập</b></div>
   </div>
 
-  <div class="stats">
-    <div class="stat"><span>Tổng công việc</span><strong id="stTotal">0</strong></div>
-    <div class="stat"><span>Đang làm</span><strong id="stOpen">0</strong></div>
-    <div class="stat"><span>Ảnh đã lưu</span><strong id="stImgs">0</strong></div>
+  <section class="hero-banner">
+    <div class="hero-row">
+      <div>
+        <h1>Bảng điều khiển</h1>
+        <p id="dashSubtitle">Quản lý công việc và bộ sưu tập ảnh riêng theo tài khoản trên Supabase.</p>
+      </div>
+      <div class="session-badge" id="dashSessionBadge">
+        <span>Tài khoản:</span>
+        <strong id="dashUserLabel">Chưa đăng nhập</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Tổng công việc</div>
+      <div class="stat-val" id="statTotal">0</div>
+      <div class="stat-sub" id="statDoneSub">0 đã hoàn thành</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Đang thực hiện</div>
+      <div class="stat-val" id="statPending">0</div>
+      <div class="stat-sub">Cần xử lý tiếp</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Ảnh đã lưu</div>
+      <div class="stat-val" id="statImages">0</div>
+      <div class="stat-sub">Đồng bộ theo tài khoản</div>
+    </div>
   </div>
 
-  <section class="panel" aria-labelledby="todoHeading">
-    <div class="panel-top">
-      <h2 id="todoHeading">Công việc</h2>
-      <button class="btn btn-danger" type="button" id="clearDone">Xóa việc đã xong</button>
-    </div>
+  <div class="main-grid">
+    <section class="card" aria-label="Danh sách công việc">
+      <div class="card-head">
+        <h2 class="sweep-text">Danh sách công việc</h2>
+        <button class="btn btn-sm" type="button" id="clearCompletedBtn">Xóa việc đã xong</button>
+      </div>
 
-    <form class="todo-form" id="todoForm">
-      <input id="todoInput" type="text" placeholder="Thêm đầu việc mới..." autocomplete="off" maxlength="200">
-      <button class="btn btn-primary" type="submit">Thêm</button>
-    </form>
+      <form class="todo-form" id="todoForm">
+        <input class="todo-input" id="todoInput" type="text" placeholder="Nhập công việc cần làm..." maxlength="180" autocomplete="off">
+        <button class="btn btn-dark" type="submit">Thêm việc</button>
+      </form>
 
-    <div class="filters" role="tablist">
-      <button class="filter active" type="button" data-f="all">Tất cả</button>
-      <button class="filter" type="button" data-f="open">Đang làm</button>
-      <button class="filter" type="button" data-f="done">Đã xong</button>
-    </div>
+      <div class="filters" role="tablist">
+        <button class="filter-btn active" type="button" data-filter="all">Tất cả</button>
+        <button class="filter-btn" type="button" data-filter="active">Đang làm</button>
+        <button class="filter-btn" type="button" data-filter="completed">Đã xong</button>
+      </div>
 
-    <ul class="todo-list" id="todoList"></ul>
-  </section>
+      <ul class="todo-list" id="todoList"></ul>
+    </section>
 
-  <section class="panel" aria-labelledby="imgHeading">
-    <div class="panel-top">
-      <h2 id="imgHeading">Ảnh cá nhân (Riêng từng tài khoản)</h2>
-      <button class="btn" type="button" id="pickImg">Tải ảnh lên</button>
-    </div>
+    <section class="card" aria-label="Kho ảnh cá nhân">
+      <div class="card-head">
+        <h2 class="sweep-text">Kho ảnh cá nhân</h2>
+        <button class="btn btn-sm" type="button" id="uploadTriggerBtn">+ Tải ảnh</button>
+      </div>
 
-    <label class="drop" id="drop">
-      <input type="file" id="file" accept="image/*" multiple>
-      <p>Kéo thả ảnh vào đây hoặc bấm để chọn</p>
-      <small>Ảnh tải lên bucket riêng (user-assets/&lt;user_id&gt;/...) · Tự tối ưu trước khi lưu</small>
-    </label>
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="imageFileInput" accept="image/*" multiple hidden>
+        <p>Kéo thả ảnh vào đây hoặc bấm để chọn</p>
+        <small>Lưu riêng theo tài khoản trên Supabase Storage</small>
+      </div>
 
-    <div class="img-grid" id="imgGrid"></div>
-  </section>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -159,82 +184,87 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 <script>
 (() => {
   const sb = window.sb;
-  const DEF = () => ({ todos: [], imagePaths: [] });
-  let S = DEF(), filter = 'all', currentUser = null, signedUrls = {};
+  const defaultState = () => ({ todos: [], imagePaths: [] });
 
-  const $ = id => document.getElementById(id);
-  const toast = m => {
-    const t = $('toast');
-    t.textContent = m;
-    t.classList.add('show');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => t.classList.remove('show'), 2200);
-  };
+  let state = defaultState();
+  let currentFilter = 'all';
+  let currentUser = null;
+  let signedUrls = {};
 
-  function optimizeImage(file, maxW = 1200, q = .82) {
-    return new Promise((res, rej) => {
-      const r = new FileReader();
-      r.onload = () => {
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  function compressImageToBlob(file, maxWidth = 1100, quality = 0.8) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          const s = Math.min(1, maxW / img.width);
-          const c = document.createElement('canvas');
-          c.width = Math.round(img.width * s);
-          c.height = Math.round(img.height * s);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          c.toBlob(blob => {
-            if (!blob) return rej(new Error('Không nén được ảnh'));
-            res(blob);
-          }, 'image/webp', q);
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob(blob => {
+            if (!blob) return reject(new Error('Không nén được ảnh'));
+            resolve(blob);
+          }, 'image/webp', quality);
         };
-        img.onerror = rej;
-        img.src = r.result;
+        img.onerror = reject;
+        img.src = reader.result;
       };
-      r.onerror = rej;
-      r.readAsDataURL(file);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
     });
   }
 
   async function refreshSignedUrls() {
     signedUrls = {};
-    if (!currentUser || !sb || !Array.isArray(S.imagePaths) || !S.imagePaths.length) return;
-    for (const path of S.imagePaths) {
+    if (!currentUser || !sb || !Array.isArray(state.imagePaths) || !state.imagePaths.length) return;
+    for (const path of state.imagePaths) {
       const { data } = await sb.storage.from('user-assets').createSignedUrl(path, 3600);
       if (data?.signedUrl) signedUrls[path] = data.signedUrl;
     }
   }
 
-  async function saveRemote() {
+  async function saveState() {
     if (!currentUser || !sb) return;
     const { error } = await sb.from('user_dashboards').upsert({
       user_id: currentUser.id,
-      state: S,
+      state,
       updated_at: new Date().toISOString()
     });
     if (error) {
-      toast('Lỗi lưu dữ liệu: ' + error.message);
+      showToast('Lỗi lưu dữ liệu: ' + error.message);
     }
   }
 
-  async function loadUserDashboard() {
+  async function loadUserData() {
     if (!sb) return;
     const { data: { user } } = await sb.auth.getUser();
     currentUser = user || null;
 
     if (!currentUser) {
-      $('who').textContent = 'Chưa đăng nhập';
-      $('authBtn').textContent = 'Đăng nhập';
-      $('subInfo').textContent = 'Đăng nhập tài khoản để lưu công việc và ảnh riêng trên Supabase.';
-      S = DEF();
+      document.getElementById('dashUserLabel').textContent = 'Chưa đăng nhập';
+      document.getElementById('dashAuthBtn').textContent = 'Đăng nhập';
+      document.getElementById('dashSubtitle').textContent = 'Đăng nhập để đồng bộ công việc và ảnh riêng theo tài khoản.';
+      state = defaultState();
       signedUrls = {};
-      render();
+      renderAll();
       return;
     }
 
     const label = currentUser.user_metadata?.username || currentUser.email || 'Thành viên';
-    $('who').textContent = label;
-    $('authBtn').textContent = 'Đăng xuất';
-    $('subInfo').textContent = `Đang đồng bộ dữ liệu riêng của tài khoản "${label}" trên mọi thiết bị.`;
+    document.getElementById('dashUserLabel').textContent = label;
+    document.getElementById('dashAuthBtn').textContent = 'Đăng xuất';
+    document.getElementById('dashSubtitle').textContent = `Đang đồng bộ dữ liệu riêng của tài khoản "${label}" trên mọi thiết bị.`;
 
     const { data } = await sb
       .from('user_dashboards')
@@ -243,179 +273,277 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       .maybeSingle();
 
     const raw = data?.state || {};
-    S = {
+    state = {
       todos: Array.isArray(raw.todos) ? raw.todos : [],
       imagePaths: Array.isArray(raw.imagePaths) ? raw.imagePaths : []
     };
     await refreshSignedUrls();
-    render();
+    renderAll();
   }
 
-  function render() {
-    const todos = S.todos || [], imgs = S.imagePaths || [];
-    $('stTotal').textContent = todos.length;
-    $('stOpen').textContent = todos.filter(t => !t.done).length;
-    $('stImgs').textContent = imgs.length;
+  function renderStats() {
+    const todos = state.todos || [];
+    const total = todos.length;
+    const completed = todos.filter(t => t.done).length;
+    const pending = total - completed;
+    const imgCount = (state.imagePaths || []).length;
 
-    const shown = todos.filter(t => filter === 'open' ? !t.done : filter === 'done' ? t.done : true);
-    const list = $('todoList');
-    list.innerHTML = '';
-    if (!shown.length) {
-      list.innerHTML = '<li class="empty">Chưa có công việc nào trong mục này.</li>';
-    } else {
-      for (const t of shown) {
-        const li = document.createElement('li');
-        li.className = 'todo' + (t.done ? ' done' : '');
-        const cb = document.createElement('input');
-        cb.type = 'checkbox'; cb.checked = !!t.done;
-        cb.addEventListener('change', async () => {
-          t.done = cb.checked;
-          render();
-          await saveRemote();
-        });
-        const span = document.createElement('span');
-        span.className = 'todo-title'; span.textContent = t.title;
-        const del = document.createElement('button');
-        del.className = 'todo-del'; del.type = 'button'; del.title = 'Xóa'; del.textContent = '×';
-        del.addEventListener('click', async () => {
-          S.todos = S.todos.filter(x => x.id !== t.id);
-          render();
-          await saveRemote();
-          toast('Đã xóa');
-        });
-        li.append(cb, span, del);
-        list.append(li);
-      }
-    }
+    document.getElementById('statTotal').textContent = String(total);
+    document.getElementById('statDoneSub').textContent = `${completed} đã hoàn thành`;
+    document.getElementById('statPending').textContent = String(pending);
+    document.getElementById('statImages').textContent = String(imgCount);
+  }
 
-    const grid = $('imgGrid');
-    grid.innerHTML = '';
-    if (!currentUser) {
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Hãy đăng nhập để tải và xem kho ảnh riêng của tài khoản.</div>';
-      return;
-    }
-    if (!imgs.length) {
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Chưa có ảnh nào.</div>';
+  function renderTodos() {
+    const listEl = document.getElementById('todoList');
+    const todos = state.todos || [];
+    const filtered = todos.filter(t => {
+      if (currentFilter === 'active') return !t.done;
+      if (currentFilter === 'completed') return !!t.done;
+      return true;
+    });
+
+    listEl.innerHTML = '';
+    if (!filtered.length) {
+      const li = document.createElement('li');
+      li.className = 'empty-state';
+      li.textContent = currentUser ? 'Chưa có công việc nào trong mục này.' : 'Hãy đăng nhập để lưu và đồng bộ danh sách công việc.';
+      listEl.appendChild(li);
       return;
     }
 
-    imgs.forEach((path, idx) => {
-      const card = document.createElement('div');
-      card.className = 'img-card';
-      const im = document.createElement('img');
-      im.src = signedUrls[path] || '';
-      im.alt = 'Ảnh ' + (idx + 1);
-      im.loading = 'lazy';
-      const del = document.createElement('button');
-      del.className = 'img-del'; del.type = 'button'; del.title = 'Xóa ảnh'; del.textContent = '×';
-      del.addEventListener('click', async () => {
-        if (sb) {
-          await sb.storage.from('user-assets').remove([path]);
-        }
-        S.imagePaths.splice(idx, 1);
-        delete signedUrls[path];
-        render();
-        await saveRemote();
-        toast('Đã xóa ảnh');
+    filtered.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'todo-item' + (item.done ? ' done' : '');
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!item.done;
+      cb.addEventListener('change', async () => {
+        item.done = cb.checked;
+        renderStats();
+        renderTodos();
+        await saveState();
       });
-      card.append(im, del);
-      grid.append(card);
+
+      const span = document.createElement('span');
+      span.className = 'todo-text';
+      span.textContent = item.title;
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'todo-del';
+      delBtn.title = 'Xóa công việc';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', async () => {
+        state.todos = state.todos.filter(t => t.id !== item.id);
+        renderStats();
+        renderTodos();
+        await saveState();
+        showToast('Đã xóa công việc');
+      });
+
+      li.append(cb, span, delBtn);
+      listEl.appendChild(li);
     });
   }
 
-  $('todoForm').addEventListener('submit', async e => {
+  function renderGallery() {
+    const gridEl = document.getElementById('galleryGrid');
+    const paths = state.imagePaths || [];
+    gridEl.innerHTML = '';
+
+    if (!currentUser) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.style.gridColumn = '1 / -1';
+      empty.textContent = 'Hãy đăng nhập để tải và xem kho ảnh riêng của tài khoản.';
+      gridEl.appendChild(empty);
+      return;
+    }
+
+    if (!paths.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.style.gridColumn = '1 / -1';
+      empty.textContent = 'Chưa có ảnh nào được tải lên.';
+      gridEl.appendChild(empty);
+      return;
+    }
+
+    paths.forEach((path, idx) => {
+      const card = document.createElement('div');
+      card.className = 'gallery-item';
+
+      const img = document.createElement('img');
+      img.src = signedUrls[path] || '';
+      img.alt = `Ảnh ${idx + 1}`;
+      img.loading = 'lazy';
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'gallery-del';
+      delBtn.title = 'Xóa ảnh';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', async () => {
+        if (sb) {
+          await sb.storage.from('user-assets').remove([path]);
+        }
+        state.imagePaths.splice(idx, 1);
+        delete signedUrls[path];
+        renderStats();
+        renderGallery();
+        await saveState();
+        showToast('Đã xóa ảnh');
+      });
+
+      card.append(img, delBtn);
+      gridEl.appendChild(card);
+    });
+  }
+
+  function renderAll() {
+    renderStats();
+    renderTodos();
+    renderGallery();
+  }
+
+  document.getElementById('todoForm').addEventListener('submit', async e => {
     e.preventDefault();
     if (!currentUser) {
-      toast('Vui lòng đăng nhập trước');
+      showToast('Vui lòng đăng nhập trước');
       location.href = 'index.html#account';
       return;
     }
-    const v = $('todoInput').value.trim();
-    if (!v) return;
-    S.todos.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: v, done: false });
-    $('todoInput').value = '';
-    render();
-    await saveRemote();
+    const input = document.getElementById('todoInput');
+    const title = input.value.trim();
+    if (!title) return;
+
+    state.todos.unshift({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      title,
+      done: false
+    });
+    input.value = '';
+    renderStats();
+    renderTodos();
+    await saveState();
+    showToast('Đã thêm công việc');
   });
 
-  $('clearDone').addEventListener('click', async () => {
+  document.getElementById('clearCompletedBtn').addEventListener('click', async () => {
     if (!currentUser) return;
-    S.todos = S.todos.filter(t => !t.done);
-    render();
-    await saveRemote();
-    toast('Đã dọn việc hoàn thành');
+    const before = state.todos.length;
+    state.todos = state.todos.filter(t => !t.done);
+    if (state.todos.length === before) return showToast('Không có việc đã xong');
+    renderStats();
+    renderTodos();
+    await saveState();
+    showToast('Đã xóa việc đã xong');
   });
 
-  document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
-    b.classList.add('active'); filter = b.dataset.f; render();
-  }));
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderTodos();
+    });
+  });
 
-  async function addFiles(files) {
+  const fileInput = document.getElementById('imageFileInput');
+  const dropzone = document.getElementById('dropzone');
+
+  async function handleFiles(files) {
     if (!currentUser || !sb) {
-      toast('Vui lòng đăng nhập để tải ảnh lên');
+      showToast('Vui lòng đăng nhập để tải ảnh lên');
       location.href = 'index.html#account';
       return;
     }
-    const list = [...files].filter(f => f.type.startsWith('image/'));
-    if (!list.length) return toast('Chỉ hỗ trợ file ảnh');
-    toast('Đang tải ảnh lên Supabase...');
+    const imageFiles = [...files].filter(f => f.type.startsWith('image/'));
+    if (!imageFiles.length) return showToast('Vui lòng chọn file ảnh hợp lệ');
+
+    showToast('Đang tải ảnh lên Supabase...');
     let added = 0;
-    for (const f of list) {
+    for (const file of imageFiles) {
       try {
-        const blob = await optimizeImage(f);
+        const blob = await compressImageToBlob(file);
         const path = `${currentUser.id}/dash_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.webp`;
         const { error } = await sb.storage.from('user-assets').upload(path, blob, {
           contentType: 'image/webp',
           upsert: false
         });
         if (!error) {
-          S.imagePaths.unshift(path);
+          state.imagePaths.unshift(path);
           const { data } = await sb.storage.from('user-assets').createSignedUrl(path, 3600);
           if (data?.signedUrl) signedUrls[path] = data.signedUrl;
           added++;
         } else {
-          toast('Lỗi tải ảnh: ' + error.message);
+          showToast('Lỗi tải ảnh: ' + error.message);
         }
       } catch {
-        toast('Không đọc được một file ảnh');
+        showToast('Không thể xử lý một số ảnh');
       }
     }
-    if (added) {
-      render();
-      await saveRemote();
-      toast(`Đã lưu ${added} ảnh`);
+    if (added > 0) {
+      renderStats();
+      renderGallery();
+      await saveState();
+      showToast(`Đã lưu ${added} ảnh`);
     }
   }
 
-  $('pickImg').addEventListener('click', () => {
+  document.getElementById('uploadTriggerBtn').addEventListener('click', () => {
     if (!currentUser) {
-      toast('Vui lòng đăng nhập trước');
+      showToast('Vui lòng đăng nhập trước');
       location.href = 'index.html#account';
       return;
     }
-    $('file').click();
+    fileInput.click();
   });
-  $('file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
-  const drop = $('drop');
-  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
-  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
-  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+  dropzone.addEventListener('click', () => {
+    if (!currentUser) {
+      showToast('Vui lòng đăng nhập trước');
+      location.href = 'index.html#account';
+      return;
+    }
+    fileInput.click();
+  });
+  fileInput.addEventListener('change', e => {
+    handleFiles(e.target.files);
+    fileInput.value = '';
+  });
 
-  $('authBtn').addEventListener('click', async () => {
+  ['dragenter', 'dragover'].forEach(evt => {
+    dropzone.addEventListener(evt, e => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(evt => {
+    dropzone.addEventListener(evt, e => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+    });
+  });
+  dropzone.addEventListener('drop', e => {
+    handleFiles(e.dataTransfer.files);
+  });
+
+  document.getElementById('dashAuthBtn').addEventListener('click', async () => {
     if (currentUser && sb) {
       await sb.auth.signOut();
-      toast('Đã đăng xuất');
-      await loadUserDashboard();
+      showToast('Đã đăng xuất');
+      await loadUserData();
     } else {
       location.href = 'index.html#account';
     }
   });
 
   if (sb) {
-    sb.auth.onAuthStateChange(() => { loadUserDashboard(); });
+    sb.auth.onAuthStateChange(() => { loadUserData(); });
   }
-  loadUserDashboard();
+  loadUserData();
 })();
 </script>
 </body>
