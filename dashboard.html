@@ -868,9 +868,9 @@
                         updated_at: new Date().toISOString()
                     });
                     if (error) {
-                        $('#msg').textContent = 'Lỗi đồng bộ Supabase: ' + error.message;
+                        $('#msg').textContent = 'Lỗi đồng bộ July: ' + error.message;
                     } else {
-                        $('#msg').textContent = 'Đã đồng bộ dữ liệu lên Supabase · Tài khoản: ' + (currentUser.user_metadata?.username || currentUser.email);
+                        $('#msg').textContent = 'Đã đồng bộ dữ liệu lên July · Tài khoản: ' + (currentUser.user_metadata?.username || currentUser.email);
                     }
                 }, 400);
             };
@@ -953,7 +953,7 @@
                 }
 
                 const label = currentUser.user_metadata?.username || currentUser.email || 'Thành viên';
-                $('#msg').textContent = 'Đang tải dữ liệu của ' + label + ' từ Supabase...';
+                $('#msg').textContent = 'Đang tải dữ liệu của ' + label + ' từ July...';
 
                 const { data } = await sb
                     .from('user_dashboards')
@@ -977,7 +977,7 @@
                 }
 
                 await refreshAllSignedUrls();
-                $('#msg').textContent = 'Đã kết nối Supabase · Tài khoản: ' + label;
+                $('#msg').textContent = 'Đã kết nối July · Tài khoản: ' + label;
                 render();
             }
 
@@ -1209,11 +1209,11 @@
             };
             $('#file').onchange = async e => {
                 if (!currentUser || !sb) {
-                    $('#msg').textContent = 'Bạn cần đăng nhập ở Trang chủ trước khi tải ảnh lên Supabase.';
+                    $('#msg').textContent = 'Bạn cần đăng nhập ở Trang chủ trước khi tải ảnh lên July.';
                     e.target.value = '';
                     return;
                 }
-                $('#msg').textContent = 'Đang tải ảnh lên Supabase...';
+                $('#msg').textContent = 'Đang tải ảnh lên July...';
                 for (const file of e.target.files) {
                     try {
                         const img = await createImageBitmap(file)
