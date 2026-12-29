@@ -790,10 +790,16 @@
             </section>
         </main>
         <script>
+            const sb = window.sb;
             const KEY = 'july_dash'
               , $ = s => document.querySelector(s)
               , $$ = s => document.querySelectorAll(s);
             const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAADU3PAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
+
+            let currentUser = null;
+            let signedUrls = {};
+            let saveTimer = null;
+
             let S = {
                 name: 'July',
                 details: 'Đang làm web',
@@ -812,6 +818,7 @@
                 ear: true,
                 replyOn: false,
                 reply: 'Mình đang bận, sẽ trả lời bạn sau nhé!',
+                imagePaths: [],
                 images: [],
                 cmds: [],
                 log: [],
@@ -835,64 +842,144 @@
                     type: 'Watching'
                 }]
             };
-            try {
-                Object.assign(S, JSON.parse(localStorage.getItem(KEY)))
-            } catch (e) {}
+
             let start = Date.now()
               , voiceStart = Date.now();
             const opened = Date.now();
 
             const save = () => {
                 try {
-                    localStorage.setItem(KEY, JSON.stringify(S))
-                } catch (e) {
-                    $('#msg').textContent = 'Bộ nhớ trình duyệt đã đầy, thay đổi mới chưa được lưu. Hãy xóa bớt ảnh.'
+                    localStorage.setItem(KEY, JSON.stringify({ ...S, images: [] }));
+                } catch (e) {}
+
+                if (!currentUser || !sb) return;
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(async () => {
+                    const payload = { ...S };
+                    delete payload.images;
+                    const { error } = await sb.from('user_dashboards').upsert({
+                        user_id: currentUser.id,
+                        state: payload,
+                        updated_at: new Date().toISOString()
+                    });
+                    if (error) {
+                        $('#msg').textContent = 'Lỗi đồng bộ Supabase: ' + error.message;
+                    } else {
+                        $('#msg').textContent = 'Đã đồng bộ dữ liệu lên Supabase · Tài khoản: ' + (currentUser.user_metadata?.username || currentUser.email);
+                    }
+                }, 400);
+            };
+
+            async function resolveUrl(pathOrUrl) {
+                if (!pathOrUrl) return BLANK;
+                if (/^(https?:\/\/|data:)/i.test(pathOrUrl)) return pathOrUrl;
+                if (signedUrls[pathOrUrl]) return signedUrls[pathOrUrl];
+                if (!sb) return BLANK;
+                const { data } = await sb.storage.from('user-assets').createSignedUrl(pathOrUrl, 3600);
+                if (data?.signedUrl) {
+                    signedUrls[pathOrUrl] = data.signedUrl;
+                    return data.signedUrl;
+                }
+                return BLANK;
+            }
+
+            async function refreshAllSignedUrls() {
+                signedUrls = {};
+                if (!currentUser || !sb) return;
+                const allPaths = new Set(S.imagePaths || []);
+                if (S.big && !/^(https?:\/\/|data:)/i.test(S.big)) allPaths.add(S.big);
+                if (S.small && !/^(https?:\/\/|data:)/i.test(S.small)) allPaths.add(S.small);
+
+                for (const p of allPaths) {
+                    const { data } = await sb.storage.from('user-assets').createSignedUrl(p, 3600);
+                    if (data?.signedUrl) signedUrls[p] = data.signedUrl;
                 }
             }
-            ;
-            const log = t => {
-                S.log = [new Date().toLocaleTimeString('vi') + ' · ' + t, ...S.log].slice(0, 8)
+
+            async function loadFromSupabase() {
+                if (!sb) return;
+                const { data: { user } } = await sb.auth.getUser();
+                currentUser = user || null;
+
+                if (!currentUser) {
+                    $('#msg').textContent = 'Bạn chưa đăng nhập. Hãy đăng nhập ở Trang chủ để đồng bộ kho ảnh & dữ liệu trên mọi máy.';
+                    try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+                    render();
+                    return;
+                }
+
+                const label = currentUser.user_metadata?.username || currentUser.email || 'Thành viên';
+                $('#msg').textContent = 'Đang tải dữ liệu của ' + label + ' từ Supabase...';
+
+                const { data } = await sb
+                    .from('user_dashboards')
+                    .select('state')
+                    .eq('user_id', currentUser.id)
+                    .maybeSingle();
+
+                if (data?.state) {
+                    const { images, ...rest } = data.state;
+                    Object.assign(S, rest);
+                }
+
+                const { data: files, error: listErr } = await sb.storage
+                    .from('user-assets')
+                    .list(currentUser.id, { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
+
+                if (!listErr && Array.isArray(files)) {
+                    S.imagePaths = files
+                        .filter(f => f.name && f.name.startsWith('dash_'))
+                        .map(f => `${currentUser.id}/${f.name}`);
+                }
+
+                await refreshAllSignedUrls();
+                $('#msg').textContent = 'Đã kết nối Supabase · Tài khoản: ' + label;
+                render();
             }
-            ;
-            const el = (tag, props={}, ...kids) => {
+
+            const log = t => {
+                S.log = [new Date().toLocaleTimeString('vi') + ' · ' + t, ...S.log].slice(0, 8);
+            };
+            const el = (tag, props = {}, ...kids) => {
                 const n = Object.assign(document.createElement(tag), props);
                 n.append(...kids);
-                return n
-            }
-            ;
+                return n;
+            };
             const btn = (text, fn) => el('button', {
                 textContent: text,
-                onclick: () => {
-                    fn();
+                onclick: async () => {
+                    await fn();
                     save();
-                    render()
+                    render();
                 }
             });
             const clock = from => {
                 const s = Math.floor((Date.now() - from) / 1000);
-                return [s / 3600, s / 60 % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':')
-            }
-            ;
+                return [s / 3600, s / 60 % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
+            };
             function tick() {
                 $('#up').textContent = clock(opened);
                 $('#time').textContent = S.timer ? clock(start) : '';
-                $('#vs').textContent = S.voiceOn ? 'Đã kết nối (demo) ' + clock(voiceStart) + (S.mic ? '' : ' · tắt mic') + (S.ear ? '' : ' · tắt tai nghe') : 'Chưa kết nối'
+                $('#vs').textContent = S.voiceOn ? 'Đã kết nối (demo) ' + clock(voiceStart) + (S.mic ? '' : ' · tắt mic') + (S.ear ? '' : ' · tắt tai nghe') : 'Chưa kết nối';
             }
             function render() {
                 $$('[data-k]').forEach(f => {
                     const v = S[f.dataset.k];
                     if (f.type === 'checkbox')
-                        f.checked = v;
+                        f.checked = !!v;
                     else if (f !== document.activeElement)
-                        f.value = v
-                }
-                );
-                $$('[data-o]').forEach(o => o.textContent = S[o.dataset.o]);
+                        f.value = v ?? '';
+                });
+                $$('[data-o]').forEach(o => o.textContent = S[o.dataset.o] ?? '');
                 $('#head').textContent = S.type;
-                $('.big').src = S.big || BLANK;
-                $('.small').src = S.small || BLANK;
+
+                const bigSrc = signedUrls[S.big] || (/^(https?:\/\/|data:)/i.test(S.big) ? S.big : BLANK);
+                const smallSrc = signedUrls[S.small] || (/^(https?:\/\/|data:)/i.test(S.small) ? S.small : BLANK);
+                $('.big').src = bigSrc;
+                $('.small').src = smallSrc;
                 $('.small').hidden = !S.small;
-                $('#avatar').src = S.big || BLANK;
+                $('#avatar').src = bigSrc;
+
                 $('.links').replaceChildren(...[1, 2].filter(i => S['b' + i]).map(i => el('a', {
                     textContent: S['b' + i],
                     ...(/^https?:\/\//i.test(S['u' + i]) ? {
@@ -912,34 +999,40 @@
                     className: 'note',
                     textContent: p.details
                 }), btn('Dùng mẫu', () => {
-                    const {t, ...card} = p;
+                    const { t, ...card } = p;
                     Object.assign(S, card);
                     start = Date.now();
                     log('Dùng mẫu ' + t);
-                    location.hash = 'profile'
-                }
-                ))));
-                $('#gallery').replaceChildren(...S.images.map( (src, i) => el('div', {}, el('img', {
-                    src,
-                    className: 'thumb',
-                    alt: 'Ảnh ' + (i + 1)
-                }), btn('Ảnh lớn', () => {
-                    S.big = src;
-                    log('Đổi ảnh lớn')
-                }
-                ), btn('Ảnh nhỏ', () => {
-                    S.small = src;
-                    log('Đổi ảnh nhỏ')
-                }
-                ), btn('Xóa', () => {
-                    S.images.splice(i, 1);
-                    if (S.big === src)
-                        S.big = '';
-                    if (S.small === src)
-                        S.small = ''
-                }
-                ))));
-                $('#cmds').replaceChildren(...S.cmds.map( (c, i) => el('div', {
+                    location.hash = 'profile';
+                }))));
+
+                const paths = Array.isArray(S.imagePaths) ? S.imagePaths : [];
+                $('#gallery').replaceChildren(...paths.map((path, i) => {
+                    const src = signedUrls[path] || BLANK;
+                    return el('div', {},
+                        el('img', { src, className: 'thumb', alt: 'Ảnh ' + (i + 1) }),
+                        btn('Ảnh lớn', () => {
+                            S.big = path;
+                            log('Đổi ảnh lớn');
+                        }),
+                        btn('Ảnh nhỏ', () => {
+                            S.small = path;
+                            log('Đổi ảnh nhỏ');
+                        }),
+                        btn('Xóa', async () => {
+                            if (sb && currentUser) {
+                                await sb.storage.from('user-assets').remove([path]);
+                            }
+                            S.imagePaths.splice(i, 1);
+                            delete signedUrls[path];
+                            if (S.big === path) S.big = '';
+                            if (S.small === path) S.small = '';
+                            log('Đã xóa 1 ảnh');
+                        })
+                    );
+                }));
+
+                $('#cmds').replaceChildren(...S.cmds.map((c, i) => el('div', {
                     className: 'box'
                 }, el('b', {
                     textContent: c.n
@@ -953,7 +1046,7 @@
                 $$('section').forEach(s => s.hidden = s.id !== id);
                 $$('aside a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
                 movePill();
-                scrollTo(0, 0)
+                scrollTo(0, 0);
             }
             document.addEventListener('input', e => {
                 const f = e.target
@@ -963,21 +1056,19 @@
                 S[k] = f.type === 'checkbox' ? f.checked : f.value;
                 if (k === 'voiceOn') {
                     voiceStart = Date.now();
-                    log(f.checked ? 'Bật Treo Voice (demo)' : 'Tắt Treo Voice')
+                    log(f.checked ? 'Bật Treo Voice (demo)' : 'Tắt Treo Voice');
                 }
                 if (k === 'replyOn')
                     log(f.checked ? 'Bật trả lời tự động (demo)' : 'Tắt trả lời tự động');
                 save();
-                render()
-            }
-            );
+                render();
+            });
             $('#restart').onclick = () => {
                 start = Date.now();
-                tick()
-            }
-            ;
+                tick();
+            };
             $('#share').onclick = () => {
-                const {name, details, state, type} = S;
+                const { name, details, state, type } = S;
                 S.presets.push({
                     t: name || 'Mẫu của tôi',
                     name,
@@ -987,47 +1078,55 @@
                 });
                 log('Lưu mẫu mới');
                 save();
-                render()
-            }
-            ;
+                render();
+            };
             $('#addCmd').onclick = () => {
                 const n = $('#cmd').value.trim()
                   , s = $('#steps').value.split('\n').map(x => x.trim()).filter(Boolean);
                 if (!n || !s.length) {
                     $('#msg').textContent = 'Hãy nhập tên lệnh và ít nhất một bước.';
-                    return
+                    return;
                 }
-                S.cmds.push({
-                    n,
-                    s
-                });
+                S.cmds.push({ n, s });
                 $('#cmd').value = $('#steps').value = '';
                 log('Thêm lệnh ' + n);
                 save();
-                render()
-            }
-            ;
+                render();
+            };
             $('#file').onchange = async e => {
+                if (!currentUser || !sb) {
+                    $('#msg').textContent = 'Bạn cần đăng nhập ở Trang chủ trước khi tải ảnh lên Supabase.';
+                    e.target.value = '';
+                    return;
+                }
+                $('#msg').textContent = 'Đang tải ảnh lên Supabase...';
                 for (const file of e.target.files) {
                     try {
                         const img = await createImageBitmap(file)
-                          , c = el('canvas', {
-                            width: 256,
-                            height: 256
-                        })
+                          , c = el('canvas', { width: 512, height: 512 })
                           , m = Math.min(img.width, img.height);
-                        c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 256, 256);
-                        S.images.unshift(c.toDataURL('image/webp', .85));
-                        log('Tải lên ' + file.name)
+                        c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 512, 512);
+                        const blob = await new Promise(res => c.toBlob(res, 'image/webp', 0.85));
+                        const path = `${currentUser.id}/dash_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.webp`;
+                        const { error } = await sb.storage.from('user-assets').upload(path, blob, {
+                            contentType: 'image/webp',
+                            upsert: false
+                        });
+                        if (error) {
+                            $('#msg').textContent = 'Lỗi tải ảnh: ' + error.message;
+                        } else {
+                            S.imagePaths = [path, ...(S.imagePaths || [])];
+                            await resolveUrl(path);
+                            log('Tải lên ' + file.name);
+                        }
                     } catch (err) {
-                        $('#msg').textContent = 'Không đọc được ảnh ' + file.name
+                        $('#msg').textContent = 'Không đọc được ảnh ' + file.name;
                     }
                 }
                 e.target.value = '';
                 save();
-                render()
-            }
-            ;
+                render();
+            };
 
             const ICONS = {
                 home: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
@@ -1041,9 +1140,8 @@
             const icon = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
             $$('nav a').forEach(a => {
                 a.title = a.textContent;
-                a.innerHTML = icon(a.hash.slice(1)) + '<span>' + a.textContent + '</span>'
-            }
-            );
+                a.innerHTML = icon(a.hash.slice(1)) + '<span>' + a.textContent + '</span>';
+            });
             $$('.q').forEach(q => q.insertAdjacentHTML('afterbegin', icon(q.dataset.i)));
             function movePill() {
                 const a = $('nav a[aria-current]')
@@ -1054,7 +1152,7 @@
                 n.scrollTo({
                     left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2,
                     behavior: 'smooth'
-                })
+                });
             }
             addEventListener('resize', movePill);
             document.fonts.ready.then(movePill);
@@ -1078,13 +1176,22 @@
                 }], {
                     duration: 700,
                     easing: 'cubic-bezier(.19,1,.22,1)'
-                }).onfinish = () => r.remove()
-            }
-            );
+                }).onfinish = () => r.remove();
+            });
             addEventListener('hashchange', route);
             setInterval(tick, 1000);
-            render();
+            if (sb) {
+                sb.auth.onAuthStateChange(() => { loadFromSupabase(); });
+            }
             route();
+            loadFromSupabase();
         </script>
     </body>
-</html>          
+</html>
+'''
+
+with open("dashboard.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved dashboard.html successfully")
+
