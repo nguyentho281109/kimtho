@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -539,6 +538,9 @@
                 color: transparent
             }
 
+            #presets { grid-template-columns: repeat(auto-fill,minmax(min(280px,100%),1fr)) }
+            #presets .box>button { margin-top: 10px }
+
             svg.ic {
                 width: 17px;
                 height: 17px;
@@ -979,6 +981,34 @@
                 render();
             }
 
+            // Thu nhỏ ảnh thành data URL để người khác cũng xem được
+            async function thumb(key, size) {
+                if (!key) return '';
+                const src = await resolveUrl(key);
+                if (src === BLANK) return '';
+                const img = await createImageBitmap(await (await fetch(src)).blob());
+                const c = el('canvas', { width: size, height: size }), m = Math.min(img.width, img.height);
+                c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, size, size);
+                return c.toDataURL('image/webp', 0.8);
+            }
+            const safeImg = v => /^data:image\//.test(v || '') ? v : BLANK;
+            const links = c => [1, 2].filter(i => c['b' + i]).map(i => el('a', {
+                textContent: c['b' + i],
+                ...(/^https?:\/\//i.test(c['u' + i]) ? { href: c['u' + i], target: '_blank', rel: 'noopener' } : {})
+            }));
+            const presenceCard = p => el('div', { className: 'card' },
+                el('div', { className: 'note', textContent: p.type || 'Playing' }),
+                el('div', { className: 'row' },
+                    el('div', { className: 'art' },
+                        el('img', { className: 'big', alt: '', src: safeImg(p.big) }),
+                        p.small ? el('img', { className: 'small', alt: '', src: safeImg(p.small) }) : null),
+                    el('div', {},
+                        el('b', { textContent: p.name || p.t }),
+                        el('div', { textContent: p.details || '' }),
+                        el('div', { textContent: p.state || '' }),
+                        el('div', { className: 'time live', textContent: clock(opened) }))),
+                el('div', { className: 'links' }, ...links(p)));
+
             const log = t => {
                 S.log = [new Date().toLocaleTimeString('vi') + ' · ' + t, ...S.log].slice(0, 8);
             };
@@ -1002,6 +1032,7 @@
             function tick() {
                 $('#up').textContent = clock(opened);
                 $('#time').textContent = S.timer ? clock(start) : '';
+                $$('.live').forEach(n => n.textContent = clock(opened));
                 $('#vs').textContent = S.voiceOn ? 'Đã kết nối (demo) ' + clock(voiceStart) + (S.mic ? '' : ' · tắt mic') + (S.ear ? '' : ' · tắt tai nghe') : 'Chưa kết nối';
             }
             function render() {
@@ -1038,12 +1069,13 @@
                 $('#presets').replaceChildren(...listPresets.map(p => el('div', {
                     className: 'box'
                 },
-                    el('b', { textContent: p.t }),
+                    presenceCard(p),
                     p.author_name ? el('div', { className: 'note', textContent: 'Bởi ' + p.author_name }) : null,
-                    el('div', { className: 'note', textContent: p.details || '' }),
+                    
                     btn('Dùng mẫu', () => {
-                        const { id, created_at, user_id, author_name, t, ...card } = p;
+                        const { id, created_at, user_id, author_name, t, big, small, ...card } = p;
                         Object.assign(S, card);
+                        if (big) Object.assign(S, { big, small: small || '' });
                         start = Date.now();
                         log('Dùng mẫu ' + t);
                         location.hash = 'profile';
@@ -1129,7 +1161,17 @@
                 }
                 const { name, details, state, type, b1, u1, b2, u2 } = S;
                 const author_name = currentUser.user_metadata?.username || currentUser.email || 'Thành viên';
+                let big = '', small = '';
+                try {
+                    big = await thumb(S.big, 200);
+                    small = await thumb(S.small, 64);
+                } catch (e) {
+                    $('#msg').textContent = 'Không đọc được ảnh của thẻ, hãy thử chọn lại ảnh.';
+                    return;
+                }
                 const { error } = await sb.from('community_presets').insert({
+                    big,
+                    small,
                     user_id: currentUser.id,
                     author_name,
                     t: name || 'Mẫu của tôi',
