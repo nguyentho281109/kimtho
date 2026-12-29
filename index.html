@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090b">
 <title>Minh Hiếu & July</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
 :root{
@@ -171,39 +173,20 @@ button{font:inherit}
 }
 
 @keyframes accountPageFadeIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes accountCardFadeIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+  0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes accountItemFadeIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-/* Thanh điều hướng Dynamic Island — đồng bộ giao diện message */
 .top-nav-wrap{
   position:fixed;
   top:0;
@@ -217,9 +200,7 @@ button{font:inherit}
   transition:padding-top 0.65s var(--ease-smooth);
   will-change:padding-top;
 }
-.top-nav-wrap.scrolled{
-  padding-top:14px;
-}
+.top-nav-wrap.scrolled{ padding-top:14px; }
 
 .top-nav{
   position:relative;
@@ -237,12 +218,7 @@ button{font:inherit}
   color:#f4f3ef;
   transform:translate3d(0,0,0) scale(1);
   transform-origin:top center;
-  transition:
-    transform 0.65s var(--ease-smooth),
-    border-radius 0.65s var(--ease-smooth),
-    border-color 0.5s var(--ease-smooth),
-    background-color 0.5s var(--ease-smooth),
-    box-shadow 0.65s var(--ease-smooth);
+  transition:transform 0.65s var(--ease-smooth), border-radius 0.65s var(--ease-smooth), border-color 0.5s var(--ease-smooth), background-color 0.5s var(--ease-smooth), box-shadow 0.65s var(--ease-smooth);
   will-change:transform,border-radius;
 }
 
@@ -318,9 +294,7 @@ button{font:inherit}
   background:rgba(255,255,255,.12);
   border-color:rgba(255,255,255,.22);
 }
-.top-nav .nav-item.active span{
-  font-weight:600;
-}
+.top-nav .nav-item.active span{ font-weight:600; }
 .top-nav .nav-item:active{transform:scale(0.96)}
 
 .top-nav .nav-cta{
@@ -348,7 +322,6 @@ button{font:inherit}
 .top-nav .nav-cta:hover{background:#e2dfd7;transform:scale(1.03);box-shadow:0 4px 18px rgba(244,243,239,.24)}
 .top-nav .nav-cta:active{transform:scale(0.96)}
 
-/* Nút tròn góc phải màn hình */
 .floating-account-btn{
   position:fixed;
   right:20px;
@@ -375,9 +348,7 @@ button{font:inherit}
   border-color:rgba(255,255,255,0.32);
   box-shadow:0 16px 34px rgba(10,10,12,0.38);
 }
-.floating-account-btn:active{
-  transform:scale(0.96);
-}
+.floating-account-btn:active{ transform:scale(0.96); }
 .floating-account-btn.has-user::after{
   content:'';
   position:absolute;
@@ -390,7 +361,6 @@ button{font:inherit}
   box-shadow:0 0 8px rgba(52,211,153,0.8);
 }
 
-/* Khung Chat cộng đồng */
 .chat-widget{
   position:fixed;
   right:20px;
@@ -411,10 +381,7 @@ button{font:inherit}
   overflow:hidden;
   z-index:55;
 }
-.chat-widget.open{
-  display:flex;
-  animation:panelFade 0.28s var(--ease-smooth);
-}
+.chat-widget.open{ display:flex; animation:panelFade 0.28s var(--ease-smooth); }
 .chat-header{
   padding:14px 16px;
   border-bottom:1px solid rgba(255,255,255,0.09);
@@ -423,11 +390,7 @@ button{font:inherit}
   justify-content:space-between;
   background:rgba(255,255,255,0.03);
 }
-.chat-header-info{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
+.chat-header-info{ display:flex; align-items:center; gap:10px; }
 .chat-header-dot{
   width:8px;
   height:8px;
@@ -461,9 +424,7 @@ button{font:inherit}
   place-items:center;
   cursor:pointer;
 }
-.chat-close-btn:hover{
-  background:rgba(255,255,255,0.15);
-}
+.chat-close-btn:hover{ background:rgba(255,255,255,0.15); }
 .chat-messages{
   flex:1;
   padding:14px;
@@ -505,9 +466,7 @@ button{font:inherit}
   flex-direction:column;
   gap:3px;
 }
-.chat-msg.mine .chat-msg-body{
-  align-items:flex-end;
-}
+.chat-msg.mine .chat-msg-body{ align-items:flex-end; }
 .chat-msg-meta{
   display:flex;
   align-items:center;
@@ -516,10 +475,7 @@ button{font:inherit}
   color:var(--on-dark-muted);
   padding:0 4px;
 }
-.chat-msg-name{
-  font-weight:600;
-  color:#e5e7eb;
-}
+.chat-msg-name{ font-weight:600; color:#e5e7eb; }
 .chat-admin-badge{
   font-size:9.5px;
   font-weight:700;
@@ -550,11 +506,7 @@ button{font:inherit}
   border-top:1px solid rgba(255,255,255,0.09);
   background:rgba(0,0,0,0.22);
 }
-.chat-form{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
+.chat-form{ display:flex; align-items:center; gap:8px; }
 .chat-input{
   flex:1;
   padding:9px 13px;
@@ -566,9 +518,7 @@ button{font:inherit}
   font-size:12.5px;
   outline:none;
 }
-.chat-input:focus{
-  border-color:rgba(244,243,239,0.45);
-}
+.chat-input:focus{ border-color:rgba(244,243,239,0.45); }
 .chat-send-btn{
   padding:9px 14px;
   border-radius:999px;
@@ -580,9 +530,7 @@ button{font:inherit}
   cursor:pointer;
   flex-shrink:0;
 }
-.chat-send-btn:hover{
-  background:#e2dfd7;
-}
+.chat-send-btn:hover{ background:#e2dfd7; }
 .chat-login-notice{
   font-size:12px;
   color:#d2d5dc;
@@ -604,7 +552,6 @@ button{font:inherit}
   white-space:nowrap;
 }
 
-/* Hộp Hồ sơ khi bấm nút Hồ sơ */
 .discord-profile-modal{
   position:fixed;
   inset:0;
@@ -617,10 +564,7 @@ button{font:inherit}
   padding:18px;
   z-index:60;
 }
-.discord-profile-modal.open{
-  display:flex;
-  animation:panelFade 0.28s var(--ease-smooth);
-}
+.discord-profile-modal.open{ display:flex; animation:panelFade 0.28s var(--ease-smooth); }
 .discord-profile-card{
   position:relative;
   width:100%;
@@ -650,9 +594,7 @@ button{font:inherit}
   place-items:center;
   cursor:pointer;
 }
-.discord-profile-close:hover{
-  background:rgba(255,255,255,0.14);
-}
+.discord-profile-close:hover{ background:rgba(255,255,255,0.14); }
 .discord-avatar-wrap{
   width:88px;
   height:88px;
@@ -687,14 +629,8 @@ button{font:inherit}
   cursor:pointer;
   transition:background-color 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
 }
-.avatar-edit-btn:hover{
-  background:rgba(255,255,255,0.16);
-  transform:translate3d(0, -1px, 0);
-}
-.avatar-edit-btn.danger{
-  color:#fca5a5;
-  border-color:rgba(252,165,165,0.28);
-}
+.avatar-edit-btn:hover{ background:rgba(255,255,255,0.16); transform:translate3d(0, -1px, 0); }
+.avatar-edit-btn.danger{ color:#fca5a5; border-color:rgba(252,165,165,0.28); }
 .discord-profile-name{
   font-family:var(--font-display);
   font-size:21px;
@@ -733,9 +669,7 @@ button{font:inherit}
   font-weight:700;
   cursor:pointer;
 }
-.discord-action-btn:hover{
-  background:#e4e2da;
-}
+.discord-action-btn:hover{ background:#e4e2da; }
 .discord-secondary-btn{
   width:100%;
   padding:10px 16px;
@@ -747,11 +681,8 @@ button{font:inherit}
   font-weight:600;
   cursor:pointer;
 }
-.discord-secondary-btn:hover{
-  background:rgba(255,255,255,0.08);
-}
+.discord-secondary-btn:hover{ background:rgba(255,255,255,0.08); }
 
-/* Khung trang chủ — giao diện theo file message */
 .home-shell{
   min-height:90svh;
   padding:74px 18px 36px;
@@ -926,24 +857,12 @@ button{font:inherit}
   transform:translate3d(0, 12px, 0);
   animation:fadeUp 1.1s var(--ease-smooth) 0.42s forwards;
 }
-.hero-meta-bar span{
-  transition:color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
-}
-.hero-meta-bar span:not(:first-child):not(:last-child){
-  pointer-events:none;
-}
-.hero-meta-bar span strong{
-  color:#e5e7eb;
-  font-weight:600;
-  transition:color 0.35s var(--ease-smooth);
-}
-.hero-meta-bar span:hover strong{
-  color:#ffffff;
-}
+.hero-meta-bar span{ transition:color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth); }
+.hero-meta-bar span:not(:first-child):not(:last-child){ pointer-events:none; }
+.hero-meta-bar span strong{ color:#e5e7eb; font-weight:600; transition:color 0.35s var(--ease-smooth); }
+.hero-meta-bar span:hover strong{ color:#ffffff; }
 
-@keyframes fadeUp{
-  to{opacity:1;transform:translate3d(0, 0, 0)}
-}
+@keyframes fadeUp{ to{opacity:1;transform:translate3d(0, 0, 0)} }
 
 .hero-actions{
   position:relative;
@@ -1023,7 +942,6 @@ button{font:inherit}
 }
 .btn-dark:active{transform:translate3d(0, 0, 0) scale(0.98)}
 
-/* Các section bên dưới */
 section{
   position:relative;
   padding:120px max(7vw,24px);
@@ -1204,21 +1122,11 @@ section{
   will-change:transform,opacity;
   opacity:0;
   transform:translate3d(0, 30px, 0) scale(0.988);
-  transition:
-    opacity 1.05s var(--ease-smooth),
-    transform 1.05s var(--ease-smooth),
-    border-color 0.5s var(--ease-smooth);
+  transition:opacity 1.05s var(--ease-smooth), transform 1.05s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
 }
-.flow-card.is-visible{
-  opacity:1;
-  transform:translate3d(0, 0, 0) scale(1);
-}
+.flow-card.is-visible{ opacity:1; transform:translate3d(0, 0, 0) scale(1); }
 
-.flow-card-main{
-  grid-column:1 / 2;
-  grid-row:1 / 2;
-  padding-top:36px;
-}
+.flow-card-main{ grid-column:1 / 2; grid-row:1 / 2; padding-top:36px; }
 .flow-corner-badge{
   position:absolute;
   top:20px;
@@ -1278,17 +1186,8 @@ section{
   padding:22px 24px;
   box-shadow:0 18px 40px rgba(0,0,0,.45);
 }
-.flow-preview-top{
-  font-size:11.5px;
-  font-weight:600;
-  color:#b6bac2;
-  margin-bottom:16px;
-}
-.flow-preview-row{
-  display:flex;
-  align-items:center;
-  gap:18px;
-}
+.flow-preview-top{ font-size:11.5px; font-weight:600; color:#b6bac2; margin-bottom:16px; }
+.flow-preview-row{ display:flex; align-items:center; gap:18px; }
 .flow-preview-logo{
   font-family:var(--font-display);
   font-size:20px;
@@ -1301,19 +1200,8 @@ section{
   border:1px solid #23262d;
   flex-shrink:0;
 }
-.flow-preview-meta strong{
-  display:block;
-  font-size:14px;
-  font-weight:600;
-  color:#ffffff;
-  margin-bottom:4px;
-}
-.flow-preview-meta span{
-  display:block;
-  font-size:11.5px;
-  color:#9ca3af;
-  line-height:1.5;
-}
+.flow-preview-meta strong{ display:block; font-size:14px; font-weight:600; color:#ffffff; margin-bottom:4px; }
+.flow-preview-meta span{ display:block; font-size:11.5px; color:#9ca3af; line-height:1.5; }
 .flow-preview-status{
   display:inline-flex;
   align-items:center;
@@ -1332,11 +1220,7 @@ section{
   animation:nodePulse 2.4s var(--ease-smooth) infinite;
 }
 
-.flow-card-steps{
-  grid-column:2 / 3;
-  grid-row:2 / 3;
-  margin-top:-26px;
-}
+.flow-card-steps{ grid-column:2 / 3; grid-row:2 / 3; margin-top:-26px; }
 .flow-tabs{
   display:flex;
   align-items:center;
@@ -1359,20 +1243,12 @@ section{
   transition:background-color 0.45s var(--ease-smooth), color 0.45s var(--ease-smooth), transform 0.4s var(--ease-smooth);
 }
 .flow-tab-btn:hover{transform:translate3d(0, -1px, 0)}
-.flow-tab-btn.active{
-  background:#f4f3ef;
-  color:#0f1012;
-}
+.flow-tab-btn.active{ background:#f4f3ef; color:#0f1012; }
 
 .flow-panel{display:none}
 .flow-panel.active{display:block;animation:panelFade 0.6s var(--ease-smooth)}
 
-.flow-step-item{
-  display:flex;
-  align-items:flex-start;
-  gap:14px;
-  margin-bottom:18px;
-}
+.flow-step-item{ display:flex; align-items:flex-start; gap:14px; margin-bottom:18px; }
 .flow-step-item:last-child{margin-bottom:0}
 .flow-step-num{
   width:24px;
@@ -1388,20 +1264,8 @@ section{
   flex-shrink:0;
   margin-top:2px;
 }
-.flow-step-content p{
-  margin:0;
-  font-size:14px;
-  font-weight:500;
-  line-height:1.65;
-  color:var(--white);
-}
-.flow-step-content small{
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin-top:3px;
-  line-height:1.6;
-}
+.flow-step-content p{ margin:0; font-size:14px; font-weight:500; line-height:1.65; color:var(--white); }
+.flow-step-content small{ display:block; font-size:12px; color:var(--muted); margin-top:3px; line-height:1.6; }
 .flow-inline-btn{
   display:inline-flex;
   align-items:center;
@@ -1432,36 +1296,11 @@ section{
   position:relative;
   overflow:hidden;
 }
-.tools-diagram-top{
-  display:grid;
-  grid-template-columns:1.1fr 1.9fr;
-  gap:28px;
-  align-items:center;
-}
-.tools-hub{
-  padding:22px 24px;
-  border-radius:20px;
-  border:1px solid var(--line);
-  background:rgba(244,243,239,.03);
-}
-.tools-hub h3{
-  font-family:var(--font-display);
-  font-size:22px;
-  font-weight:700;
-  letter-spacing:-.025em;
-  margin:0 0 10px;
-}
-.tools-hub p{
-  font-size:12.5px;
-  color:var(--muted);
-  line-height:1.8;
-  margin:0;
-}
-.tools-branches{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0, 1fr));
-  gap:18px;
-}
+.tools-diagram-top{ display:grid; grid-template-columns:1.1fr 1.9fr; gap:28px; align-items:center; }
+.tools-hub{ padding:22px 24px; border-radius:20px; border:1px solid var(--line); background:rgba(244,243,239,.03); }
+.tools-hub h3{ font-family:var(--font-display); font-size:22px; font-weight:700; letter-spacing:-.025em; margin:0 0 10px; }
+.tools-hub p{ font-size:12.5px; color:var(--muted); line-height:1.8; margin:0; }
+.tools-branches{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; }
 .branch-card{
   padding:20px;
   border-radius:20px;
@@ -1471,10 +1310,7 @@ section{
   transform:translate3d(0, 18px, 0);
   transition:opacity 0.95s var(--ease-smooth), transform 0.95s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
 }
-.branch-card.is-visible{
-  opacity:1;
-  transform:translate3d(0, 0, 0);
-}
+.branch-card.is-visible{ opacity:1; transform:translate3d(0, 0, 0); }
 .branch-card:nth-child(2){transition-delay:0.14s}
 .branch-card:nth-child(3){transition-delay:0.28s}
 .branch-card:hover{border-color:#5c6370;transform:translate3d(0, -3px, 0)}
@@ -1527,11 +1363,7 @@ section{
   opacity:0;
 }
 .faq-a > div{overflow:hidden}
-.faq-item.open .faq-a{
-  grid-template-rows:1fr;
-  padding:0 30px 24px 6px;
-  opacity:1;
-}
+.faq-item.open .faq-a{ grid-template-rows:1fr; padding:0 30px 24px 6px; opacity:1; }
 .faq-item.open .faq-q b{transform:rotate(45deg);color:var(--white)}
 
 .contact{
@@ -1560,7 +1392,6 @@ footer{background:#ffffff;border-top:1px solid var(--line);padding:55px max(7vw,
 footer .footer-brand{font-family:var(--font-display);color:var(--white);font-size:22px;font-weight:700;margin-bottom:16px;letter-spacing:-0.025em}
 footer p{line-height:1.9;margin:0}
 
-/* Trang Tài khoản / Đăng nhập */
 .account-page{
   display:none;
   min-height:100svh;
@@ -1588,22 +1419,10 @@ body.account-view .account-page{
 }
 body.account-view .home-shell,
 body.account-view section,
-body.account-view footer{
-  display:none;
-}
+body.account-view footer{ display:none; }
 
-.account-shell{
-  position:relative;
-  z-index:2;
-  width:100%;
-  max-width:450px;
-}
-.account-top-bar{
-  display:flex;
-  align-items:center;
-  justify-content:flex-start;
-  margin-bottom:10px;
-}
+.account-shell{ position:relative; z-index:2; width:100%; max-width:450px; }
+.account-top-bar{ display:flex; align-items:center; justify-content:flex-start; margin-bottom:10px; }
 .account-brand-btn{
   display:inline-flex;
   align-items:center;
@@ -1622,15 +1441,8 @@ body.account-view footer{
   box-shadow:0 8px 20px rgba(10,10,12,0.14);
   transition:transform 0.4s var(--ease-smooth), background-color 0.35s var(--ease-smooth);
 }
-.account-brand-btn span{
-  color:#8f949e;
-  font-weight:700;
-  font-size:13px;
-}
-.account-brand-btn:hover{
-  transform:translate3d(0, -1px, 0);
-  background:#16181d;
-}
+.account-brand-btn span{ color:#8f949e; font-weight:700; font-size:13px; }
+.account-brand-btn:hover{ transform:translate3d(0, -1px, 0); background:#16181d; }
 
 .account-card{
   position:relative;
@@ -1645,9 +1457,7 @@ body.account-view footer{
   overflow:hidden;
   opacity:0;
 }
-body.account-view .account-card{
-  animation:accountCardFadeIn 0.7s var(--ease-smooth) 0.08s forwards;
-}
+body.account-view .account-card{ animation:accountCardFadeIn 0.7s var(--ease-smooth) 0.08s forwards; }
 .account-card::after{
   content:'';
   position:absolute;
@@ -1655,27 +1465,15 @@ body.account-view .account-card{
   bottom:-20%;
   left:0;
   width:42%;
-  background:linear-gradient(
-    90deg,
-    rgba(255,255,255,0) 0%,
-    rgba(255,255,255,0.035) 50%,
-    rgba(255,255,255,0) 100%
-  );
+  background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.035) 50%, rgba(255,255,255,0) 100%);
   pointer-events:none;
   animation:heroSheenSweep 9s var(--ease-smooth) infinite;
 }
 
-.acc-anim-item{
-  opacity:0;
-}
-body.account-view .acc-anim-item{
-  animation:accountItemFadeIn 0.55s var(--ease-smooth) var(--stagger, 0s) forwards;
-}
+.acc-anim-item{ opacity:0; }
+body.account-view .acc-anim-item{ animation:accountItemFadeIn 0.55s var(--ease-smooth) var(--stagger, 0s) forwards; }
 
-.account-header{
-  text-align:center;
-  margin-bottom:22px;
-}
+.account-header{ text-align:center; margin-bottom:22px; }
 .account-badge{
   display:inline-flex;
   align-items:center;
@@ -1705,12 +1503,7 @@ body.account-view .acc-anim-item{
   letter-spacing:-0.03em;
   margin:0 0 8px;
 }
-.account-header p{
-  font-size:13px;
-  color:var(--on-dark-muted);
-  margin:0;
-  line-height:1.6;
-}
+.account-header p{ font-size:13px; color:var(--on-dark-muted); margin:0; line-height:1.6; }
 
 .account-tabs{
   display:grid;
@@ -1733,29 +1526,13 @@ body.account-view .acc-anim-item{
   cursor:pointer;
   transition:background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
 }
-.account-tab.active{
-  background:#f4f3ef;
-  color:#111214;
-}
+.account-tab.active{ background:#f4f3ef; color:#111214; }
 
-.account-form{
-  display:none;
-}
-.account-form.active{
-  display:block;
-  animation:accountItemFadeIn 0.45s var(--ease-smooth) forwards;
-}
+.account-form{ display:none; }
+.account-form.active{ display:block; animation:accountItemFadeIn 0.45s var(--ease-smooth) forwards; }
 
-.acc-group{
-  margin-bottom:14px;
-}
-.acc-group label{
-  display:block;
-  font-size:12px;
-  font-weight:500;
-  color:#d2d5dc;
-  margin-bottom:6px;
-}
+.acc-group{ margin-bottom:14px; }
+.acc-group label{ display:block; font-size:12px; font-weight:500; color:#d2d5dc; margin-bottom:6px; }
 .acc-input{
   width:100%;
   padding:12px 14px;
@@ -1768,13 +1545,8 @@ body.account-view .acc-anim-item{
   outline:none;
   transition:border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
 }
-.acc-input::placeholder{
-  color:#6c707a;
-}
-.acc-input:focus{
-  border-color:rgba(244,243,239,0.45);
-  box-shadow:0 0 0 3px rgba(244,243,239,0.08);
-}
+.acc-input::placeholder{ color:#6c707a; }
+.acc-input:focus{ border-color:rgba(244,243,239,0.45); box-shadow:0 0 0 3px rgba(244,243,239,0.08); }
 
 .acc-submit-btn{
   width:100%;
@@ -1807,17 +1579,9 @@ body.account-view .acc-anim-item{
   letter-spacing:0.06em;
 }
 .acc-divider::before,
-.acc-divider::after{
-  content:'';
-  flex:1;
-  height:1px;
-  background:rgba(255,255,255,0.09);
-}
+.acc-divider::after{ content:''; flex:1; height:1px; background:rgba(255,255,255,0.09); }
 
-.acc-providers{
-  display:grid;
-  gap:9px;
-}
+.acc-providers{ display:grid; gap:9px; }
 .acc-provider-btn{
   width:100%;
   padding:11px 16px;
@@ -1833,15 +1597,8 @@ body.account-view .acc-anim-item{
   justify-content:space-between;
   transition:border-color 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth), transform 0.35s var(--ease-smooth);
 }
-.acc-provider-btn:hover{
-  border-color:rgba(244,243,239,0.34);
-  background:#17191f;
-  transform:translate3d(0, -1px, 0);
-}
-.acc-provider-btn.discord{
-  background:rgba(244,243,239,0.07);
-  border-color:rgba(244,243,239,0.22);
-}
+.acc-provider-btn:hover{ border-color:rgba(244,243,239,0.34); background:#17191f; transform:translate3d(0, -1px, 0); }
+.acc-provider-btn.discord{ background:rgba(244,243,239,0.07); border-color:rgba(244,243,239,0.22); }
 
 .acc-session-box{
   margin-top:16px;
@@ -1857,14 +1614,8 @@ body.account-view .acc-anim-item{
   font-size:12px;
   color:#d2d5dc;
 }
-.acc-session-box:not([hidden]){
-  animation:accountItemFadeIn 0.45s var(--ease-smooth) forwards;
-}
-.acc-session-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
+.acc-session-box:not([hidden]){ animation:accountItemFadeIn 0.45s var(--ease-smooth) forwards; }
+.acc-session-actions{ display:flex; align-items:center; gap:8px; }
 .account-profile-btn{
   padding:6px 12px;
   border-radius:999px;
@@ -1875,9 +1626,7 @@ body.account-view .acc-anim-item{
   font-weight:600;
   cursor:pointer;
 }
-.account-profile-btn:hover{
-  background:rgba(255,255,255,0.18);
-}
+.account-profile-btn:hover{ background:rgba(255,255,255,0.18); }
 .acc-logout-btn{
   padding:6px 12px;
   border-radius:999px;
@@ -1888,20 +1637,10 @@ body.account-view .acc-anim-item{
   font-weight:600;
   cursor:pointer;
 }
-.acc-logout-btn:hover{
-  background:rgba(255,255,255,0.1);
-}
+.acc-logout-btn:hover{ background:rgba(255,255,255,0.1); }
 
-.acc-msg{
-  margin-top:14px;
-  min-height:18px;
-  font-size:12.5px;
-  text-align:center;
-  color:#a7f3d0;
-}
-.acc-msg.error{
-  color:#fca5a5;
-}
+.acc-msg{ margin-top:14px; min-height:18px; font-size:12.5px; text-align:center; color:#a7f3d0; }
+.acc-msg.error{ color:#fca5a5; }
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -1919,16 +1658,8 @@ body.account-view .acc-anim-item{
 }
 
 @media(max-width:960px){
-  .flow-grid{
-    grid-template-columns:1fr;
-    row-gap:28px;
-  }
-  .flow-card-main,.flow-card-preview,.flow-card-steps{
-    grid-column:1 / -1;
-    grid-row:auto;
-    margin-top:0;
-    max-width:100%;
-  }
+  .flow-grid{ grid-template-columns:1fr; row-gap:28px; }
+  .flow-card-main,.flow-card-preview,.flow-card-steps{ grid-column:1 / -1; grid-row:auto; margin-top:0; max-width:100%; }
   .flow-svg-layer{display:none}
   .tools-diagram-top,.tools-branches{grid-template-columns:1fr}
 }
@@ -1936,12 +1667,7 @@ body.account-view .acc-anim-item{
 @media(max-width:760px){
   .home-shell{padding:68px 10px 24px;min-height:auto;perspective:none}
   .brand-tab{padding:0 16px 0 14px;font-size:15.5px;height:38px}
-  .hero-box{
-    min-height:380px;
-    border-radius:20px;
-    padding:40px 18px;
-    transform:none !important;
-  }
+  .hero-box{ min-height:380px; border-radius:20px; padding:40px 18px; transform:none !important; }
   .hero-meta-bar{gap:10px 16px}
   section{padding:90px 22px}
   .section-head{display:block;margin-bottom:35px}.section-head p{margin-top:22px}
@@ -1956,18 +1682,12 @@ body.account-view .acc-anim-item{
   .top-nav .nav-item{font-size:10.5px;padding:5px 6px}
   .top-nav .nav-cta{font-size:10.5px;padding:6px 9px}
   .floating-account-btn{right:14px;bottom:14px;width:46px;height:46px;font-size:12px}
-  .chat-widget{
-    right:14px;
-    bottom:72px;
-    width:calc(100vw - 28px);
-    height:410px;
-  }
+  .chat-widget{ right:14px; bottom:72px; width:calc(100vw - 28px); height:410px; }
   footer{padding:40px 22px 60px;display:block}footer>div+div{margin-top:25px}
   .account-page{padding:76px 12px 32px}
   .account-card{padding:24px 18px 22px;border-radius:20px}
 }
 
-/* Menu tải ứng dụng dưới Dynamic Island */
 .app-menu{position:absolute;top:calc(100% + 10px);left:50%;width:min(300px,calc(100vw - 24px));padding:8px;background:rgba(12,13,16,.96);border:1px solid #2e323c;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.55);color:#f4f3ef;pointer-events:auto;opacity:0;visibility:hidden;transform:translate(-50%,-8px) scale(.96);transform-origin:top center;transition:opacity .25s,transform .45s var(--ease-smooth),visibility .25s}
 .app-menu.open{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
 .app-os{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;background:none;border:0;border-radius:16px;color:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -1990,7 +1710,6 @@ body.account-view .acc-anim-item{
 </style>
 </head>
 <body>
-<!-- ===== Màn xác minh người máy ===== -->
 <style>
 html.gate-open,html.gate-open body{overflow:hidden}
 #gate{position:fixed;inset:0;z-index:2147483647;overflow:auto;overscroll-behavior:contain;color:#fff;font-family:var(--font-body);
@@ -2045,7 +1764,6 @@ html.gate-open,html.gate-open body{overflow:hidden}
 </div>
 <script>
 (() => {
-  // Vừa đăng nhập Discord xong quay lại thì không hỏi lần nữa
   const gate = document.getElementById('gate');
   if (location.hash === '#back' || location.hash === '#account' || /access_token=/.test(location.hash) || /[?&]code=/.test(location.search)) { gate.remove(); return; }
 
@@ -2108,7 +1826,6 @@ html.gate-open,html.gate-open body{overflow:hidden}
   }
 
   root.classList.add('gate-open');
-  // Không cho bấm Tab hoặc cuộn xuyên xuống trang phía sau
   document.addEventListener('DOMContentLoaded', () => {
     if (!gate.isConnected || gate.classList.contains('done')) return;
     locked = [...document.body.children].filter(el => el !== gate && el.tagName !== 'SCRIPT' && !el.inert);
@@ -2165,7 +1882,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
       <span class="chat-header-dot" aria-hidden="true"></span>
       <div>
         <h4>Phòng Chat Chung</h4>
-        <small>Trao đổi với Admin &amp; thành viên</small>
+        <small>Tin nhắn chung · Đồng bộ Supabase</small>
       </div>
     </div>
     <button class="chat-close-btn" type="button" id="chatCloseBtn" aria-label="Đóng chat">&times;</button>
@@ -2408,7 +2125,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
       <div class="account-header acc-anim-item">
         <div class="account-badge"><span class="account-badge-dot" aria-hidden="true"></span>Cổng tài khoản</div>
         <h1 id="accHeading">Đăng nhập</h1>
-        <p id="accSub">Tạo tài khoản nhanh rồi đăng nhập, hoặc đăng nhập bằng Discord.</p>
+        <p id="accSub">Đăng nhập tài khoản để đồng bộ dữ liệu trên mọi thiết bị, hoặc dùng Discord.</p>
       </div>
 
       <div class="account-tabs acc-anim-item" role="tablist">
@@ -2418,8 +2135,8 @@ html.gate-open,html.gate-open body{overflow:hidden}
 
       <form class="account-form active acc-anim-item" id="accLoginForm" novalidate>
         <div class="acc-group acc-anim-item">
-          <label for="accLoginUser">Tên tài khoản</label>
-          <input class="acc-input" id="accLoginUser" type="text" placeholder="Nhập tên tài khoản đã tạo" required>
+          <label for="accLoginUser">Tên tài khoản hoặc Email</label>
+          <input class="acc-input" id="accLoginUser" type="text" placeholder="Nhập tên tài khoản hoặc email" required>
         </div>
         <div class="acc-group acc-anim-item">
           <label for="accLoginPass">Mật khẩu</label>
@@ -2443,8 +2160,12 @@ html.gate-open,html.gate-open body{overflow:hidden}
           <input class="acc-input" id="accRegUser" type="text" placeholder="Đặt tên tài khoản (ví dụ: minhieu)">
         </div>
         <div class="acc-group acc-anim-item">
+          <label for="accRegEmail">Email (tùy chọn, để đăng nhập trên máy khác)</label>
+          <input class="acc-input" id="accRegEmail" type="email" placeholder="Để trống nếu muốn dùng tên tài khoản">
+        </div>
+        <div class="acc-group acc-anim-item">
           <label for="accRegPass">Mật khẩu</label>
-          <input class="acc-input" id="accRegPass" type="password" placeholder="Đặt mật khẩu (tối thiểu 4 ký tự)">
+          <input class="acc-input" id="accRegPass" type="password" placeholder="Đặt mật khẩu (tối thiểu 6 ký tự)">
         </div>
         <button class="acc-submit-btn acc-anim-item" type="button" id="accCreateBtn">Tạo tài khoản</button>
 
@@ -2472,8 +2193,10 @@ html.gate-open,html.gate-open body{overflow:hidden}
 <script>
 const DISCORD_CONFIG = {
   clientId: '1586736908950569091',
-  redirectUri: window.location.origin + window.location.pathname
+  redirectUri: window.location.origin + window.location.pathname.replace(/index\.html$/, '')
 };
+
+const sb = window.sb;
 
 const heroBox = document.querySelector('.hero-box');
 if(heroBox){
@@ -2546,7 +2269,6 @@ function createClickBurst(x, y){
  burst.style.top = y + 'px';
 
  const frag = document.createDocumentFragment();
-
  const core = document.createElement('span');
  core.className = 'click-core';
  frag.appendChild(core);
@@ -2724,6 +2446,17 @@ const SESSION_KEY = 'mh_demo_session_v1';
 const DISCORD_PROFILE_KEY = 'mh_discord_profile_v1';
 const DEFAULT_AVATAR = 'https://cdn.discordapp.com/embed/avatars/0.png';
 
+let supaUser = null;
+let supaProfile = null;
+let supaAvatarUrl = '';
+
+function toAuthEmail(loginOrEmail){
+  const v = (loginOrEmail || '').trim().toLowerCase();
+  if(v.includes('@')) return v;
+  const slug = v.replace(/[^a-z0-9._-]/g, '') || 'user';
+  return `${slug}@july.local`;
+}
+
 function playAccountFadeAnimation(){
   const card = document.querySelector('#accountPage .account-card');
   if(card){
@@ -2741,20 +2474,13 @@ function playAccountFadeAnimation(){
 }
 
 function ensureProfileButtonVisible(){
-  if(openProfileBtn){
-    openProfileBtn.style.display = 'inline-flex';
-  }
-  if(sessionOpenProfileBtn){
-    sessionOpenProfileBtn.style.display = 'inline-flex';
-  }
+  if(openProfileBtn) openProfileBtn.style.display = 'inline-flex';
+  if(sessionOpenProfileBtn) sessionOpenProfileBtn.style.display = 'inline-flex';
 }
 
 function getSavedUsers(){
-  try {
-    return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
-  } catch {
-    return {};
-  }
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
+  catch { return {}; }
 }
 
 function setSavedUsers(users){
@@ -2762,19 +2488,13 @@ function setSavedUsers(users){
 }
 
 function getActiveSession(){
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-  } catch {
-    return null;
-  }
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+  catch { return null; }
 }
 
 function getDiscordProfile(){
-  try {
-    return JSON.parse(localStorage.getItem(DISCORD_PROFILE_KEY) || 'null');
-  } catch {
-    return null;
-  }
+  try { return JSON.parse(localStorage.getItem(DISCORD_PROFILE_KEY) || 'null'); }
+  catch { return null; }
 }
 
 function getDefaultJulyAvatar(username){
@@ -2796,6 +2516,45 @@ function buildDiscordAvatarUrl(userId, avatarHash){
   }
 }
 
+async function resolveStorageUrl(pathOrUrl){
+  if(!pathOrUrl) return '';
+  if(/^https?:\/\/|^data:/i.test(pathOrUrl)) return pathOrUrl;
+  if(!sb) return '';
+  const { data } = await sb.storage.from('user-assets').createSignedUrl(pathOrUrl, 3600);
+  return data?.signedUrl || '';
+}
+
+async function syncSupabaseAccountState(){
+  if(!sb) return;
+  const { data: { user } } = await sb.auth.getUser();
+  supaUser = user || null;
+  if(!supaUser){
+    supaProfile = null;
+    supaAvatarUrl = '';
+    return;
+  }
+  const handle = supaUser.user_metadata?.username || (supaUser.email || '').split('@')[0] || 'member';
+  const { data: prof } = await sb
+    .from('user_profiles')
+    .select('*')
+    .eq('user_id', supaUser.id)
+    .maybeSingle();
+
+  supaProfile = prof || {
+    user_id: supaUser.id,
+    display_name: supaUser.user_metadata?.display_name || handle,
+    avatar_url: '',
+    banner_url: ''
+  };
+  supaAvatarUrl = await resolveStorageUrl(supaProfile.avatar_url);
+  localStorage.setItem(SESSION_KEY, JSON.stringify({
+    username: supaProfile.display_name || handle,
+    handle,
+    method: 'Supabase',
+    userId: supaUser.id
+  }));
+}
+
 if(discordAvatarImg){
   discordAvatarImg.onerror = () => {
     discordAvatarImg.onerror = null;
@@ -2808,7 +2567,21 @@ function renderDiscordProfileModal(){
   const session = getActiveSession();
   const discordProfile = getDiscordProfile();
 
-  // Trường hợp 1: Đăng nhập bằng Discord (không cho đổi avatar)
+  if(supaUser){
+    const handle = supaUser.user_metadata?.username || (supaUser.email || '').split('@')[0] || 'member';
+    const name = supaProfile?.display_name || handle;
+    discordAvatarImg.src = supaAvatarUrl || getDefaultJulyAvatar(name);
+    julyAvatarActions.hidden = false;
+    discordProfileName.textContent = name;
+    discordProfileTag.textContent = `@${handle} · Tài khoản đồng bộ`;
+    discordProfileStatus.textContent = 'Đã đồng bộ qua Supabase — đăng nhập tài khoản này trên máy khác vẫn giữ nguyên dữ liệu.';
+    profileDiscordLoginBtn.textContent = 'Liên kết / Đăng nhập Discord';
+    if(openProfileBtn){
+      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${name})`;
+    }
+    return;
+  }
+
   if(session && session.method === 'Discord' && discordProfile){
     const resolvedAvatar = discordProfile.avatarUrl || buildDiscordAvatarUrl(discordProfile.id, discordProfile.avatar) || DEFAULT_AVATAR;
     discordAvatarImg.src = `${resolvedAvatar}${resolvedAvatar.includes('?') ? '&' : '?'}t=${Date.now()}`;
@@ -2825,30 +2598,11 @@ function renderDiscordProfileModal(){
     return;
   }
 
-  // Trường hợp 2: Đăng nhập bằng tài khoản July (cho phép đổi avatar tùy ý)
-  if(session && session.method === 'Tài khoản'){
-    const users = getSavedUsers();
-    const userData = users[session.username] || {};
-    const customAvatar = userData.avatar;
-
-    discordAvatarImg.src = customAvatar || getDefaultJulyAvatar(session.username);
-    julyAvatarActions.hidden = false;
-    discordProfileName.textContent = session.username;
-    discordProfileTag.textContent = `@${session.username} · July`;
-    discordProfileStatus.textContent = 'Tài khoản tạo bằng July · .';
-    profileDiscordLoginBtn.textContent = 'Liên kết / Đăng nhập Discord';
-    if(openProfileBtn){
-      openProfileBtn.querySelector('span').textContent = `Hồ sơ (${userData.displayName || session.username})`;
-    }
-    return;
-  }
-
-  // Trường hợp 3: Chưa đăng nhập
   discordAvatarImg.src = DEFAULT_AVATAR;
   julyAvatarActions.hidden = true;
   discordProfileName.textContent = 'Chưa đăng nhập';
   discordProfileTag.textContent = '@chua_dang_nhap';
-  discordProfileStatus.textContent = 'Đăng nhập bằng tài khoản July hoặc Discord để xem hồ sơ.';
+  discordProfileStatus.textContent = 'Đăng nhập bằng tài khoản để lưu & đồng bộ dữ liệu trên mọi thiết bị.';
   profileDiscordLoginBtn.textContent = 'Đăng nhập với Discord';
   if(openProfileBtn){
     openProfileBtn.querySelector('span').textContent = 'Hồ sơ';
@@ -2869,28 +2623,28 @@ function closeDiscordProfileModal(){
 function renderSessionUI(){
   ensureProfileButtonVisible();
   const session = getActiveSession();
-  if(session){
+  if(supaUser || session){
+    const labelName = supaUser
+      ? (supaProfile?.display_name || supaUser.user_metadata?.username || (supaUser.email || '').split('@')[0])
+      : session.username;
+    const methodLabel = supaUser ? 'Supabase' : session.method;
     accSessionBox.hidden = false;
-    accSessionText.textContent = `Đã đăng nhập: ${session.username} (${session.method})`;
+    accSessionText.textContent = `Đã đăng nhập: ${labelName} (${methodLabel})`;
     floatingAccountBtn.classList.add('has-user');
-    floatingAccountBtn.title = `Chat với Admin & mọi người · ${session.username}`;
+    floatingAccountBtn.title = `Phòng Chat Chung · ${labelName}`;
   } else {
     accSessionBox.hidden = true;
     accSessionText.textContent = 'Chưa đăng nhập';
     floatingAccountBtn.classList.remove('has-user');
-    floatingAccountBtn.title = 'Chat với Admin & mọi người';
+    floatingAccountBtn.title = 'Phòng Chat Chung';
   }
   renderDiscordProfileModal();
-}
-
-function setActiveSession(username, method){
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ username, method }));
-  renderSessionUI();
+  renderChatUI();
 }
 
 function startDiscordLogin(){
   if(DISCORD_CONFIG.clientId){
-    const authUrl = new URL('https://discord.com/oauth2/authorize');
+    const authUrl = new URL('https://discord.com/oauth');
     authUrl.searchParams.set('client_id', DISCORD_CONFIG.clientId);
     authUrl.searchParams.set('response_type', 'token');
     authUrl.searchParams.set('redirect_uri', DISCORD_CONFIG.redirectUri);
@@ -2898,17 +2652,6 @@ function startDiscordLogin(){
     window.location.href = authUrl.toString();
     return;
   }
-
-  const demoDiscord = {
-    id: '1514250166952132628',
-    username: 'minhhieu_discord',
-    displayName: 'Minh Hiếu',
-    avatar: null,
-    avatarUrl: 'https://cdn.discordapp.com/embed/avatars/1.png'
-  };
-  localStorage.setItem(DISCORD_PROFILE_KEY, JSON.stringify(demoDiscord));
-  setActiveSession(demoDiscord.displayName, 'Discord');
-  openDiscordProfileModal();
 }
 
 function switchAccountTab(tabName){
@@ -2922,8 +2665,8 @@ function switchAccountTab(tabName){
   accRegisterForm.classList.toggle('active', !isLogin);
   accHeading.textContent = isLogin ? 'Đăng nhập' : 'Tạo tài khoản';
   accSub.textContent = isLogin
-    ? 'Nhập tài khoản và mật khẩu đã tạo hoặc đăng nhập bằng Discord.'
-    : 'Đặt tên tài khoản và mật khẩu, sau đó chuyển qua Đăng nhập.';
+    ? 'Đăng nhập tài khoản để đồng bộ dữ liệu trên mọi thiết bị, hoặc dùng Discord.'
+    : 'Tạo tài khoản trên Supabase để đăng nhập lại ở bất kỳ máy nào.';
   accLoginMsg.textContent = '';
   accRegisterMsg.textContent = '';
   accLoginMsg.classList.remove('error');
@@ -2970,110 +2713,171 @@ discordProfileModal.addEventListener('click', e => {
   if(e.target === discordProfileModal) closeDiscordProfileModal();
 });
 
-// Xử lý đổi / xóa avatar cho tài khoản July
-changeAvatarBtn.addEventListener('click', () => {
-  julyAvatarInput.click();
-});
+changeAvatarBtn.addEventListener('click', () => julyAvatarInput.click());
 
-julyAvatarInput.addEventListener('change', e => {
+julyAvatarInput.addEventListener('change', async e => {
   const file = e.target.files && e.target.files[0];
+  julyAvatarInput.value = '';
   if(!file) return;
   if(!file.type.startsWith('image/')){
     discordProfileStatus.textContent = 'Vui lòng chọn đúng định dạng ảnh.';
     return;
   }
-  const session = getActiveSession();
-  if(!session || session.method !== 'Tài khoản') return;
-
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const dataUrl = ev.target.result;
-    const users = getSavedUsers();
-    if(!users[session.username]) users[session.username] = {};
-    users[session.username].avatar = dataUrl;
-    setSavedUsers(users);
-    renderDiscordProfileModal();
-    renderChatUI();
-    discordProfileStatus.textContent = 'Đã cập nhật avatar mới!';
-  };
-  reader.readAsDataURL(file);
-  julyAvatarInput.value = '';
+  if(!supaUser || !sb){
+    discordProfileStatus.textContent = 'Vui lòng đăng nhập tài khoản để đổi avatar trên Supabase.';
+    return;
+  }
+  discordProfileStatus.textContent = 'Đang tải avatar lên...';
+  const filePath = `${supaUser.id}/avatar.webp`;
+  const { error: upErr } = await sb.storage
+    .from('user-assets')
+    .upload(filePath, file, { upsert: true, contentType: file.type || 'image/webp' });
+  if(upErr){
+    discordProfileStatus.textContent = 'Lỗi tải ảnh: ' + upErr.message;
+    return;
+  }
+  const handle = supaUser.user_metadata?.username || (supaUser.email || '').split('@')[0] || 'member';
+  const displayName = supaProfile?.display_name || handle;
+  await sb.from('user_profiles').upsert({
+    user_id: supaUser.id,
+    display_name: displayName,
+    avatar_url: filePath,
+    banner_url: supaProfile?.banner_url || '',
+    updated_at: new Date().toISOString()
+  });
+  await syncSupabaseAccountState();
+  renderSessionUI();
+  discordProfileStatus.textContent = 'Đã cập nhật avatar riêng cho tài khoản!';
 });
 
-resetAvatarBtn.addEventListener('click', () => {
-  const session = getActiveSession();
-  if(!session || session.method !== 'Tài khoản') return;
-  const users = getSavedUsers();
-  if(users[session.username]){
-    delete users[session.username].avatar;
-    setSavedUsers(users);
-  }
-  renderDiscordProfileModal();
-  renderChatUI();
-  discordProfileStatus.textContent = 'Đã đặt lại avatar mặc định.';
+resetAvatarBtn.addEventListener('click', async () => {
+  if(!supaUser || !sb) return;
+  const handle = supaUser.user_metadata?.username || (supaUser.email || '').split('@')[0] || 'member';
+  const displayName = supaProfile?.display_name || handle;
+  await sb.from('user_profiles').upsert({
+    user_id: supaUser.id,
+    display_name: displayName,
+    avatar_url: '',
+    banner_url: supaProfile?.banner_url || '',
+    updated_at: new Date().toISOString()
+  });
+  await syncSupabaseAccountState();
+  renderSessionUI();
+  discordProfileStatus.textContent = 'Đã xóa avatar tùy chỉnh.';
 });
 
 accTabs.forEach(tab => {
   tab.addEventListener('click', () => switchAccountTab(tab.dataset.accTab));
 });
 
-document.getElementById('accCreateBtn').addEventListener('click', () => {
+document.getElementById('accCreateBtn').addEventListener('click', async () => {
   const userInput = document.getElementById('accRegUser');
+  const emailInput = document.getElementById('accRegEmail');
   const passInput = document.getElementById('accRegPass');
   const username = userInput.value.trim();
+  const customEmail = emailInput.value.trim();
   const password = passInput.value;
 
   accRegisterMsg.classList.remove('error');
-  if(!username){
+  if(!username && !customEmail){
     accRegisterMsg.classList.add('error');
-    accRegisterMsg.textContent = 'Vui lòng nhập tên tài khoản.';
+    accRegisterMsg.textContent = 'Vui lòng nhập tên tài khoản hoặc email.';
     return;
   }
-  if(password.length < 4){
+  if(password.length < 6){
     accRegisterMsg.classList.add('error');
-    accRegisterMsg.textContent = 'Mật khẩu cần ít nhất 4 ký tự.';
+    accRegisterMsg.textContent = 'Mật khẩu cần ít nhất 6 ký tự (yêu cầu của Supabase).';
+    return;
+  }
+  if(!sb){
+    accRegisterMsg.classList.add('error');
+    accRegisterMsg.textContent = 'Chưa khởi tạo được Supabase.';
+    return;
+  }
+
+  const handle = username || customEmail.split('@')[0];
+  const email = toAuthEmail(customEmail || handle);
+
+  accRegisterMsg.textContent = 'Đang tạo tài khoản trên Supabase...';
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { username: handle, display_name: handle }
+    }
+  });
+
+  if(error){
+    accRegisterMsg.classList.add('error');
+    accRegisterMsg.textContent = error.message;
     return;
   }
 
   const users = getSavedUsers();
-  if(users[username]){
-    accRegisterMsg.classList.add('error');
-    accRegisterMsg.textContent = `Tài khoản "${username}" đã tồn tại.`;
-    return;
+  users[handle] = { email };
+  setSavedUsers(users);
+
+  userInput.value = '';
+  emailInput.value = '';
+  passInput.value = '';
+
+  if(data.user){
+    await sb.from('user_profiles').upsert({
+      user_id: data.user.id,
+      display_name: handle,
+      avatar_url: '',
+      banner_url: '',
+      updated_at: new Date().toISOString()
+    });
   }
 
-  users[username] = { password };
-  setSavedUsers(users);
-  userInput.value = '';
-  passInput.value = '';
-  document.getElementById('accLoginUser').value = username;
-  document.getElementById('accLoginPass').value = '';
-  switchAccountTab('login');
-  accLoginMsg.textContent = `Đã tạo tài khoản "${username}". Bây giờ hãy nhập mật khẩu để đăng nhập.`;
+  if(data.session){
+    await syncSupabaseAccountState();
+    renderSessionUI();
+    accRegisterMsg.textContent = `Đã tạo và đăng nhập tài khoản "${handle}".`;
+  } else {
+    document.getElementById('accLoginUser').value = customEmail || handle;
+    switchAccountTab('login');
+    accLoginMsg.textContent = `Đã tạo tài khoản (${email}). Hãy đăng nhập (nếu Supabase bật xác nhận email, hãy kiểm tra hộp thư trước).`;
+  }
 });
 
-accLoginForm.addEventListener('submit', e => {
+accLoginForm.addEventListener('submit', async e => {
   e.preventDefault();
-  const username = document.getElementById('accLoginUser').value.trim();
+  const loginVal = document.getElementById('accLoginUser').value.trim();
   const password = document.getElementById('accLoginPass').value;
-  const users = getSavedUsers();
 
   accLoginMsg.classList.remove('error');
-  if(!username || !password){
+  if(!loginVal || !password){
     accLoginMsg.classList.add('error');
-    accLoginMsg.textContent = 'Vui lòng nhập đầy đủ tên tài khoản và mật khẩu.';
+    accLoginMsg.textContent = 'Vui lòng nhập đầy đủ thông tin và mật khẩu.';
+    return;
+  }
+  if(!sb){
+    accLoginMsg.classList.add('error');
+    accLoginMsg.textContent = 'Chưa khởi tạo được Supabase.';
     return;
   }
 
-  if(!users[username] || users[username].password !== password){
+  const users = getSavedUsers();
+  const mappedEmail = users[loginVal]?.email || toAuthEmail(loginVal);
+
+  accLoginMsg.textContent = 'Đang đăng nhập...';
+  const { error } = await sb.auth.signInWithPassword({
+    email: mappedEmail,
+    password
+  });
+
+  if(error){
     accLoginMsg.classList.add('error');
-    accLoginMsg.textContent = 'Sai tên tài khoản hoặc mật khẩu.';
+    accLoginMsg.textContent = 'Đăng nhập thất bại: ' + error.message;
     return;
   }
 
   localStorage.removeItem(DISCORD_PROFILE_KEY);
-  setActiveSession(username, 'Tài khoản');
-  accLoginMsg.textContent = `Đăng nhập thành công bằng tài khoản "${username}".`;
+  await syncSupabaseAccountState();
+  renderSessionUI();
+  accLoginMsg.textContent = 'Đăng nhập thành công! Dữ liệu tài khoản đã được tải.';
   openDiscordProfileModal();
 });
 
@@ -3081,7 +2885,11 @@ document.querySelectorAll('[data-discord-login]').forEach(btn => {
   btn.addEventListener('click', startDiscordLogin);
 });
 
-accLogoutBtn.addEventListener('click', () => {
+accLogoutBtn.addEventListener('click', async () => {
+  if(sb) await sb.auth.signOut();
+  supaUser = null;
+  supaProfile = null;
+  supaAvatarUrl = '';
   localStorage.removeItem(SESSION_KEY);
   localStorage.removeItem(DISCORD_PROFILE_KEY);
   renderSessionUI();
@@ -3110,7 +2918,7 @@ if(window.location.hash && window.location.hash.includes('access_token=')){
           bannerUrl: profile.banner ? `https://cdn.discordapp.com/banners/${profile.id}/${profile.banner}.${profile.banner.startsWith('a_') ? 'gif' : 'png'}?size=1024` : '',
           accentColor: profile.accent_color
         }));
-        setActiveSession(displayName, 'Discord');
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ username: displayName, method: 'Discord' }));
         if(window.location.protocol.startsWith('http')){
           history.replaceState(null, '', window.location.pathname + window.location.search);
         }
@@ -3124,8 +2932,7 @@ if(window.location.hash && window.location.hash.includes('access_token=')){
   }
 }
 
-// --- HỆ THỐNG CHAT CHUNG (Admin & Người dùng) ---
-const CHAT_MESSAGES_KEY = 'mh_community_chat_v1';
+// --- PHÒNG CHAT CHUNG (Lưu trên Supabase bảng messages để ai vào cũng thấy) ---
 const ADMIN_NAMES = ['minhhieu', 'admin', 'minh hiếu'];
 
 const chatWidget = document.getElementById('chatWidget');
@@ -3136,42 +2943,33 @@ const chatInput = document.getElementById('chatInput');
 const chatLoginNotice = document.getElementById('chatLoginNotice');
 const chatGoLoginBtn = document.getElementById('chatGoLoginBtn');
 
-function getChatMessages(){
-  try {
-    return JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY) || '[]');
-  } catch {
-    return [];
-  }
-}
-
-function saveChatMessages(msgs){
-  localStorage.setItem(CHAT_MESSAGES_KEY, JSON.stringify(msgs));
-}
+let publicMessages = [];
 
 function getCurrentChatUser(){
-  const session = getActiveSession();
-  if(!session) return null;
-
-  if(session.method === 'Discord'){
-    const dp = getDiscordProfile();
+  if(supaUser){
+    const handle = supaUser.user_metadata?.username || (supaUser.email || '').split('@')[0] || 'member';
+    const name = supaProfile?.display_name || handle;
     return {
-      username: dp?.displayName || dp?.username || session.username,
-      avatar: dp?.avatarUrl || (dp ? buildDiscordAvatarUrl(dp.id, dp.avatar) : DEFAULT_AVATAR),
-      method: 'Discord'
+      id: supaUser.id,
+      username: name,
+      avatar: supaAvatarUrl || getDefaultJulyAvatar(name)
     };
   }
-
-  const users = getSavedUsers();
-  const userData = users[session.username] || {};
-  return {
-    username: session.username,
-    avatar: userData.avatar || getDefaultJulyAvatar(session.username),
-    method: 'July'
-  };
+  const session = getActiveSession();
+  if(session && session.method === 'Discord'){
+    const dp = getDiscordProfile();
+    return {
+      id: null,
+      username: dp?.displayName || dp?.username || session.username,
+      avatar: dp?.avatarUrl || (dp ? buildDiscordAvatarUrl(dp.id, dp.avatar) : DEFAULT_AVATAR)
+    };
+  }
+  return null;
 }
 
 function formatChatTime(ts){
   const d = new Date(ts);
+  if(Number.isNaN(d.getTime())) return '';
   return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 }
 
@@ -3181,9 +2979,22 @@ function escapeHtml(text){
   return div.innerHTML;
 }
 
+async function fetchPublicMessages(){
+  if(!sb) return;
+  const { data, error } = await sb
+    .from('messages')
+    .select('id, user_id, sender_name, sender_avatar, content, created_at')
+    .order('created_at', { ascending: true })
+    .limit(100);
+  if(!error && Array.isArray(data)){
+    publicMessages = data;
+    renderChatUI();
+  }
+}
+
 function renderChatUI(){
   const currentUser = getCurrentChatUser();
-  if(currentUser){
+  if(currentUser && supaUser){
     chatForm.hidden = false;
     chatLoginNotice.hidden = true;
   } else {
@@ -3191,27 +3002,27 @@ function renderChatUI(){
     chatLoginNotice.hidden = false;
   }
 
-  const msgs = getChatMessages();
-  if(!msgs.length){
-    chatMessagesEl.innerHTML = '<div class="chat-empty">Chưa có tin nhắn nào.<br>Hãy gửi lời chào đến Admin và mọi người nhé!</div>';
+  if(!publicMessages.length){
+    chatMessagesEl.innerHTML = '<div class="chat-empty">Chưa có tin nhắn chung nào.<br>Đăng nhập và gửi tin nhắn đầu tiên nhé!</div>';
     return;
   }
 
-  chatMessagesEl.innerHTML = msgs.map(msg => {
-    const isMine = currentUser && msg.username === currentUser.username;
-    const isAdmin = ADMIN_NAMES.includes((msg.username || '').trim().toLowerCase());
-    const avatarSrc = msg.avatar || getDefaultJulyAvatar(msg.username);
+  chatMessagesEl.innerHTML = publicMessages.map(msg => {
+    const isMine = Boolean(supaUser && msg.user_id === supaUser.id);
+    const senderName = msg.sender_name || 'Thành viên';
+    const isAdmin = ADMIN_NAMES.includes(senderName.trim().toLowerCase());
+    const avatarSrc = msg.sender_avatar || getDefaultJulyAvatar(senderName);
 
     return `
       <div class="chat-msg ${isMine ? 'mine' : ''}">
-        <img class="chat-msg-avatar" src="${avatarSrc}" alt="${escapeHtml(msg.username)}" onerror="this.src='${DEFAULT_AVATAR}'">
+        <img class="chat-msg-avatar" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(senderName)}" onerror="this.src='${DEFAULT_AVATAR}'">
         <div class="chat-msg-body">
           <div class="chat-msg-meta">
-            <span class="chat-msg-name">${escapeHtml(msg.username)}</span>
+            <span class="chat-msg-name">${escapeHtml(senderName)}</span>
             ${isAdmin ? '<span class="chat-admin-badge">Admin</span>' : ''}
-            <span>${formatChatTime(msg.time)}</span>
+            <span>${formatChatTime(msg.created_at)}</span>
           </div>
-          <div class="chat-msg-bubble">${escapeHtml(msg.text)}</div>
+          <div class="chat-msg-bubble">${escapeHtml(msg.content)}</div>
         </div>
       </div>
     `;
@@ -3224,8 +3035,9 @@ function toggleChatWidget(){
   const isOpen = chatWidget.classList.toggle('open');
   chatWidget.setAttribute('aria-hidden', String(!isOpen));
   if(isOpen){
+    fetchPublicMessages();
     renderChatUI();
-    if(getCurrentChatUser()){
+    if(supaUser){
       setTimeout(() => chatInput.focus(), 100);
     }
   }
@@ -3242,40 +3054,57 @@ chatGoLoginBtn.addEventListener('click', () => {
   showAccountView('login');
 });
 
-chatForm.addEventListener('submit', e => {
+chatForm.addEventListener('submit', async e => {
   e.preventDefault();
   const text = chatInput.value.trim();
   const currentUser = getCurrentChatUser();
-  if(!text || !currentUser) return;
+  if(!text || !currentUser || !supaUser || !sb) return;
 
-  const msgs = getChatMessages();
-  msgs.push({
-    id: Date.now() + Math.random().toString(36).slice(2, 6),
-    username: currentUser.username,
-    avatar: currentUser.avatar,
-    text,
-    time: Date.now()
-  });
+  const { data, error } = await sb
+    .from('messages')
+    .insert({
+      user_id: supaUser.id,
+      sender_name: currentUser.username,
+      sender_avatar: /^https?:\/\//i.test(currentUser.avatar) ? currentUser.avatar : '',
+      content: text
+    })
+    .select('id, user_id, sender_name, sender_avatar, content, created_at')
+    .single();
 
-  if(msgs.length > 100) msgs.splice(0, msgs.length - 100);
-
-  saveChatMessages(msgs);
-  chatInput.value = '';
-  renderChatUI();
-});
-
-window.addEventListener('storage', e => {
-  if(e.key === CHAT_MESSAGES_KEY || e.key === SESSION_KEY){
-    renderChatUI();
+  if(error){
+    alert('Không gửi được tin nhắn: ' + error.message);
+    return;
   }
+
+  chatInput.value = '';
+  if(data && !publicMessages.some(m => m.id === data.id)){
+    publicMessages.push(data);
+  }
+  renderChatUI();
 });
 
-const _origRenderSessionUI = renderSessionUI;
-renderSessionUI = function(){
-  _origRenderSessionUI();
-  renderChatUI();
-};
-renderSessionUI();
+if(sb){
+  sb.channel('public-messages-stream')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+      const row = payload.new;
+      if(row && !publicMessages.some(m => m.id === row.id)){
+        publicMessages.push(row);
+        renderChatUI();
+      }
+    })
+    .subscribe();
+
+  sb.auth.onAuthStateChange(async () => {
+    await syncSupabaseAccountState();
+    renderSessionUI();
+  });
+}
+
+(async () => {
+  await syncSupabaseAccountState();
+  renderSessionUI();
+  await fetchPublicMessages();
+})();
 
 document.querySelectorAll('a[href^="#"]').forEach(link=>{
  link.addEventListener('click',e=>{
@@ -3352,12 +3181,11 @@ const observer=new IntersectionObserver(entries=>{
  }});
 },{threshold:.45});
 sections.forEach(s=>observer.observe(s));
-// --- MENU TẢI ỨNG DỤNG ---
+
 (() => {
   const btn = document.getElementById('appMenuBtn');
   const menu = document.getElementById('appMenu');
   const statusEl = document.getElementById('appStatus');
-  // Đang chạy trong app thì không cần nút tải
   if(window.Capacitor || navigator.userAgent.includes('Electron')){
     btn.hidden = true;
     return;
