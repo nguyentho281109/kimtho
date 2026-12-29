@@ -3,375 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hồ sơ cá nhân · [J] Minh Hiếu</title>
+<title>Hồ sơ cá nhân · [J] July</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
-:root{--bg:#f4f5f7;--panel:#ffffff;--line:#dfe3e8;--white:#111214;--muted:#5b6068;--hero-bg:#09090b;--on-dark:#f6f6f8;--on-dark-muted:#a4a8b2;--ease-smooth:cubic-bezier(0.19,1,0.22,1);--font-display:'Bricolage Grotesque','Be Vietnam Pro',sans-serif;--font-body:'Be Vietnam Pro',sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--white);font-family:var(--font-body);font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
-
-@keyframes fadeUp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes statusPulse{0%,100%{transform:scale(1);opacity:.95;box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{transform:scale(1.25);opacity:.65;box-shadow:0 0 0 6px rgba(255,255,255,0)}}
-
-.shell{max-width:780px;margin:0 auto;padding:22px 18px 72px;position:relative;z-index:1}
-.top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.brand-tab{height:40px;padding:0 18px 0 15px;background:var(--hero-bg);color:var(--on-dark);display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:15.5px;font-weight:700;letter-spacing:-0.025em;border-radius:999px;box-shadow:0 6px 18px rgba(10,10,12,.12)}
-.brand-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.75);animation:statusPulse 2.8s var(--ease-smooth) infinite}
-
-.nav-pills{display:inline-flex;align-items:center;gap:4px;padding:5px;background:var(--hero-bg);border:1px solid #23262d;border-radius:999px;box-shadow:0 8px 24px rgba(10,10,12,.16)}
-.nav-pills a,.nav-pills button{font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:999px;border:0;background:transparent;color:#c7cbd3;cursor:pointer;white-space:nowrap;transition:background-color .3s var(--ease-smooth),color .3s var(--ease-smooth)}
-.nav-pills a:hover,.nav-pills button:hover{background:rgba(255,255,255,.08);color:#fff}
-.nav-pills a.active{background:#f4f3ef;color:#111214;font-weight:600}
-
-.profile-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.07);animation:fadeUp .85s var(--ease-smooth) both}
-.profile-banner{height:175px;background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(255,255,255,.14),transparent 70%),var(--hero-bg);background-size:cover;background-position:center;position:relative}
-.banner-actions{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
-
-.profile-body{padding:0 26px 28px}
-.avatar-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:-54px;margin-bottom:16px}
-.avatar-wrap{width:108px;height:108px;border-radius:999px;padding:4px;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.15)}
-.avatar-wrap img{width:100%;height:100%;border-radius:999px;object-fit:cover;display:block;background:#15171c}
-
-.btn{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#111214;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .3s var(--ease-smooth),background-color .25s var(--ease-smooth),border-color .25s var(--ease-smooth)}
-.btn:hover{background:#f1f3f6;border-color:#c6ccd4;transform:translate3d(0,-1px,0)}
-.btn:active{transform:scale(.97)}
-.btn-dark{background:#111215;color:#f6f6f8;border-color:#262930}
-.btn-dark:hover{background:#1e2027}
-.btn-ghost{background:rgba(9,9,11,.72);color:#fff;border-color:rgba(255,255,255,.22);backdrop-filter:blur(6px)}
-.btn-ghost:hover{background:rgba(9,9,11,.88)}
-.btn-danger{color:#dc2626;border-color:rgba(220,38,38,.25)}
-.btn-danger:hover{background:rgba(220,38,38,.06)}
-
-.identity-box h1{margin:0;font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-0.025em}
-.identity-sub{margin:4px 0 0;font-size:13px;color:var(--muted)}
-
-.edit-form{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:14px;max-width:440px}
-.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
-.field input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#f8f9fb;font-size:13.5px;outline:none;transition:border-color .25s var(--ease-smooth),background-color .25s var(--ease-smooth)}
-.field input:focus{border-color:#111214;background:#fff}
-
-.info-note{margin-top:18px;padding:12px 14px;border-radius:14px;background:#f8f9fa;border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
-.toast{position:fixed;right:20px;bottom:20px;background:#111214;color:#f6f6f8;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 12px 28px rgba(0,0,0,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s var(--ease-smooth),transform .3s var(--ease-smooth);z-index:60}
-.toast.show{opacity:1;transform:translateY(0)}
-input[type="file"]{display:none}
-
-@media(max-width:600px){
-  .nav-pills{width:100%;justify-content:space-between;overflow-x:auto}
-  .nav-pills a,.nav-pills button{padding:6px 10px;font-size:11.5px}
-  .profile-body{padding:0 18px 22px}
-}
-</style>
-</head>
-<body>
-<div class="shell">
-  <div class="top-bar">
-    <a class="brand-tab" href="index.html"><span class="brand-dot"></span>[J] Minh Hiếu</a>
-    <nav class="nav-pills" aria-label="Điều hướng">
-      <a href="index.html">Trang chủ</a>
-      <a class="active" href="profile.html">Hồ sơ</a>
-      <a href="dashboard.html">Bảng điều khiển</a>
-      <button type="button" id="profileAuthBtn">Đăng nhập</button>
-    </nav>
-  </div>
-
-  <main class="profile-card">
-    <div class="profile-banner" id="profileBanner">
-      <div class="banner-actions">
-        <button class="btn btn-ghost" type="button" id="changeBannerBtn">Đổi ảnh bìa</button>
-        <button class="btn btn-ghost" type="button" id="removeBannerBtn">Xóa ảnh bìa</button>
-      </div>
-    </div>
-
-    <div class="profile-body">
-      <div class="avatar-row">
-        <div class="avatar-wrap">
-          <img id="profileAvatarImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Ảnh đại diện">
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-dark" type="button" id="changeAvatarBtn">Đổi ảnh đại diện</button>
-          <button class="btn btn-danger" type="button" id="removeAvatarBtn">Xóa ảnh</button>
-        </div>
-      </div>
-
-      <div class="identity-box">
-        <h1 id="profileDisplayName">Chưa đăng nhập</h1>
-        <p class="identity-sub" id="profileSubText">Vui lòng đăng nhập để xem và chỉnh sửa hồ sơ</p>
-      </div>
-
-      <form class="edit-form" id="profileEditForm">
-        <div class="field">
-          <label for="displayNameInput">Tên hiển thị</label>
-          <input id="displayNameInput" type="text" maxlength="40" placeholder="Nhập tên hiển thị mới">
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-dark" type="submit">Lưu thay đổi</button>
-          <a class="btn" href="dashboard.html">Mở Bảng điều khiển</a>
-        </div>
-      </form>
-
-      <div class="info-note" id="profileHintNote">
-        Hồ sơ, ảnh đại diện và ảnh bìa được lưu riêng theo tài khoản trên Supabase để đồng bộ trên mọi thiết bị.
-      </div>
-    </div>
-  </main>
-</div>
-
-<input type="file" id="avatarFileInput" accept="image/*">
-<input type="file" id="bannerFileInput" accept="image/*">
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
+@view-transition{navigation:auto}
+:root{color-scheme:dark;--ease:cubic-bezier(.19,1,.22,1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:#f6f6f8;font:14px/1.6 'Be Vietnam Pro',system-ui,sans-serif;background:radial-gradient(40% 35% at 20% 15%,#ffffff24,transparent),radial-gradient(40% 45% at 85% 70%,#ffffff14,transparent),linear-gradient(155deg,#171719,#27272b 32%,#0b0b0d 62%,#030303) fixed}
+header{display:flex;gap:6px;width:max-content;max-width:calc(100vw - 16px);margin:0 auto;padding:10px 12px 10px 22px;background:#0a0a0c;border:1px solid #23262d;border-radius:0 0 26px 26px;align-items:center;animation:drop 1s var(--ease)}
+header b{font:800 19px 'Bricolage Grotesque',sans-serif;margin-right:14px}
+header a{color:#d6d6dc;text-decoration:none;padding:6px 12px;border-radius:99px;font-size:13px}header a:hover{background:#27292f}
+main{max-width:920px;margin:36px auto;padding:0 16px}
+.glass{background:#111114d9;border:1px solid #2c2c33;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px #0009;animation:rise .9s var(--ease) both}
+#banner{height:clamp(150px,30vw,260px);background:linear-gradient(120deg,#fff,#77777e 30%,#202024 65%,#8b8b92) center/cover}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;padding:0 28px;margin-top:-64px}
+#avatar{width:136px;height:136px;border-radius:50%;border:7px solid #111114;object-fit:cover;background:#222;transition:scale .6s var(--ease)}#avatar:hover{scale:1.05}
+h1{margin:0;font:800 clamp(30px,5vw,46px)/1.15 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
+.muted{color:#a4a8b2}
+.body{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;padding:22px 28px 28px}
+.box{background:#18181c;border:1px solid #2c2c33;border-radius:20px;padding:18px;animation:rise .9s .12s var(--ease) both}
+label{display:block;color:#a4a8b2;font-size:12px}
+input[type=text]{width:100%;margin:6px 0 12px;padding:12px 14px;border-radius:14px;border:1px solid #32323a;background:#0c0c0e;color:#fff;font:inherit;transition:box-shadow .5s var(--ease)}
+input:focus{outline:0;border-color:#fff;box-shadow:0 0 0 4px #ffffff1f}
+button,.btn{display:inline-block;margin:4px 4px 0 0;padding:9px 16px;border:0;border-radius:99px;background:#2a2a31;color:#fff;font:600 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;text-decoration:none;transition:translate .4s var(--ease),scale .4s var(--ease)}
+button:hover,.btn:hover{translate:0 -2px}button:active{scale:.95}
+.pri{background:#fff;color:#000}
+.id{font:600 15px ui-monospace,monospace;overflow-wrap:anywhere}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(8px)}}@keyframes drop{from{transform:translateY(-100%);opacity:0}}
+@media(max-width:680px){.body{grid-template-columns:1fr;padding:18px}.head{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><b>july</b><a href="index.html#back">Trang chính</a><a href="dashboard.html">Điều khiển</a></header>
+<main>
+<div class="glass" id="guest" hidden style="padding:32px;text-align:center"><h1>Bạn chưa đăng nhập</h1><p class="muted">Đăng nhập bằng Discord hoặc tài khoản July để xem hồ sơ.</p><a class="btn pri" href="index.html#account">Đăng nhập</a></div>
+<div class="glass" id="me" hidden>
+<div id="banner"></div>
+<div class="head"><img id="avatar" alt="Ảnh đại diện"><div><h1 id="title"></h1><div class="muted" id="tag"></div></div></div>
+<div class="body">
+<div class="box"><div class="muted">ID người dùng</div><div class="id" id="uid"></div><button id="copy">Sao chép ID</button><p class="muted" id="source"></p></div>
+<div class="box"><label for="name">Tên hiển thị</label><input type="text" id="name" maxlength="32">
+<label class="btn">Đổi avatar<input type="file" accept="image/*" id="fa" hidden></label><label class="btn">Đổi ảnh nền<input type="file" accept="image/*" id="fb" hidden></label><br>
+<button class="pri" id="save">Lưu thay đổi</button><button id="reset"></button><div class="muted" id="msg" role="status"></div></div>
+</div></div>
+</main>
 <script>
-(() => {
-  const sb = window.sb;
-  const DEFAULT_AVATAR = 'https://cdn.discordapp.com/embed/avatars/0.png';
-  let currentUser = null;
-  let profile = { display_name: '', avatar_url: '', banner_url: '' };
-  let avatarSignedUrl = '';
-  let bannerSignedUrl = '';
-
-  const toastEl = document.getElementById('toast');
-  let toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
-  }
-
-  function compressFile(file, maxWidth, quality = 0.82) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, maxWidth / img.width);
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          canvas.toBlob(blob => {
-            if (!blob) return reject(new Error('Không xử lý được ảnh'));
-            resolve(blob);
-          }, 'image/webp', quality);
-        };
-        img.onerror = reject;
-        img.src = reader.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  async function resolveStorageUrl(pathOrUrl) {
-    if (!pathOrUrl) return '';
-    if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
-    if (!sb) return '';
-    const { data } = await sb.storage.from('user-assets').createSignedUrl(pathOrUrl, 3600);
-    return data?.signedUrl || '';
-  }
-
-  async function saveProfileToSupabase() {
-    if (!currentUser || !sb) return false;
-    const { error } = await sb.from('user_profiles').upsert({
-      user_id: currentUser.id,
-      display_name: profile.display_name,
-      avatar_url: profile.avatar_url,
-      banner_url: profile.banner_url,
-      updated_at: new Date().toISOString()
-    });
-    if (error) {
-      showToast('Lỗi lưu hồ sơ: ' + error.message);
-      return false;
-    }
-    return true;
-  }
-
-  async function loadProfile() {
-    if (!sb) return;
-    const { data: { user } } = await sb.auth.getUser();
-    currentUser = user || null;
-
-    if (!currentUser) {
-      profile = { display_name: '', avatar_url: '', banner_url: '' };
-      avatarSignedUrl = '';
-      bannerSignedUrl = '';
-      document.getElementById('profileAuthBtn').textContent = 'Đăng nhập';
-      renderProfile();
-      return;
-    }
-
-    document.getElementById('profileAuthBtn').textContent = 'Đăng xuất';
-    const handle = currentUser.user_metadata?.username || (currentUser.email || '').split('@')[0] || 'member';
-    const { data } = await sb
-      .from('user_profiles')
-      .select('display_name, avatar_url, banner_url')
-      .eq('user_id', currentUser.id)
-      .maybeSingle();
-
-    profile = {
-      display_name: data?.display_name || currentUser.user_metadata?.display_name || handle,
-      avatar_url: data?.avatar_url || '',
-      banner_url: data?.banner_url || ''
-    };
-    avatarSignedUrl = await resolveStorageUrl(profile.avatar_url);
-    bannerSignedUrl = await resolveStorageUrl(profile.banner_url);
-    renderProfile();
-  }
-
-  function renderProfile() {
-    const avatarImg = document.getElementById('profileAvatarImg');
-    const bannerEl = document.getElementById('profileBanner');
-    const nameEl = document.getElementById('profileDisplayName');
-    const subEl = document.getElementById('profileSubText');
-    const inputEl = document.getElementById('displayNameInput');
-    const noteEl = document.getElementById('profileHintNote');
-
-    if (!currentUser) {
-      avatarImg.src = DEFAULT_AVATAR;
-      bannerEl.style.backgroundImage = '';
-      nameEl.textContent = 'Chưa đăng nhập';
-      subEl.textContent = 'Vui lòng đăng nhập để xem và chỉnh sửa hồ sơ';
-      inputEl.value = '';
-      noteEl.textContent = 'Bạn chưa đăng nhập. Bấm "Đăng nhập" để vào trang tài khoản trên Supabase.';
-      return;
-    }
-
-    const handle = currentUser.user_metadata?.username || (currentUser.email || '').split('@')[0] || 'member';
-    const name = profile.display_name || handle;
-    nameEl.textContent = name;
-    subEl.textContent = `@${handle} · Tài khoản đồng bộ Supabase`;
-    inputEl.value = name;
-    avatarImg.src = avatarSignedUrl || DEFAULT_AVATAR;
-    bannerEl.style.backgroundImage = bannerSignedUrl ? `url("${bannerSignedUrl}")` : '';
-    noteEl.textContent = 'Tên hiển thị, ảnh đại diện và ảnh bìa đang lưu trên Supabase cho tài khoản này.';
-  }
-
-  document.getElementById('profileAvatarImg').addEventListener('error', function () {
-    this.src = DEFAULT_AVATAR;
-  });
-
-  document.getElementById('profileEditForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!currentUser) {
-      showToast('Vui lòng đăng nhập trước');
-      location.href = 'index.html#account';
-      return;
-    }
-    const newName = document.getElementById('displayNameInput').value.trim();
-    if (!newName) return showToast('Tên hiển thị không được để trống');
-
-    profile.display_name = newName;
-    renderProfile();
-    if (await saveProfileToSupabase()) {
-      showToast('Đã lưu tên hiển thị');
-    }
-  });
-
-  const avatarFileInput = document.getElementById('avatarFileInput');
-  const bannerFileInput = document.getElementById('bannerFileInput');
-
-  document.getElementById('changeAvatarBtn').addEventListener('click', () => {
-    if (!currentUser) return showToast('Vui lòng đăng nhập trước');
-    avatarFileInput.click();
-  });
-
-  document.getElementById('changeBannerBtn').addEventListener('click', () => {
-    if (!currentUser) return showToast('Vui lòng đăng nhập trước');
-    bannerFileInput.click();
-  });
-
-  avatarFileInput.addEventListener('change', async e => {
-    const file = e.target.files && e.target.files[0];
-    avatarFileInput.value = '';
-    if (!file || !currentUser || !sb) return;
-    if (!file.type.startsWith('image/')) return showToast('Vui lòng chọn file ảnh');
-
-    showToast('Đang tải ảnh đại diện...');
-    try {
-      const blob = await compressFile(file, 360, 0.84);
-      const path = `${currentUser.id}/avatar.webp`;
-      const { error } = await sb.storage.from('user-assets').upload(path, blob, {
-        contentType: 'image/webp',
-        upsert: true
-      });
-      if (error) return showToast('Lỗi tải ảnh: ' + error.message);
-      profile.avatar_url = path;
-      avatarSignedUrl = await resolveStorageUrl(path);
-      renderProfile();
-      if (await saveProfileToSupabase()) showToast('Đã cập nhật ảnh đại diện');
-    } catch {
-      showToast('Không đọc được file ảnh');
-    }
-  });
-
-  bannerFileInput.addEventListener('change', async e => {
-    const file = e.target.files && e.target.files[0];
-    bannerFileInput.value = '';
-    if (!file || !currentUser || !sb) return;
-    if (!file.type.startsWith('image/')) return showToast('Vui lòng chọn file ảnh');
-
-    showToast('Đang tải ảnh bìa...');
-    try {
-      const blob = await compressFile(file, 1300, 0.8);
-      const path = `${currentUser.id}/banner.webp`;
-      const { error } = await sb.storage.from('user-assets').upload(path, blob, {
-        contentType: 'image/webp',
-        upsert: true
-      });
-      if (error) return showToast('Lỗi tải ảnh bìa: ' + error.message);
-      profile.banner_url = path;
-      bannerSignedUrl = await resolveStorageUrl(path);
-      renderProfile();
-      if (await saveProfileToSupabase()) showToast('Đã cập nhật ảnh bìa');
-    } catch {
-      showToast('Không đọc được file ảnh');
-    }
-  });
-
-  document.getElementById('removeAvatarBtn').addEventListener('click', async () => {
-    if (!currentUser) return;
-    if (sb && profile.avatar_url && !/^https?:\/\//i.test(profile.avatar_url)) {
-      await sb.storage.from('user-assets').remove([profile.avatar_url]);
-    }
-    profile.avatar_url = '';
-    avatarSignedUrl = '';
-    renderProfile();
-    await saveProfileToSupabase();
-    showToast('Đã xóa ảnh đại diện');
-  });
-
-  document.getElementById('removeBannerBtn').addEventListener('click', async () => {
-    if (!currentUser) return;
-    if (sb && profile.banner_url && !/^https?:\/\//i.test(profile.banner_url)) {
-      await sb.storage.from('user-assets').remove([profile.banner_url]);
-    }
-    profile.banner_url = '';
-    bannerSignedUrl = '';
-    renderProfile();
-    await saveProfileToSupabase();
-    showToast('Đã xóa ảnh bìa');
-  });
-
-  document.getElementById('profileAuthBtn').addEventListener('click', async () => {
-    if (currentUser && sb) {
-      await sb.auth.signOut();
-      showToast('Đã đăng xuất');
-      await loadProfile();
-    } else {
-      location.href = 'index.html#account';
-    }
-  });
-
-  if (sb) {
-    sb.auth.onAuthStateChange(() => { loadProfile(); });
-  }
-  loadProfile();
-})();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const session=read('mh_demo_session_v1',null), dc=read('mh_discord_profile_v1',null), users=read('mh_demo_users_v1',{}), customs=read('mh_discord_custom_v1',{});
+const isDc=session?.method==='Discord'&&dc, isJuly=session?.method==='Tài khoản'&&users[session.username];
+const say=t=>$('msg').textContent=t;
+if(!isDc&&!isJuly){$('guest').hidden=false}else{
+  $('me').hidden=false;
+  const u=isJuly?users[session.username]:null;
+  if(u&&!u.id){u.id=String(Date.now())+String(Math.floor(Math.random()*1e5)).padStart(5,'0');try{localStorage.setItem('mh_demo_users_v1',JSON.stringify(users))}catch(e){}}
+  const login=isDc?dc.username:session.username;
+  const letter=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#2a2a31"/><text x="128" y="168" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="120" font-weight="700">${login.charAt(0).toUpperCase().replace(/[<&]/,'J')}</text></svg>`;
+  const base={name:isDc?(dc.displayName||dc.username):session.username,avatar:isDc?dc.avatarUrl:'data:image/svg+xml,'+encodeURIComponent(letter),banner:isDc?dc.bannerUrl||'':''};
+  // Chỉ lưu những gì người dùng tự đổi, phần còn lại luôn lấy theo mặc định
+  let mine=isDc?{...customs[dc.id]}:{name:u.displayName,avatar:u.avatar,banner:u.banner};
+  const show=()=>{
+    const name=(mine.name||'').trim()||base.name;
+    $('title').textContent=name;
+    $('avatar').src=mine.avatar||base.avatar;
+    const bg=mine.banner||base.banner;
+    $('banner').style.backgroundImage=bg?`url("${bg}")`:'';
+    if(!bg&&isDc&&dc.accentColor!=null)$('banner').style.background='#'+dc.accentColor.toString(16).padStart(6,'0');
+  };
+  const persist=ok=>{
+    try{
+      if(isDc){customs[dc.id]=mine;localStorage.setItem('mh_discord_custom_v1',JSON.stringify(customs))}
+      else{Object.assign(u,{displayName:mine.name,avatar:mine.avatar,banner:mine.banner});localStorage.setItem('mh_demo_users_v1',JSON.stringify(users))}
+      say(ok);
+    }catch(e){say('Bộ nhớ trình duyệt đã đầy. Hãy chọn ảnh nhỏ hơn.')}
+  };
+  $('tag').textContent='@'+login+(isDc?' · Discord':' · July');
+  $('uid').textContent=isDc?dc.id:u.id;
+  $('source').textContent=isDc?'ID lấy từ Discord. Tên và ảnh bạn đổi ở đây chỉ áp dụng trên July.':'Tên đăng nhập không đổi. Bạn có thể đổi tên hiển thị.';
+  $('reset').textContent=isDc?'Lấy lại từ Discord':'Đặt lại mặc định';
+  $('name').value=mine.name||base.name;
+  $('name').oninput=e=>{mine.name=e.target.value;show();say('Chưa lưu.')};
+  const pick=(input,key,w,h)=>input.onchange=async()=>{
+    const f=input.files[0];if(!f)return;
+    try{
+      const img=await createImageBitmap(f),c=Object.assign(document.createElement('canvas'),{width:w,height:h});
+      const s=Math.max(w/img.width,h/img.height);
+      c.getContext('2d').drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s);
+      mine[key]=c.toDataURL('image/webp',.85);show();say('Chưa lưu.');
+    }catch(e){say('Không đọc được ảnh này.')}
+    input.value='';
+  };
+  pick($('fa'),'avatar',256,256);pick($('fb'),'banner',1200,420);
+  $('save').onclick=()=>{
+    // Tên trùng mặc định thì không lưu, để còn tự cập nhật theo Discord
+    mine.name=(mine.name||'').trim();if(!mine.name||mine.name===base.name)delete mine.name;
+    $('name').value=mine.name||base.name;show();persist('Đã lưu.');
+  };
+  $('reset').onclick=()=>{mine={};$('name').value=base.name;show();persist('Đã đặt lại.')};
+  $('copy').onclick=()=>navigator.clipboard?.writeText($('uid').textContent).then(()=>say('Đã sao chép ID.'),()=>say('Không sao chép được.'));
+  show();
+}
+</script></body></html>
