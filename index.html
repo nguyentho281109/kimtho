@@ -2860,4 +2860,423 @@ accLoginForm.addEventListener('submit', async e => {
   }
 
   const users = getSavedUsers();
-  const mappedEmail = users
+  const mappedEmail = users[loginVal]?.email || toAuthEmail(loginVal);
+
+  accLoginMsg.textContent = 'Đang đăng nhập...';
+  const { error } = await sb.auth.signInWithPassword({
+    email: mappedEmail,
+    password
+  });
+
+  if(error){
+    accLoginMsg.classList.add('error');
+    accLoginMsg.textContent = 'Đăng nhập thất bại: ' + error.message;
+    return;
+  }
+
+  localStorage.removeItem(DISCORD_PROFILE_KEY);
+  await syncSupabaseAccountState();
+  renderSessionUI();
+  accLoginMsg.textContent = 'Đăng nhập thành công! Dữ liệu tài khoản đã được tải.';
+  openDiscordProfileModal();
+});
+
+document.querySelectorAll('[data-discord-login]').forEach(btn => {
+  btn.addEventListener('click', startDiscordLogin);
+});
+
+accLogoutBtn.addEventListener('click', async () => {
+  if(sb) await sb.auth.signOut();
+  supaUser = null;
+  supaProfile = null;
+  supaAvatarUrl = '';
+  localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(DISCORD_PROFILE_KEY);
+  renderSessionUI();
+  accLoginMsg.classList.remove('error');
+  accRegisterMsg.classList.remove('error');
+  accLoginMsg.textContent = 'Đã đăng xuất.';
+});
+
+if(window.location.hash && window.location.hash.includes('access_token=')){
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const token = params.get('access_token');
+  if(token){
+    fetch('https://discord.com/api/users/@me', {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(new Error('Không lấy được thông tin Discord')))
+      .then(profile => {
+        const displayName = profile.global_name || profile.username || 'Discord User';
+        const avatarUrl = buildDiscordAvatarUrl(profile.id, profile.avatar);
+        localStorage.setItem(DISCORD_PROFILE_KEY, JSON.stringify({
+          id: profile.id,
+          username: profile.username,
+          displayName,
+          avatar: profile.avatar,
+          avatarUrl,
+          bannerUrl: profile.banner ? `https://cdn.discordapp.com/banners/${profile.id}/${profile.banner}.${profile.banner.startsWith('a_') ? 'gif' : 'png'}?size=1024` : '',
+          accentColor: profile.accent_color
+        }));
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ username: displayName, method: 'Discord' }));
+        if(window.location.protocol.startsWith('http')){
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        location.href = 'profile.html';
+      })
+      .catch(() => {
+        showAccountView('login');
+        accLoginMsg.classList.add('error');
+        accLoginMsg.textContent = 'Không tải được hồ sơ Discord. Hãy kiểm tra lại Redirect URI và Client ID.';
+      });
+  }
+}
+
+// --- PHÒNG CHAT CHUNG (Lưu trên Supabase bảng messages để ai vào cũng thấy) ---
+const ADMIN_NAMES = ['minhhieu', 'admin', 'minh hiếu'];
+
+const chatWidget = document.getElementById('chatWidget');
+const chatCloseBtn = document.getElementById('chatCloseBtn');
+const chatMessagesEl = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatLoginNotice = document.getElementById('chatLoginNotice');
+const chatGoLoginBtn = document.getElementById('chatGoLoginBtn');
+
+let publicMessages = [];
+
+function getCurrentChatUser(){
+  if(supaUser){
+    const handle = supaUser.user_metadata?.username || (supaUser.email || '').split('@')[0] || 'member';
+    const name = supaProfile?.display_name || handle;
+    return {
+      id: supaUser.id,
+      username: name,
+      avatar: supaAvatarUrl || getDefaultJulyAvatar(name)
+    };
+  }
+  const session = getActiveSession();
+  if(session && session.method === 'Discord'){
+    const dp = getDiscordProfile();
+    return {
+      id: null,
+      username: dp?.displayName || dp?.username || session.username,
+      avatar: dp?.avatarUrl || (dp ? buildDiscordAvatarUrl(dp.id, dp.avatar) : DEFAULT_AVATAR)
+    };
+  }
+  return null;
+}
+
+function formatChatTime(ts){
+  const d = new Date(ts);
+  if(Number.isNaN(d.getTime())) return '';
+  return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+}
+
+function escapeHtml(text){
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+async function fetchPublicMessages(){
+  if(!sb) return;
+  const { data, error } = await sb
+    .from('messages')
+    .select('id, user_id, sender_name, sender_avatar, content, created_at')
+    .order('created_at', { ascending: true })
+    .limit(100);
+  if(!error && Array.isArray(data)){
+    publicMessages = data;
+    renderChatUI();
+  }
+}
+
+function renderChatUI(){
+  const currentUser = getCurrentChatUser();
+  if(currentUser){
+    chatForm.hidden = false;
+    chatLoginNotice.hidden = true;
+  } else {
+    chatForm.hidden = true;
+    chatLoginNotice.hidden = false;
+  }
+
+  if(!publicMessages.length){
+    chatMessagesEl.innerHTML = '<div class="chat-empty">Chưa có tin nhắn chung nào.<br>Đăng nhập và gửi tin nhắn đầu tiên nhé!</div>';
+    return;
+  }
+
+  chatMessagesEl.innerHTML = publicMessages.map(msg => {
+    const isMine = Boolean(
+      (supaUser && msg.user_id === supaUser.id) ||
+      (!supaUser && currentUser && !msg.user_id && msg.sender_name === currentUser.username)
+    );
+    const senderName = msg.sender_name || 'Thành viên';
+    const isAdmin = ADMIN_NAMES.includes(senderName.trim().toLowerCase());
+    const avatarSrc = msg.sender_avatar || getDefaultJulyAvatar(senderName);
+
+    return `
+      <div class="chat-msg ${isMine ? 'mine' : ''}">
+        <img class="chat-msg-avatar" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(senderName)}" onerror="this.src='${DEFAULT_AVATAR}'">
+        <div class="chat-msg-body">
+          <div class="chat-msg-meta">
+            <span class="chat-msg-name">${escapeHtml(senderName)}</span>
+            ${isAdmin ? '<span class="chat-admin-badge">Admin</span>' : ''}
+            <span>${formatChatTime(msg.created_at)}</span>
+          </div>
+          <div class="chat-msg-bubble">${escapeHtml(msg.content)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+}
+
+function toggleChatWidget(){
+  const isOpen = chatWidget.classList.toggle('open');
+  chatWidget.setAttribute('aria-hidden', String(!isOpen));
+  if(isOpen){
+    fetchPublicMessages();
+    renderChatUI();
+    if(getCurrentChatUser()){
+      setTimeout(() => chatInput.focus(), 100);
+    }
+  }
+}
+
+floatingAccountBtn.addEventListener('click', toggleChatWidget);
+chatCloseBtn.addEventListener('click', () => {
+  chatWidget.classList.remove('open');
+  chatWidget.setAttribute('aria-hidden', 'true');
+});
+chatGoLoginBtn.addEventListener('click', () => {
+  chatWidget.classList.remove('open');
+  chatWidget.setAttribute('aria-hidden', 'true');
+  showAccountView('login');
+});
+
+chatForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = chatInput.value.trim();
+  const currentUser = getCurrentChatUser();
+  if(!text || !currentUser || !sb) return;
+
+  const { data, error } = await sb
+    .from('messages')
+    .insert({
+      user_id: supaUser ? supaUser.id : null,
+      sender_name: currentUser.username,
+      sender_avatar: /^https?:\/\//i.test(currentUser.avatar) ? currentUser.avatar : '',
+      content: text
+    })
+    .select('id, user_id, sender_name, sender_avatar, content, created_at')
+    .single();
+
+  if(error){
+    alert('Không gửi được tin nhắn: ' + error.message);
+    return;
+  }
+
+  chatInput.value = '';
+  if(data && !publicMessages.some(m => m.id === data.id)){
+    publicMessages.push(data);
+  }
+  renderChatUI();
+});
+
+if(sb){
+  sb.channel('public-messages-stream')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+      const row = payload.new;
+      if(row && !publicMessages.some(m => m.id === row.id)){
+        publicMessages.push(row);
+        renderChatUI();
+      }
+    })
+    .subscribe();
+
+  sb.auth.onAuthStateChange(async () => {
+    await syncSupabaseAccountState();
+    renderSessionUI();
+  });
+}
+
+(async () => {
+  await syncSupabaseAccountState();
+  renderSessionUI();
+  await fetchPublicMessages();
+})();
+
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+ link.addEventListener('click',e=>{
+  const target=document.querySelector(link.getAttribute('href'));
+  if(!target)return;
+  e.preventDefault();
+  if(document.body.classList.contains('account-view')){
+    hideAccountView(link.getAttribute('href'));
+    return;
+  }
+  smoothScrollTo(target);
+ });
+});
+
+let wheelTarget = window.scrollY;
+let wheelFrame = null;
+let wheelCurrent = window.scrollY;
+
+window.addEventListener('wheel', e=>{
+ if(document.body.classList.contains('account-view')) return;
+ if(e.ctrlKey || Math.abs(e.deltaY) < 4) return;
+ const isTrackpad = e.deltaMode === 0 && Math.abs(e.deltaY) < 45;
+ if(isTrackpad) return;
+
+ e.preventDefault();
+ if(scrollFrame){ cancelAnimationFrame(scrollFrame); scrollFrame = null; }
+
+ const delta = e.deltaMode === 1 ? e.deltaY * 42 : e.deltaY;
+ const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+ wheelTarget = Math.max(0, Math.min(maxScroll, (wheelFrame ? wheelTarget : window.scrollY) + delta * 1.1));
+
+ if(!wheelFrame) wheelCurrent = window.scrollY;
+
+ function wheelStep(){
+  wheelCurrent += (wheelTarget - wheelCurrent) * 0.06;
+  if(Math.abs(wheelTarget - wheelCurrent) < 0.25){
+   window.scrollTo(0, wheelTarget);
+   wheelCurrent = wheelTarget;
+   wheelFrame = null;
+   return;
+  }
+  window.scrollTo(0, wheelCurrent);
+  wheelFrame = requestAnimationFrame(wheelStep);
+ }
+ if(!wheelFrame) wheelFrame = requestAnimationFrame(wheelStep);
+},{passive:false});
+
+window.addEventListener('scroll', ()=>{
+ if(!wheelFrame && !scrollFrame){
+  wheelTarget = wheelCurrent = window.scrollY;
+ }
+},{passive:true});
+
+document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{
+ const item=btn.closest('.faq-item');
+ item.classList.toggle('open');
+}));
+
+const revealObserver = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('in-view');
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+const sections=['home','work','services','faq','contact'].map(id=>document.getElementById(id));
+const navLinks=[...document.querySelectorAll('.top-nav a.nav-item[href^="#"]')];
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting && !document.body.classList.contains('account-view')){
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+ }});
+},{threshold:.45});
+sections.forEach(s=>observer.observe(s));
+
+(() => {
+  const btn = document.getElementById('appMenuBtn');
+  const menu = document.getElementById('appMenu');
+  const statusEl = document.getElementById('appStatus');
+  if(window.Capacitor || navigator.userAgent.includes('Electron')){
+    btn.hidden = true;
+    return;
+  }
+  const options = menu.querySelectorAll('.app-os');
+  function setStatus(msg, isError = false){
+    if(!statusEl) return;
+    if(!msg){
+      statusEl.hidden = true;
+      statusEl.textContent = '';
+      statusEl.classList.remove('error');
+      return;
+    }
+    statusEl.hidden = false;
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('error', isError);
+  }
+  const setOpen = open => {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if(!open){
+      options.forEach(o => choose(o, false));
+      setStatus('');
+    }
+  };
+  function choose(option, show){
+    option.setAttribute('aria-expanded', String(show));
+    document.getElementById(option.getAttribute('aria-controls')).hidden = !show;
+  }
+  btn.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  options.forEach(option => option.addEventListener('click', () => {
+    options.forEach(o => choose(o, o === option));
+    setStatus('');
+  }));
+  document.addEventListener('click', e => {
+    if(!menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') setOpen(false); });
+
+  const downloads = [
+    { id: 'dlWin', filename: 'July-CaiDat.exe', label: 'Windows Beta' },
+    { id: 'dlApk', filename: 'July.apk', label: 'Android Beta' }
+  ];
+
+  downloads.forEach(({ id, filename, label }) => {
+    const link = document.getElementById(id);
+    if(!link) return;
+
+    link.addEventListener('click', async (e) => {
+      const url = link.href;
+      if(!url) return;
+      e.preventDefault();
+
+      const originalText = link.textContent;
+      link.textContent = 'Đang tải...';
+      link.style.pointerEvents = 'none';
+      setStatus(`Đang tải ${label} (${filename})...`, false);
+
+      try {
+        const res = await fetch(url, { mode: 'cors' });
+        if(!res.ok){
+          throw new Error(res.status === 404 ? 'Không tìm thấy file trên GitHub Release (404).' : `Lỗi tải file (${res.status}).`);
+        }
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const tempA = document.createElement('a');
+        tempA.href = blobUrl;
+        tempA.download = filename;
+        document.body.appendChild(tempA);
+        tempA.click();
+        tempA.remove();
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        setStatus(`Đã tải xong ${filename}. Kiểm tra thư mục Tải xuống.`, false);
+      } catch (err) {
+        const reason = err && err.message ? err.message : 'Không thể tải trực tiếp qua trình duyệt.';
+        setStatus(`${reason} Đang mở link GitHub...`, true);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } finally {
+        link.textContent = originalText;
+        link.style.pointerEvents = '';
+      }
+    });
+  });
+})();
+</script>
+
+<script>if(location.hash === '#account') showAccountView('login');</script>
+</body>
+</html>
