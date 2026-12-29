@@ -1,124 +1,1088 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>July · Điều khiển</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap');
-@view-transition{navigation:auto}
-:root{color-scheme:light;--ease:cubic-bezier(.19,1,.22,1);--line:#dfe3e8;--muted:#5b6068;--display:'Bricolage Grotesque','Be Vietnam Pro',sans-serif}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#f4f5f7;color:#111214;font:14px/1.55 'Be Vietnam Pro',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.065;background-image:radial-gradient(#666 .65px,transparent .65px);background-size:19px 19px}
-aside{position:fixed;top:0;left:50%;translate:-50% 0;z-index:5;width:max-content;max-width:calc(100vw - 12px);display:flex;align-items:center;gap:12px;padding:10px 12px 10px 22px;background:#0a0a0c;color:#f4f3ef;border:1px solid #23262d;border-radius:0 0 26px 26px;box-shadow:0 10px 28px #0006;animation:island 1s var(--ease);transition:top .65s var(--ease),border-radius .65s var(--ease),scale .65s var(--ease)}
-aside.scrolled{top:12px;border-radius:99px;scale:.95}
-aside b{font:800 18px var(--display);letter-spacing:-.04em}
-nav{position:relative;display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
-nav a{position:relative;z-index:1;color:#a4a8b2;text-decoration:none;padding:7px 11px;font-size:13px;font-weight:500;white-space:nowrap;transition:color .4s}
-nav a[aria-current],nav a:hover{color:#fff}
-#pill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:99px;background:#27292f;border:1px solid #3a3d45;transition:left .65s var(--ease),width .65s var(--ease)}
-.back{flex:none;background:#f4f3ef;color:#0a0a0c;text-decoration:none;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px;transition:scale .4s var(--ease)}
-.back:hover{scale:1.05}
-main{position:relative;max-width:1060px;margin:auto;padding:100px clamp(16px,4vw,40px) 60px}
-h1{font:800 clamp(34px,6vw,58px)/1.1 var(--display);letter-spacing:-.04em;margin:0 0 24px}
-.box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px;transition:translate .6s var(--ease),box-shadow .6s var(--ease)}
-.box:hover{translate:0 -3px;box-shadow:0 16px 34px #11121414}
-.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
-.two>.card{position:sticky;top:90px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-label{display:block;color:var(--muted);font-size:12px;margin-bottom:12px}
-input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:#f8f9fa;color:#111214;font:inherit;transition:border-color .3s,box-shadow .5s var(--ease),background .3s}
-input:focus,select:focus,textarea:focus{outline:0;border-color:#26292e;background:#fff;box-shadow:0 0 0 4px #26292e1a}
-label.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#111214}
-.sw input{appearance:none;width:44px;height:24px;border-radius:99px;background:#cfd3da;position:relative;cursor:pointer;flex:none;margin:0;transition:background .4s var(--ease)}
-.sw input::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:translate .55s cubic-bezier(.34,1.56,.64,1)}
-.sw input:checked{background:#111214}.sw input:checked::after{translate:20px 0}
-button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:99px;padding:8px 15px;background:#eceef1;color:#111214;cursor:pointer;margin:4px 4px 0 0;transition:scale .4s var(--ease),translate .4s var(--ease),background .3s}
-button:hover{translate:0 -2px;background:#e2e5ea}button:active{scale:.94}
-button.pri,button.pri:hover{background:#111214;color:#fff}
-.card{background:#1e1f22;color:#f2f2f4;border-radius:20px;padding:18px;overflow-wrap:anywhere;box-shadow:0 20px 40px #11121426}
-.card .note{color:#a4a8b2}
-.row{display:flex;gap:12px;align-items:center}
-.art{position:relative;width:84px;height:84px;flex:none}
-.art .big{width:100%;height:100%;border-radius:12px}
-.art .small{position:absolute;right:-5px;bottom:-5px;width:28px;height:28px;border-radius:50%;border:3px solid #1e1f22}
-img{background:#cfd3da;object-fit:cover}
-.time{color:#3ecf74;font-variant-numeric:tabular-nums}
-.links a{display:block;margin-top:8px;padding:9px;text-align:center;border-radius:10px;background:#35373c;color:#fff;text-decoration:none;font-weight:600}
-.thumb{width:100%;aspect-ratio:1;border-radius:18px;transition:scale .6s var(--ease)}.thumb:hover{scale:1.04}
-.note{color:var(--muted);font-size:12px}
-.ring{position:fixed;width:30px;height:30px;margin:-15px;border-radius:50%;border:1.5px solid #11121488;pointer-events:none;z-index:9}
-section>*{animation:rise .8s var(--ease) both}
-section>:nth-child(2){animation-delay:.08s}section>:nth-child(3){animation-delay:.16s}section>:nth-child(4){animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px)}}
-@keyframes island{from{transform:translateY(-100%) scaleX(.5);opacity:0}}
-@media(max-width:860px){aside{width:calc(100vw - 12px);gap:8px;padding:8px}aside b{display:none}nav{flex:1}.back{font-size:0;padding:7px 11px}.back::after{content:"←";font-size:14px}.two{grid-template-columns:minmax(0,1fr)}.two>.card{position:static;order:-1}}
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::after{animation:none!important;transition:none!important}}
-</style></head>
-<body>
-<aside><b>july</b><nav aria-label="Điều khiển"><span id="pill"></span><a href="#home">Tổng quan</a><a href="#profile">Hồ sơ</a><a href="#community">Cộng đồng</a><a href="#assets">Kho ảnh</a><a href="#voice">Treo Voice</a><a href="#reply">Trả lời tự động</a><a href="#shortcuts">Shortcuts</a></nav><a class="back" href="index.html#back" aria-label="Về trang chính">Trang chính</a></aside>
-<main>
-<p class="note" id="msg" role="status">Bản demo: chưa kết nối máy chủ hay Discord. Thay đổi được tự lưu trên trình duyệt này.</p>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>July · Điều khiển</title>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap'); @view-transition {
+                navigation: auto
+            }
 
-<section id="home"><h1>Tổng quan</h1>
-<div class="box row"><img id="avatar" alt="" width="64" height="64" style="border-radius:50%"><div style="margin-right:auto"><b data-o="name"></b><div class="note">Đã mở <span id="up"></span></div></div></div>
-<div class="box"><label class="sw">Treo Voice<input type="checkbox" data-k="voiceOn"></label><label class="sw">Trả lời tự động<input type="checkbox" data-k="replyOn"></label></div>
-<div class="box"><b>Nhật ký hoạt động</b><div id="log" class="note"></div></div></section>
+            :root {
+                color-scheme: light;
+                --ease: cubic-bezier(.19,1,.22,1);
+                --line: #dfe3e8;
+                --muted: #5b6068;
+                --display: 'Bricolage Grotesque','Be Vietnam Pro',sans-serif
+            }
 
-<section id="profile"><h1>Hồ sơ</h1><div class="two"><div class="box">
-<label>Tên<input data-k="name" maxlength="128"></label><label>Chi tiết<input data-k="details" maxlength="128"></label><label>Trạng thái<input data-k="state" maxlength="128"></label>
-<label>Loại hoạt động<select data-k="type"><option value="Playing">Đang chơi</option><option value="Watching">Đang xem</option><option value="Listening to">Đang nghe</option><option value="Streaming">Đang stream</option></select></label>
-<label>Chữ trên nút 1<input data-k="b1" maxlength="32"></label><label>Link nút 1<input data-k="u1" type="url" placeholder="https://"></label>
-<label>Chữ trên nút 2<input data-k="b2" maxlength="32"></label><label>Link nút 2<input data-k="u2" type="url" placeholder="https://"></label>
-<label class="sw">Hiện đồng hồ<input type="checkbox" data-k="timer"></label><button id="restart">Chạy lại đồng hồ</button>
-<p class="note">Đổi ảnh trong mục Kho ảnh.</p></div>
-<div class="card"><div class="note" id="head"></div><div class="row"><div class="art"><img class="big" alt=""><img class="small" alt=""></div><div><b data-o="name"></b><div data-o="details"></div><div data-o="state"></div><div class="time" id="time"></div></div></div><div class="links"></div></div></div></section>
+            * {
+                box-sizing: border-box
+            }
 
-<section id="community"><h1>Cộng đồng</h1><button class="pri" id="share">Lưu thẻ hiện tại thành mẫu</button><p class="note">Các mẫu dưới đây là ví dụ, chỉ lưu trên máy bạn.</p><div class="grid" id="presets"></div></section>
+            [hidden] {
+                display: none!important
+            }
 
-<section id="assets"><h1>Kho ảnh</h1><div class="box"><label>Tải ảnh lên<input type="file" id="file" accept="image/*" multiple></label></div><div class="grid" id="gallery"></div></section>
+            body {
+                margin: 0;
+                background: #f4f5f7;
+                color: #111214;
+                font: 14px/1.55 'Be Vietnam Pro',system-ui,sans-serif;
+                min-height: 100vh;
+                overflow-x: hidden
+            }
 
-<section id="voice"><h1>Treo Voice</h1><div class="two"><div class="box"><label>Tên kênh<input data-k="channel"></label><label class="sw">Kết nối<input type="checkbox" data-k="voiceOn"></label><label class="sw">Mic<input type="checkbox" data-k="mic"></label><label class="sw">Tai nghe<input type="checkbox" data-k="ear"></label></div>
-<div class="card">🔊 <b data-o="channel"></b><div data-o="name"></div><div class="note" id="vs"></div></div></div></section>
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                opacity: .065;
+                background-image: radial-gradient(#666 .65px,transparent .65px);
+                background-size: 19px 19px
+            }
 
-<section id="reply"><h1>Trả lời tự động</h1><div class="two"><div class="box"><label class="sw">Bật<input type="checkbox" data-k="replyOn"></label><label>Tin nhắn<textarea data-k="reply" rows="5"></textarea></label></div>
-<div class="card"><b data-o="name"></b><div data-o="reply" style="white-space:pre-wrap"></div></div></div></section>
+            aside {
+                position: fixed;
+                top: 0;
+                left: 50%;
+                translate: -50% 0;
+                z-index: 5;
+                width: max-content;
+                max-width: calc(100vw - 12px);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 12px 10px 22px;
+                background: #0a0a0c;
+                color: #f4f3ef;
+                border: 1px solid #23262d;
+                border-radius: 0 0 26px 26px;
+                box-shadow: 0 10px 28px #0006;
+                animation: island 1s var(--ease);
+                transition: top .65s var(--ease),border-radius .65s var(--ease),scale .65s var(--ease)
+            }
 
-<section id="shortcuts"><h1>Shortcuts</h1><div class="box"><label>Tên lệnh<input id="cmd" placeholder=".work"></label><label>Các bước, mỗi dòng một bước<textarea id="steps" rows="4"></textarea></label><button class="pri" id="addCmd">Thêm lệnh</button></div><div class="grid" id="cmds"></div></section>
-</main>
-<script>
-const KEY='july_dash', $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAADU3PAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
-let S={name:'July',details:'Đang làm web',state:'Việt Nam',type:'Playing',b1:'',u1:'',b2:'',u2:'',timer:true,big:'',small:'',channel:'Chill cùng July',voiceOn:false,mic:false,ear:true,replyOn:false,reply:'Mình đang bận, sẽ trả lời bạn sau nhé!',images:[],cmds:[],log:[],
- presets:[{t:'Đang code',name:'July',details:'Sửa lỗi lúc nửa đêm',state:'Đừng làm phiền',type:'Playing'},{t:'Nghe nhạc',name:'Lofi',details:'Thư giãn',state:'Tai nghe đã bật',type:'Listening to'},{t:'Xem phim',name:'Tối cuối tuần',details:'Đang xem phim',state:'Có bắp rang',type:'Watching'}]};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
-let start=Date.now(), voiceStart=Date.now(); const opened=Date.now();
+            aside.scrolled {
+                top: 12px;
+                border-radius: 99px;
+                scale: .95
+            }
 
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('#msg').textContent='Bộ nhớ trình duyệt đã đầy, thay đổi mới chưa được lưu. Hãy xóa bớt ảnh.'}};
-const log=t=>{S.log=[new Date().toLocaleTimeString('vi')+' · '+t,...S.log].slice(0,8)};
-const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
-const btn=(text,fn)=>el('button',{textContent:text,onclick:()=>{fn();save();render()}});
-const clock=from=>{const s=Math.floor((Date.now()-from)/1000);return [s/3600,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':')};
-function tick(){$('#up').textContent=clock(opened);$('#time').textContent=S.timer?clock(start):'';$('#vs').textContent=S.voiceOn?'Đã kết nối (demo) '+clock(voiceStart)+(S.mic?'':' · tắt mic')+(S.ear?'':' · tắt tai nghe'):'Chưa kết nối'}
-function render(){
- $$('[data-k]').forEach(f=>{const v=S[f.dataset.k];if(f.type==='checkbox')f.checked=v;else if(f!==document.activeElement)f.value=v});
- $$('[data-o]').forEach(o=>o.textContent=S[o.dataset.o]);
- $('#head').textContent=S.type;
- $('.big').src=S.big||BLANK;$('.small').src=S.small||BLANK;$('.small').hidden=!S.small;$('#avatar').src=S.big||BLANK;
- $('.links').replaceChildren(...[1,2].filter(i=>S['b'+i]).map(i=>el('a',{textContent:S['b'+i],...(/^https?:\/\//i.test(S['u'+i])?{href:S['u'+i],target:'_blank',rel:'noopener'}:{})})));
- $('#log').replaceChildren(...(S.log.length?S.log:['Chưa có hoạt động.']).map(t=>el('div',{textContent:t})));
- $('#presets').replaceChildren(...S.presets.map(p=>el('div',{className:'box'},el('b',{textContent:p.t}),el('div',{className:'note',textContent:p.details}),btn('Dùng mẫu',()=>{const{t,...card}=p;Object.assign(S,card);start=Date.now();log('Dùng mẫu '+t);location.hash='profile'}))));
- $('#gallery').replaceChildren(...S.images.map((src,i)=>el('div',{},el('img',{src,className:'thumb',alt:'Ảnh '+(i+1)}),btn('Ảnh lớn',()=>{S.big=src;log('Đổi ảnh lớn')}),btn('Ảnh nhỏ',()=>{S.small=src;log('Đổi ảnh nhỏ')}),btn('Xóa',()=>{S.images.splice(i,1);if(S.big===src)S.big='';if(S.small===src)S.small=''}))));
- $('#cmds').replaceChildren(...S.cmds.map((c,i)=>el('div',{className:'box'},el('b',{textContent:c.n}),el('ol',{},...c.s.map(x=>el('li',{textContent:x}))),btn('Xóa',()=>S.cmds.splice(i,1)))));
- tick();
-}
-function route(){const id=$('section'+(location.hash||'#home'))?location.hash.slice(1)||'home':'home';$$('section').forEach(s=>s.hidden=s.id!==id);$$('aside a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));movePill();scrollTo(0,0)}
-document.addEventListener('input',e=>{const f=e.target,k=f.dataset.k;if(!k)return;S[k]=f.type==='checkbox'?f.checked:f.value;if(k==='voiceOn'){voiceStart=Date.now();log(f.checked?'Bật Treo Voice (demo)':'Tắt Treo Voice')}if(k==='replyOn')log(f.checked?'Bật trả lời tự động (demo)':'Tắt trả lời tự động');save();render()});
-$('#restart').onclick=()=>{start=Date.now();tick()};
-$('#share').onclick=()=>{const{name,details,state,type}=S;S.presets.push({t:name||'Mẫu của tôi',name,details,state,type});log('Lưu mẫu mới');save();render()};
-$('#addCmd').onclick=()=>{const n=$('#cmd').value.trim(),s=$('#steps').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!n||!s.length){$('#msg').textContent='Hãy nhập tên lệnh và ít nhất một bước.';return}S.cmds.push({n,s});$('#cmd').value=$('#steps').value='';log('Thêm lệnh '+n);save();render()};
-$('#file').onchange=async e=>{for(const file of e.target.files){try{const img=await createImageBitmap(file),c=el('canvas',{width:256,height:256}),m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);S.images.unshift(c.toDataURL('image/webp',.85));log('Tải lên '+file.name)}catch(err){$('#msg').textContent='Không đọc được ảnh '+file.name}}e.target.value='';save();render()};
-function movePill(){const a=$('nav a[aria-current]'),n=$('nav');if(!a)return;$('#pill').style.cssText=`left:${a.offsetLeft}px;width:${a.offsetWidth}px`;n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
-addEventListener('resize',movePill);document.fonts.ready.then(movePill);
-addEventListener('scroll',()=>$('aside').classList.toggle('scrolled',scrollY>30),{passive:true});
-addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el('span',{className:'ring'});r.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;document.body.append(r);r.animate([{scale:.2,opacity:.8},{scale:2.4,opacity:0}],{duration:700,easing:'cubic-bezier(.19,1,.22,1)'}).onfinish=()=>r.remove()});
-addEventListener('hashchange',route);setInterval(tick,1000);render();route();
-</script>
-</body></html>
+            aside b {
+                font: 800 18px var(--display);
+                letter-spacing: -.04em
+            }
+
+            nav {
+                position: relative;
+                display: flex;
+                gap: 2px;
+                min-width: 0;
+                overflow-x: auto;
+                scrollbar-width: none
+            }
+
+            nav a {
+                position: relative;
+                z-index: 1;
+                color: #a4a8b2;
+                text-decoration: none;
+                padding: 7px 11px;
+                font-size: 13px;
+                font-weight: 500;
+                white-space: nowrap;
+                transition: color .4s
+            }
+
+            nav a[aria-current],nav a:hover {
+                color: #fff
+            }
+
+            #pill {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                border-radius: 99px;
+                background: #27292f;
+                border: 1px solid #3a3d45;
+                transition: left .65s var(--ease),width .65s var(--ease)
+            }
+
+            .back {
+                flex: none;
+                background: #f4f3ef;
+                color: #0a0a0c;
+                text-decoration: none;
+                font-size: 12.5px;
+                font-weight: 700;
+                padding: 7px 14px;
+                border-radius: 99px;
+                transition: scale .4s var(--ease)
+            }
+
+            .back:hover {
+                scale: 1.05
+            }
+
+            main {
+                position: relative;
+                max-width: 1060px;
+                margin: auto;
+                padding: 100px clamp(16px,4vw,40px) 60px
+            }
+
+            h1 {
+                font: 800 clamp(34px,6vw,58px)/1.1 var(--display);
+                letter-spacing: -.04em;
+                margin: 0 0 24px
+            }
+
+            .box {
+                background: #fff;
+                border: 1px solid var(--line);
+                border-radius: 24px;
+                padding: 20px;
+                margin-bottom: 14px;
+                transition: translate .6s var(--ease),box-shadow .6s var(--ease)
+            }
+
+            .box:hover {
+                translate: 0 -3px;
+                box-shadow: 0 16px 34px #11121414
+            }
+
+            .two {
+                display: grid;
+                grid-template-columns: minmax(0,1fr) 340px;
+                gap: 16px;
+                align-items: start
+            }
+
+            .two>.card {
+                position: sticky;
+                top: 90px
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill,minmax(190px,1fr));
+                gap: 12px
+            }
+
+            label {
+                display: block;
+                color: var(--muted);
+                font-size: 12px;
+                margin-bottom: 12px
+            }
+
+            input:not([type=checkbox]),select,textarea {
+                display: block;
+                width: 100%;
+                margin-top: 5px;
+                padding: 11px 13px;
+                border-radius: 14px;
+                border: 1px solid var(--line);
+                background: #f8f9fa;
+                color: #111214;
+                font: inherit;
+                transition: border-color .3s,box-shadow .5s var(--ease),background .3s
+            }
+
+            input:focus,select:focus,textarea:focus {
+                outline: 0;
+                border-color: #26292e;
+                background: #fff;
+                box-shadow: 0 0 0 4px #26292e1a
+            }
+
+            label.sw {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                font-size: 14px;
+                color: #111214
+            }
+
+            .sw input {
+                appearance: none;
+                width: 44px;
+                height: 24px;
+                border-radius: 99px;
+                background: #cfd3da;
+                position: relative;
+                cursor: pointer;
+                flex: none;
+                margin: 0;
+                transition: background .4s var(--ease)
+            }
+
+            .sw input::after {
+                content: "";
+                position: absolute;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: #fff;
+                top: 3px;
+                left: 3px;
+                transition: translate .55s cubic-bezier(.34,1.56,.64,1)
+            }
+
+            .sw input:checked {
+                background: #111214
+            }
+
+            .sw input:checked::after {
+                translate: 20px 0
+            }
+
+            button {
+                font: inherit;
+                font-size: 13px;
+                font-weight: 600;
+                border: 0;
+                border-radius: 99px;
+                padding: 8px 15px;
+                background: #eceef1;
+                color: #111214;
+                cursor: pointer;
+                margin: 4px 4px 0 0;
+                transition: scale .4s var(--ease),translate .4s var(--ease),background .3s
+            }
+
+            button:hover {
+                translate: 0 -2px;
+                background: #e2e5ea
+            }
+
+            button:active {
+                scale: .94
+            }
+
+            button.pri,button.pri:hover {
+                background: #111214;
+                color: #fff
+            }
+
+            .card {
+                background: #1e1f22;
+                color: #f2f2f4;
+                border-radius: 20px;
+                padding: 18px;
+                overflow-wrap: anywhere;
+                box-shadow: 0 20px 40px #11121426
+            }
+
+            .card .note {
+                color: #a4a8b2
+            }
+
+            .row {
+                display: flex;
+                gap: 12px;
+                align-items: center
+            }
+
+            .art {
+                position: relative;
+                width: 84px;
+                height: 84px;
+                flex: none
+            }
+
+            .art .big {
+                width: 100%;
+                height: 100%;
+                border-radius: 12px
+            }
+
+            .art .small {
+                position: absolute;
+                right: -5px;
+                bottom: -5px;
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                border: 3px solid #1e1f22
+            }
+
+            img {
+                background: #cfd3da;
+                object-fit: cover
+            }
+
+            .time {
+                color: #3ecf74;
+                font-variant-numeric: tabular-nums
+            }
+
+            .links a {
+                display: block;
+                margin-top: 8px;
+                padding: 9px;
+                text-align: center;
+                border-radius: 10px;
+                background: #35373c;
+                color: #fff;
+                text-decoration: none;
+                font-weight: 600
+            }
+
+            .thumb {
+                width: 100%;
+                aspect-ratio: 1;
+                border-radius: 18px;
+                transition: scale .6s var(--ease)
+            }
+
+            .thumb:hover {
+                scale: 1.04
+            }
+
+            .note {
+                color: var(--muted);
+                font-size: 12px
+            }
+
+            .ring {
+                position: fixed;
+                width: 30px;
+                height: 30px;
+                margin: -15px;
+                border-radius: 50%;
+                border: 1.5px solid #11121488;
+                pointer-events: none;
+                z-index: 9
+            }
+
+            section>* {
+                animation: rise .8s var(--ease) both
+            }
+
+            section>:nth-child(2) {
+                animation-delay: .08s
+            }
+
+            section>:nth-child(3) {
+                animation-delay: .16s
+            }
+
+            section>:nth-child(4) {
+                animation-delay: .24s
+            }
+
+            @keyframes rise {
+                from {
+                    opacity: 0;
+                    transform: translateY(22px) scale(.985);
+                    filter: blur(6px)
+                }
+            }
+
+            @keyframes island {
+                from {
+                    transform: translateY(-100%) scaleX(.5);
+                    opacity: 0
+                }
+            }
+
+            @media(max-width: 860px) {
+                aside {
+                    width:calc(100vw - 12px);
+                    gap: 8px;
+                    padding: 8px
+                }
+
+                aside b {
+                    display: none
+                }
+
+                nav {
+                    flex: 1
+                }
+
+                .back {
+                    font-size: 0;
+                    padding: 7px 11px
+                }
+
+                .back::after {
+                    content: "←";
+                    font-size: 14px
+                }
+
+                .two {
+                    grid-template-columns: minmax(0,1fr)
+                }
+
+                .two>.card {
+                    position: static;
+                    order: -1
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                @view-transition {
+                    navigation: none
+                }
+
+                *,*::after {
+                    animation: none!important;
+                    transition: none!important
+                }
+            }
+        </style>
+        <style>
+            :root {
+                color-scheme: dark;
+                --line: #2a2a30;
+                --muted: #a4a8b2
+            }
+
+            html {
+                background: #050506
+            }
+
+            body {
+                background: none;
+                color: #f6f6f8
+            }
+
+            html::before {
+                content: "";
+                position: fixed;
+                inset: -20%;
+                z-index: -1;
+                background: radial-gradient(40% 35% at 25% 25%,#ffffff26,transparent 70%),radial-gradient(35% 40% at 80% 65%,#ffffff17,transparent 70%),linear-gradient(155deg,#171719,#27272b 32%,#0b0b0d 62%,#030303);
+                animation: glow 14s ease-in-out infinite alternate
+            }
+
+            @keyframes glow {
+                to {
+                    transform: translate(5%,4%) rotate(3deg)
+                }
+            }
+
+            body::before {
+                opacity: .12
+            }
+
+            .box {
+                background: #121215cc;
+                backdrop-filter: blur(14px)
+            }
+
+            .box:hover {
+                box-shadow: 0 16px 34px #0008;
+                border-color: #4a4a52
+            }
+
+            input:not([type=checkbox]),select,textarea {
+                background: #0c0c0e;
+                color: #fff
+            }
+
+            input:focus,select:focus,textarea:focus {
+                background: #101013;
+                border-color: #fff;
+                box-shadow: 0 0 0 4px #ffffff1f
+            }
+
+            label.sw {
+                color: #f6f6f8
+            }
+
+            .sw input {
+                background: #3a3a41
+            }
+
+            .sw input:checked {
+                background: #fff
+            }
+
+            .sw input:checked::after {
+                background: #000
+            }
+
+            button {
+                background: #25252a;
+                color: #fff
+            }
+
+            button:hover {
+                background: #34343b
+            }
+
+            button.pri,button.pri:hover {
+                background: #fff;
+                color: #000
+            }
+
+            .ring {
+                border-color: #fff9
+            }
+
+            h1 {
+                background: linear-gradient(160deg,#fff 40%,#8b8b91);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent
+            }
+
+            svg.ic {
+                width: 17px;
+                height: 17px;
+                flex: none;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round
+            }
+
+            nav a {
+                display: flex;
+                align-items: center;
+                gap: 7px
+            }
+
+            .q {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 13px 0;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .q:last-child {
+                border: 0
+            }
+
+            .q>div {
+                margin-right: auto
+            }
+
+            .q .sw {
+                margin: 0
+            }
+
+            .q>a {
+                color: var(--muted);
+                text-decoration: none;
+                font-size: 22px;
+                padding: 0 4px
+            }
+
+            @media(max-width: 1100px) {
+                nav a:not([aria-current]) span {
+                    display:none
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <aside>
+            <b>july</b>
+            <nav aria-label="Điều khiển">
+                <span id="pill"></span>
+                <a href="#home">Tổng quan</a>
+                <a href="#profile">Hồ sơ</a>
+                <a href="#community">Cộng đồng</a>
+                <a href="#assets">Kho ảnh</a>
+                <a href="#voice">Treo Voice</a>
+                <a href="#reply">Trả lời tự động</a>
+                <a href="#shortcuts">Shortcuts</a>
+            </nav>
+            <a class="back" href="index.html#back" aria-label="Về trang chính">Trang chính</a>
+        </aside>
+        <main>
+            <p class="note" id="msg" role="status">Bản demo: chưa kết nối máy chủ hay Discord. Thay đổi được tự lưu trên trình duyệt này.</p>
+            <section id="home">
+                <h1>Tổng quan</h1>
+                <div class="box row">
+                    <img id="avatar" alt="" width="64" height="64" style="border-radius:50%">
+                    <div style="margin-right:auto">
+                        <b data-o="name"></b>
+                        <div class="note">
+                            Đã mở <span id="up"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="two">
+                    <div class="box">
+                        <b>Điều khiển nhanh</b>
+                        <div class="q" data-i="voice">
+                            <div>
+                                <b>Treo Voice</b>
+                                <div class="note">Giữ kênh thoại (demo)</div>
+                            </div>
+                            <label class="sw">
+                                <input type="checkbox" data-k="voiceOn" aria-label="Treo Voice">
+                            </label>
+                            <a href="#voice" aria-label="Mở Treo Voice">›</a>
+                        </div>
+                        <div class="q" data-i="profile">
+                            <div>
+                                <b>Rich Presence</b>
+                                <div class="note">Chỉnh thẻ hồ sơ</div>
+                            </div>
+                            <a href="#profile" aria-label="Mở Rich Presence">›</a>
+                        </div>
+                        <div class="q" data-i="reply">
+                            <div>
+                                <b>Trả lời tự động</b>
+                                <div class="note">Tin nhắn khi bạn bận (demo)</div>
+                            </div>
+                            <label class="sw">
+                                <input type="checkbox" data-k="replyOn" aria-label="Trả lời tự động">
+                            </label>
+                            <a href="#reply" aria-label="Mở Trả lời tự động">›</a>
+                        </div>
+                        <div class="q" data-i="shortcuts">
+                            <div>
+                                <b>Shortcuts</b>
+                                <div class="note">Lệnh nhiều bước</div>
+                            </div>
+                            <a href="#shortcuts" aria-label="Mở Shortcuts">›</a>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <b>Nhật ký hoạt động</b>
+                        <div id="log" class="note"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="profile">
+                <h1>Hồ sơ</h1>
+                <div class="two">
+                    <div class="box">
+                        <label>
+                            Tên<input data-k="name" maxlength="128">
+                        </label>
+                        <label>
+                            Chi tiết<input data-k="details" maxlength="128">
+                        </label>
+                        <label>
+                            Trạng thái<input data-k="state" maxlength="128">
+                        </label>
+                        <label>
+                            Loại hoạt động
+                            <select data-k="type">
+                                <option value="Playing">Đang chơi</option>
+                                <option value="Watching">Đang xem</option>
+                                <option value="Listening to">Đang nghe</option>
+                                <option value="Streaming">Đang stream</option>
+                            </select>
+                        </label>
+                        <label>
+                            Chữ trên nút 1<input data-k="b1" maxlength="32">
+                        </label>
+                        <label>
+                            Link nút 1<input data-k="u1" type="url" placeholder="https://">
+                        </label>
+                        <label>
+                            Chữ trên nút 2<input data-k="b2" maxlength="32">
+                        </label>
+                        <label>
+                            Link nút 2<input data-k="u2" type="url" placeholder="https://">
+                        </label>
+                        <label class="sw">
+                            Hiện đồng hồ<input type="checkbox" data-k="timer">
+                        </label>
+                        <button id="restart">Chạy lại đồng hồ</button>
+                        <p class="note">Đổi ảnh trong mục Kho ảnh.</p>
+                    </div>
+                    <div class="card">
+                        <div class="note" id="head"></div>
+                        <div class="row">
+                            <div class="art">
+                                <img class="big" alt="">
+                                <img class="small" alt="">
+                            </div>
+                            <div>
+                                <b data-o="name"></b>
+                                <div data-o="details"></div>
+                                <div data-o="state"></div>
+                                <div class="time" id="time"></div>
+                            </div>
+                        </div>
+                        <div class="links"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="community">
+                <h1>Cộng đồng</h1>
+                <button class="pri" id="share">Lưu thẻ hiện tại thành mẫu</button>
+                <p class="note">Các mẫu dưới đây là ví dụ, chỉ lưu trên máy bạn.</p>
+                <div class="grid" id="presets"></div>
+            </section>
+            <section id="assets">
+                <h1>Kho ảnh</h1>
+                <div class="box">
+                    <label>
+                        Tải ảnh lên<input type="file" id="file" accept="image/*" multiple>
+                    </label>
+                </div>
+                <div class="grid" id="gallery"></div>
+            </section>
+            <section id="voice">
+                <h1>Treo Voice</h1>
+                <div class="two">
+                    <div class="box">
+                        <label>
+                            Tên kênh<input data-k="channel">
+                        </label>
+                        <label class="sw">
+                            Kết nối<input type="checkbox" data-k="voiceOn">
+                        </label>
+                        <label class="sw">
+                            Mic<input type="checkbox" data-k="mic">
+                        </label>
+                        <label class="sw">
+                            Tai nghe<input type="checkbox" data-k="ear">
+                        </label>
+                    </div>
+                    <div class="card">
+                        🔊 <b data-o="channel"></b>
+                        <div data-o="name"></div>
+                        <div class="note" id="vs"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="reply">
+                <h1>Trả lời tự động</h1>
+                <div class="two">
+                    <div class="box">
+                        <label class="sw">
+                            Bật<input type="checkbox" data-k="replyOn">
+                        </label>
+                        <label>
+                            Tin nhắn<textarea data-k="reply" rows="5"></textarea>
+                        </label>
+                    </div>
+                    <div class="card">
+                        <b data-o="name"></b>
+                        <div data-o="reply" style="white-space:pre-wrap"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="shortcuts">
+                <h1>Shortcuts</h1>
+                <div class="box">
+                    <label>
+                        Tên lệnh<input id="cmd" placeholder=".work">
+                    </label>
+                    <label>
+                        Các bước, mỗi dòng một bước<textarea id="steps" rows="4"></textarea>
+                    </label>
+                    <button class="pri" id="addCmd">Thêm lệnh</button>
+                </div>
+                <div class="grid" id="cmds"></div>
+            </section>
+        </main>
+        <script>
+            const KEY = 'july_dash'
+              , $ = s => document.querySelector(s)
+              , $$ = s => document.querySelectorAll(s);
+            const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAADU3PAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==';
+            let S = {
+                name: 'July',
+                details: 'Đang làm web',
+                state: 'Việt Nam',
+                type: 'Playing',
+                b1: '',
+                u1: '',
+                b2: '',
+                u2: '',
+                timer: true,
+                big: '',
+                small: '',
+                channel: 'Chill cùng July',
+                voiceOn: false,
+                mic: false,
+                ear: true,
+                replyOn: false,
+                reply: 'Mình đang bận, sẽ trả lời bạn sau nhé!',
+                images: [],
+                cmds: [],
+                log: [],
+                presets: [{
+                    t: 'Đang code',
+                    name: 'July',
+                    details: 'Sửa lỗi lúc nửa đêm',
+                    state: 'Đừng làm phiền',
+                    type: 'Playing'
+                }, {
+                    t: 'Nghe nhạc',
+                    name: 'Lofi',
+                    details: 'Thư giãn',
+                    state: 'Tai nghe đã bật',
+                    type: 'Listening to'
+                }, {
+                    t: 'Xem phim',
+                    name: 'Tối cuối tuần',
+                    details: 'Đang xem phim',
+                    state: 'Có bắp rang',
+                    type: 'Watching'
+                }]
+            };
+            try {
+                Object.assign(S, JSON.parse(localStorage.getItem(KEY)))
+            } catch (e) {}
+            let start = Date.now()
+              , voiceStart = Date.now();
+            const opened = Date.now();
+
+            const save = () => {
+                try {
+                    localStorage.setItem(KEY, JSON.stringify(S))
+                } catch (e) {
+                    $('#msg').textContent = 'Bộ nhớ trình duyệt đã đầy, thay đổi mới chưa được lưu. Hãy xóa bớt ảnh.'
+                }
+            }
+            ;
+            const log = t => {
+                S.log = [new Date().toLocaleTimeString('vi') + ' · ' + t, ...S.log].slice(0, 8)
+            }
+            ;
+            const el = (tag, props={}, ...kids) => {
+                const n = Object.assign(document.createElement(tag), props);
+                n.append(...kids);
+                return n
+            }
+            ;
+            const btn = (text, fn) => el('button', {
+                textContent: text,
+                onclick: () => {
+                    fn();
+                    save();
+                    render()
+                }
+            });
+            const clock = from => {
+                const s = Math.floor((Date.now() - from) / 1000);
+                return [s / 3600, s / 60 % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':')
+            }
+            ;
+            function tick() {
+                $('#up').textContent = clock(opened);
+                $('#time').textContent = S.timer ? clock(start) : '';
+                $('#vs').textContent = S.voiceOn ? 'Đã kết nối (demo) ' + clock(voiceStart) + (S.mic ? '' : ' · tắt mic') + (S.ear ? '' : ' · tắt tai nghe') : 'Chưa kết nối'
+            }
+            function render() {
+                $$('[data-k]').forEach(f => {
+                    const v = S[f.dataset.k];
+                    if (f.type === 'checkbox')
+                        f.checked = v;
+                    else if (f !== document.activeElement)
+                        f.value = v
+                }
+                );
+                $$('[data-o]').forEach(o => o.textContent = S[o.dataset.o]);
+                $('#head').textContent = S.type;
+                $('.big').src = S.big || BLANK;
+                $('.small').src = S.small || BLANK;
+                $('.small').hidden = !S.small;
+                $('#avatar').src = S.big || BLANK;
+                $('.links').replaceChildren(...[1, 2].filter(i => S['b' + i]).map(i => el('a', {
+                    textContent: S['b' + i],
+                    ...(/^https?:\/\//i.test(S['u' + i]) ? {
+                        href: S['u' + i],
+                        target: '_blank',
+                        rel: 'noopener'
+                    } : {})
+                })));
+                $('#log').replaceChildren(...(S.log.length ? S.log : ['Chưa có hoạt động.']).map(t => el('div', {
+                    textContent: t
+                })));
+                $('#presets').replaceChildren(...S.presets.map(p => el('div', {
+                    className: 'box'
+                }, el('b', {
+                    textContent: p.t
+                }), el('div', {
+                    className: 'note',
+                    textContent: p.details
+                }), btn('Dùng mẫu', () => {
+                    const {t, ...card} = p;
+                    Object.assign(S, card);
+                    start = Date.now();
+                    log('Dùng mẫu ' + t);
+                    location.hash = 'profile'
+                }
+                ))));
+                $('#gallery').replaceChildren(...S.images.map( (src, i) => el('div', {}, el('img', {
+                    src,
+                    className: 'thumb',
+                    alt: 'Ảnh ' + (i + 1)
+                }), btn('Ảnh lớn', () => {
+                    S.big = src;
+                    log('Đổi ảnh lớn')
+                }
+                ), btn('Ảnh nhỏ', () => {
+                    S.small = src;
+                    log('Đổi ảnh nhỏ')
+                }
+                ), btn('Xóa', () => {
+                    S.images.splice(i, 1);
+                    if (S.big === src)
+                        S.big = '';
+                    if (S.small === src)
+                        S.small = ''
+                }
+                ))));
+                $('#cmds').replaceChildren(...S.cmds.map( (c, i) => el('div', {
+                    className: 'box'
+                }, el('b', {
+                    textContent: c.n
+                }), el('ol', {}, ...c.s.map(x => el('li', {
+                    textContent: x
+                }))), btn('Xóa', () => S.cmds.splice(i, 1)))));
+                tick();
+            }
+            function route() {
+                const id = $('section' + (location.hash || '#home')) ? location.hash.slice(1) || 'home' : 'home';
+                $$('section').forEach(s => s.hidden = s.id !== id);
+                $$('aside a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+                movePill();
+                scrollTo(0, 0)
+            }
+            document.addEventListener('input', e => {
+                const f = e.target
+                  , k = f.dataset.k;
+                if (!k)
+                    return;
+                S[k] = f.type === 'checkbox' ? f.checked : f.value;
+                if (k === 'voiceOn') {
+                    voiceStart = Date.now();
+                    log(f.checked ? 'Bật Treo Voice (demo)' : 'Tắt Treo Voice')
+                }
+                if (k === 'replyOn')
+                    log(f.checked ? 'Bật trả lời tự động (demo)' : 'Tắt trả lời tự động');
+                save();
+                render()
+            }
+            );
+            $('#restart').onclick = () => {
+                start = Date.now();
+                tick()
+            }
+            ;
+            $('#share').onclick = () => {
+                const {name, details, state, type} = S;
+                S.presets.push({
+                    t: name || 'Mẫu của tôi',
+                    name,
+                    details,
+                    state,
+                    type
+                });
+                log('Lưu mẫu mới');
+                save();
+                render()
+            }
+            ;
+            $('#addCmd').onclick = () => {
+                const n = $('#cmd').value.trim()
+                  , s = $('#steps').value.split('\n').map(x => x.trim()).filter(Boolean);
+                if (!n || !s.length) {
+                    $('#msg').textContent = 'Hãy nhập tên lệnh và ít nhất một bước.';
+                    return
+                }
+                S.cmds.push({
+                    n,
+                    s
+                });
+                $('#cmd').value = $('#steps').value = '';
+                log('Thêm lệnh ' + n);
+                save();
+                render()
+            }
+            ;
+            $('#file').onchange = async e => {
+                for (const file of e.target.files) {
+                    try {
+                        const img = await createImageBitmap(file)
+                          , c = el('canvas', {
+                            width: 256,
+                            height: 256
+                        })
+                          , m = Math.min(img.width, img.height);
+                        c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 256, 256);
+                        S.images.unshift(c.toDataURL('image/webp', .85));
+                        log('Tải lên ' + file.name)
+                    } catch (err) {
+                        $('#msg').textContent = 'Không đọc được ảnh ' + file.name
+                    }
+                }
+                e.target.value = '';
+                save();
+                render()
+            }
+            ;
+
+            const ICONS = {
+                home: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+                profile: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+                community: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 010 6.5M18 15c2.5.6 4 2.3 4 5',
+                assets: 'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8.5h.01',
+                voice: 'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3',
+                reply: 'M4 5h16v11H10l-6 4z',
+                shortcuts: 'M13 3L5 14h6l-1 7 8-11h-6z'
+            };
+            const icon = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
+            $$('nav a').forEach(a => {
+                a.title = a.textContent;
+                a.innerHTML = icon(a.hash.slice(1)) + '<span>' + a.textContent + '</span>'
+            }
+            );
+            $$('.q').forEach(q => q.insertAdjacentHTML('afterbegin', icon(q.dataset.i)));
+            function movePill() {
+                const a = $('nav a[aria-current]')
+                  , n = $('nav');
+                if (!a)
+                    return;
+                $('#pill').style.cssText = `left:${a.offsetLeft}px;width:${a.offsetWidth}px`;
+                n.scrollTo({
+                    left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2,
+                    behavior: 'smooth'
+                })
+            }
+            addEventListener('resize', movePill);
+            document.fonts.ready.then(movePill);
+            addEventListener('scroll', () => $('aside').classList.toggle('scrolled', scrollY > 30), {
+                passive: true
+            });
+            addEventListener('pointerdown', e => {
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+                    return;
+                const r = el('span', {
+                    className: 'ring'
+                });
+                r.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`;
+                document.body.append(r);
+                r.animate([{
+                    scale: .2,
+                    opacity: .8
+                }, {
+                    scale: 2.4,
+                    opacity: 0
+                }], {
+                    duration: 700,
+                    easing: 'cubic-bezier(.19,1,.22,1)'
+                }).onfinish = () => r.remove()
+            }
+            );
+            addEventListener('hashchange', route);
+            setInterval(tick, 1000);
+            render();
+            route();
+        </script>
+    </body>
+</html>
