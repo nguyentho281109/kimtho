@@ -1,101 +1,346 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>July · Hồ sơ</title>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hồ sơ cá nhân · [J] Minh Hiếu</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap');
-@view-transition{navigation:auto}
-:root{color-scheme:dark;--ease:cubic-bezier(.19,1,.22,1)}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;color:#f6f6f8;font:14px/1.6 'Be Vietnam Pro',system-ui,sans-serif;background:radial-gradient(40% 35% at 20% 15%,#ffffff24,transparent),radial-gradient(40% 45% at 85% 70%,#ffffff14,transparent),linear-gradient(155deg,#171719,#27272b 32%,#0b0b0d 62%,#030303) fixed}
-header{display:flex;gap:6px;width:max-content;max-width:calc(100vw - 16px);margin:0 auto;padding:10px 12px 10px 22px;background:#0a0a0c;border:1px solid #23262d;border-radius:0 0 26px 26px;align-items:center;animation:drop 1s var(--ease)}
-header b{font:800 19px 'Bricolage Grotesque',sans-serif;margin-right:14px}
-header a{color:#d6d6dc;text-decoration:none;padding:6px 12px;border-radius:99px;font-size:13px}header a:hover{background:#27292f}
-main{max-width:920px;margin:36px auto;padding:0 16px}
-.glass{background:#111114d9;border:1px solid #2c2c33;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px #0009;animation:rise .9s var(--ease) both}
-#banner{height:clamp(150px,30vw,260px);background:linear-gradient(120deg,#fff,#77777e 30%,#202024 65%,#8b8b92) center/cover}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;padding:0 28px;margin-top:-64px}
-#avatar{width:136px;height:136px;border-radius:50%;border:7px solid #111114;object-fit:cover;background:#222;transition:scale .6s var(--ease)}#avatar:hover{scale:1.05}
-h1{margin:0;font:800 clamp(30px,5vw,46px)/1.15 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
-.muted{color:#a4a8b2}
-.body{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;padding:22px 28px 28px}
-.box{background:#18181c;border:1px solid #2c2c33;border-radius:20px;padding:18px;animation:rise .9s .12s var(--ease) both}
-label{display:block;color:#a4a8b2;font-size:12px}
-input[type=text]{width:100%;margin:6px 0 12px;padding:12px 14px;border-radius:14px;border:1px solid #32323a;background:#0c0c0e;color:#fff;font:inherit;transition:box-shadow .5s var(--ease)}
-input:focus{outline:0;border-color:#fff;box-shadow:0 0 0 4px #ffffff1f}
-button,.btn{display:inline-block;margin:4px 4px 0 0;padding:9px 16px;border:0;border-radius:99px;background:#2a2a31;color:#fff;font:600 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;text-decoration:none;transition:translate .4s var(--ease),scale .4s var(--ease)}
-button:hover,.btn:hover{translate:0 -2px}button:active{scale:.95}
-.pri{background:#fff;color:#000}
-.id{font:600 15px ui-monospace,monospace;overflow-wrap:anywhere}
-@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(8px)}}@keyframes drop{from{transform:translateY(-100%);opacity:0}}
-@media(max-width:680px){.body{grid-template-columns:1fr;padding:18px}.head{padding:0 18px}}
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><b>july</b><a href="index.html#back">Trang chính</a><a href="dashboard.html">Điều khiển</a></header>
-<main>
-<div class="glass" id="guest" hidden style="padding:32px;text-align:center"><h1>Bạn chưa đăng nhập</h1><p class="muted">Đăng nhập bằng Discord hoặc tài khoản July để xem hồ sơ.</p><a class="btn pri" href="index.html#account">Đăng nhập</a></div>
-<div class="glass" id="me" hidden>
-<div id="banner"></div>
-<div class="head"><img id="avatar" alt="Ảnh đại diện"><div><h1 id="title"></h1><div class="muted" id="tag"></div></div></div>
-<div class="body">
-<div class="box"><div class="muted">ID người dùng</div><div class="id" id="uid"></div><button id="copy">Sao chép ID</button><p class="muted" id="source"></p></div>
-<div class="box"><label for="name">Tên hiển thị</label><input type="text" id="name" maxlength="32">
-<label class="btn">Đổi avatar<input type="file" accept="image/*" id="fa" hidden></label><label class="btn">Đổi ảnh nền<input type="file" accept="image/*" id="fb" hidden></label><br>
-<button class="pri" id="save">Lưu thay đổi</button><button id="reset"></button><div class="muted" id="msg" role="status"></div></div>
-</div></div>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const session=read('mh_demo_session_v1',null), dc=read('mh_discord_profile_v1',null), users=read('mh_demo_users_v1',{}), customs=read('mh_discord_custom_v1',{});
-const isDc=session?.method==='Discord'&&dc, isJuly=session?.method==='Tài khoản'&&users[session.username];
-const say=t=>$('msg').textContent=t;
-if(!isDc&&!isJuly){$('guest').hidden=false}else{
-  $('me').hidden=false;
-  const u=isJuly?users[session.username]:null;
-  if(u&&!u.id){u.id=String(Date.now())+String(Math.floor(Math.random()*1e5)).padStart(5,'0');try{localStorage.setItem('mh_demo_users_v1',JSON.stringify(users))}catch(e){}}
-  const login=isDc?dc.username:session.username;
-  const letter=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#2a2a31"/><text x="128" y="168" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="120" font-weight="700">${login.charAt(0).toUpperCase().replace(/[<&]/,'J')}</text></svg>`;
-  const base={name:isDc?(dc.displayName||dc.username):session.username,avatar:isDc?dc.avatarUrl:'data:image/svg+xml,'+encodeURIComponent(letter),banner:isDc?dc.bannerUrl||'':''};
-  // Chỉ lưu những gì người dùng tự đổi, phần còn lại luôn lấy theo mặc định
-  let mine=isDc?{...customs[dc.id]}:{name:u.displayName,avatar:u.avatar,banner:u.banner};
-  const show=()=>{
-    const name=(mine.name||'').trim()||base.name;
-    $('title').textContent=name;
-    $('avatar').src=mine.avatar||base.avatar;
-    const bg=mine.banner||base.banner;
-    $('banner').style.backgroundImage=bg?`url("${bg}")`:'';
-    if(!bg&&isDc&&dc.accentColor!=null)$('banner').style.background='#'+dc.accentColor.toString(16).padStart(6,'0');
-  };
-  const persist=ok=>{
-    try{
-      if(isDc){customs[dc.id]=mine;localStorage.setItem('mh_discord_custom_v1',JSON.stringify(customs))}
-      else{Object.assign(u,{displayName:mine.name,avatar:mine.avatar,banner:mine.banner});localStorage.setItem('mh_demo_users_v1',JSON.stringify(users))}
-      say(ok);
-    }catch(e){say('Bộ nhớ trình duyệt đã đầy. Hãy chọn ảnh nhỏ hơn.')}
-  };
-  $('tag').textContent='@'+login+(isDc?' · Discord':' · July');
-  $('uid').textContent=isDc?dc.id:u.id;
-  $('source').textContent=isDc?'ID lấy từ Discord. Tên và ảnh bạn đổi ở đây chỉ áp dụng trên July.':'Tên đăng nhập không đổi. Bạn có thể đổi tên hiển thị.';
-  $('reset').textContent=isDc?'Lấy lại từ Discord':'Đặt lại mặc định';
-  $('name').value=mine.name||base.name;
-  $('name').oninput=e=>{mine.name=e.target.value;show();say('Chưa lưu.')};
-  const pick=(input,key,w,h)=>input.onchange=async()=>{
-    const f=input.files[0];if(!f)return;
-    try{
-      const img=await createImageBitmap(f),c=Object.assign(document.createElement('canvas'),{width:w,height:h});
-      const s=Math.max(w/img.width,h/img.height);
-      c.getContext('2d').drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s);
-      mine[key]=c.toDataURL('image/webp',.85);show();say('Chưa lưu.');
-    }catch(e){say('Không đọc được ảnh này.')}
-    input.value='';
-  };
-  pick($('fa'),'avatar',256,256);pick($('fb'),'banner',1200,420);
-  $('save').onclick=()=>{
-    // Tên trùng mặc định thì không lưu, để còn tự cập nhật theo Discord
-    mine.name=(mine.name||'').trim();if(!mine.name||mine.name===base.name)delete mine.name;
-    $('name').value=mine.name||base.name;show();persist('Đã lưu.');
-  };
-  $('reset').onclick=()=>{mine={};$('name').value=base.name;show();persist('Đã đặt lại.')};
-  $('copy').onclick=()=>navigator.clipboard?.writeText($('uid').textContent).then(()=>say('Đã sao chép ID.'),()=>say('Không sao chép được.'));
-  show();
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap');
+:root{
+  --bg:#f4f5f7;--panel:#ffffff;--line:#dfe3e8;--ink:#111214;--muted:#5b6068;
+  --dark:#09090b;--on-dark:#f6f6f8;--ease:cubic-bezier(.19,1,.22,1);
+  --font-display:'Bricolage Grotesque','Be Vietnam Pro',sans-serif;
+  --font-body:'Be Vietnam Pro',sans-serif;
 }
-</script></body></html>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 72px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-.025em}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a,.nav button{padding:8px 14px;border-radius:999px;border:1px solid transparent;background:transparent;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .25s var(--ease)}
+.nav a:hover,.nav button:hover{background:#e9ecef}
+.nav a.active{background:var(--dark);color:var(--on-dark)}
+
+.card{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 16px 40px rgba(17,18,20,.05)}
+.banner{height:168px;background:radial-gradient(ellipse 75% 90% at 50% 0%,rgba(255,255,255,.14),transparent 70%),var(--dark);background-size:cover;background-position:center;position:relative}
+.banner-actions{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+
+.body{padding:0 26px 28px}
+.avatar-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:-52px;margin-bottom:18px}
+.avatar-box{width:104px;height:104px;border-radius:999px;padding:4px;background:var(--panel);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.avatar-box img{width:100%;height:100%;border-radius:999px;object-fit:cover;display:block;background:#15171c}
+.avatar-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .25s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:#f0f2f5}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.btn-dark:hover{background:#1b1d22}
+.btn-ghost{background:rgba(9,9,11,.72);color:#fff;border-color:rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(9,9,11,.9)}
+
+.who h1{margin:0;font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:-.025em}
+.who p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+
+.form{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:14px;max-width:440px}
+.form label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.form input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:14px;outline:none}
+.form input:focus{border-color:var(--ink);background:var(--panel)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+
+.note{margin-top:18px;padding:12px 14px;border-radius:14px;background:#f8f9fa;border:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 12px 28px rgba(0,0,0,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease);z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span class="brand-dot"></span>[J] Minh Hiếu</a>
+    <nav class="nav" aria-label="Điều hướng">
+      <a href="index.html">Trang chủ</a>
+      <a class="active" href="profile.html">Hồ sơ</a>
+      <a href="dashboard.html">Bảng điều khiển</a>
+      <button type="button" id="authBtn">Đăng nhập</button>
+    </nav>
+  </header>
+
+  <main class="card">
+    <div class="banner" id="banner">
+      <div class="banner-actions">
+        <button class="btn btn-ghost" type="button" id="pickBanner">Đổi ảnh bìa</button>
+        <button class="btn btn-ghost" type="button" id="delBanner">Xóa bìa</button>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="avatar-row">
+        <div class="avatar-box"><img id="avatar" alt="Ảnh đại diện"></div>
+        <div class="avatar-btns">
+          <button class="btn btn-dark" type="button" id="pickAvatar">Đổi ảnh đại diện</button>
+          <button class="btn" type="button" id="delAvatar">Xóa ảnh</button>
+        </div>
+      </div>
+
+      <div class="who">
+        <h1 id="displayName">Khách</h1>
+        <p id="subLine">Chưa đăng nhập tài khoản</p>
+      </div>
+
+      <form class="form" id="profileForm">
+        <div>
+          <label for="nameInput">Tên hiển thị</label>
+          <input id="nameInput" type="text" maxlength="40" placeholder="Nhập tên hiển thị">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-dark" type="submit">Lưu thay đổi</button>
+          <a class="btn" href="dashboard.html">Mở Bảng điều khiển</a>
+        </div>
+      </form>
+
+      <div class="note" id="note">
+        Đăng nhập bằng tài khoản trên Supabase để ảnh đại diện, ảnh bìa và tên hiển thị tự lưu và đồng bộ khi bạn đăng nhập lại ở thiết bị khác.
+      </div>
+    </div>
+  </main>
+</div>
+
+<input type="file" id="avatarFile" accept="image/*">
+<input type="file" id="bannerFile" accept="image/*">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const sb = window.sb;
+  const DEF_AVATAR = 'https://cdn.discordapp.com/embed/avatars/0.png';
+  let currentUser = null;
+  let profileData = { display_name: '', avatar_url: '', banner_url: '' };
+  let avatarSigned = '';
+  let bannerSigned = '';
+
+  const $ = id => document.getElementById(id);
+  const toast = m => {
+    const t = $('toast');
+    t.textContent = m;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+  };
+
+  function optimizeImage(file, maxW, q = .84) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const s = Math.min(1, maxW / img.width);
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * s);
+          c.height = Math.round(img.height * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(b => b ? res(b) : rej(new Error('Lỗi xử lý ảnh')), 'image/webp', q);
+        };
+        img.onerror = rej;
+        img.src = r.result;
+      };
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function resolveUrl(pathOrUrl) {
+    if (!pathOrUrl) return '';
+    if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+    if (!sb) return '';
+    const { data } = await sb.storage.from('user-assets').createSignedUrl(pathOrUrl, 3600);
+    return data?.signedUrl || '';
+  }
+
+  async function loadProfile() {
+    if (!sb) return;
+    const { data: { user } } = await sb.auth.getUser();
+    currentUser = user || null;
+
+    if (!currentUser) {
+      profileData = { display_name: '', avatar_url: '', banner_url: '' };
+      avatarSigned = '';
+      bannerSigned = '';
+      $('authBtn').textContent = 'Đăng nhập';
+      render();
+      return;
+    }
+
+    $('authBtn').textContent = 'Đăng xuất';
+    const handle = currentUser.user_metadata?.username || (currentUser.email || '').split('@')[0] || 'member';
+    const { data } = await sb
+      .from('user_profiles')
+      .select('display_name, avatar_url, banner_url')
+      .eq('user_id', currentUser.id)
+      .maybeSingle();
+
+    profileData = {
+      display_name: data?.display_name || currentUser.user_metadata?.display_name || handle,
+      avatar_url: data?.avatar_url || '',
+      banner_url: data?.banner_url || ''
+    };
+    avatarSigned = await resolveUrl(profileData.avatar_url);
+    bannerSigned = await resolveUrl(profileData.banner_url);
+    render();
+  }
+
+  async function persistProfile() {
+    if (!currentUser || !sb) return false;
+    const { error } = await sb.from('user_profiles').upsert({
+      user_id: currentUser.id,
+      display_name: profileData.display_name,
+      avatar_url: profileData.avatar_url,
+      banner_url: profileData.banner_url,
+      updated_at: new Date().toISOString()
+    });
+    if (error) {
+      toast('Lỗi lưu hồ sơ: ' + error.message);
+      return false;
+    }
+    return true;
+  }
+
+  function render() {
+    if (!currentUser) {
+      $('displayName').textContent = 'Khách';
+      $('subLine').textContent = 'Chưa đăng nhập tài khoản';
+      $('nameInput').value = '';
+      $('avatar').src = DEF_AVATAR;
+      $('banner').style.backgroundImage = '';
+      $('note').textContent = 'Bạn chưa đăng nhập. Bấm "Đăng nhập" để vào trang tài khoản và đồng bộ dữ liệu trên Supabase.';
+      return;
+    }
+
+    const handle = currentUser.user_metadata?.username || (currentUser.email || '').split('@')[0] || 'member';
+    const name = profileData.display_name || handle;
+    $('displayName').textContent = name;
+    $('subLine').textContent = `@${handle} · Đồng bộ Supabase`;
+    $('nameInput').value = name;
+    $('avatar').src = avatarSigned || DEF_AVATAR;
+    $('banner').style.backgroundImage = bannerSigned ? `url("${bannerSigned}")` : '';
+    $('note').textContent = 'Hồ sơ và ảnh của bạn đang được lưu trên Supabase cho tài khoản này — đăng nhập trên máy khác vẫn giữ nguyên.';
+  }
+
+  $('avatar').addEventListener('error', () => { $('avatar').src = DEF_AVATAR; });
+
+  $('profileForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!currentUser) {
+      toast('Vui lòng đăng nhập trước');
+      location.href = 'index.html#account';
+      return;
+    }
+    const v = $('nameInput').value.trim();
+    if (!v) return toast('Tên hiển thị không được trống');
+    profileData.display_name = v;
+    render();
+    if (await persistProfile()) toast('Đã lưu tên hiển thị');
+  });
+
+  $('pickAvatar').addEventListener('click', () => {
+    if (!currentUser) return toast('Vui lòng đăng nhập trước');
+    $('avatarFile').click();
+  });
+  $('pickBanner').addEventListener('click', () => {
+    if (!currentUser) return toast('Vui lòng đăng nhập trước');
+    $('bannerFile').click();
+  });
+
+  $('avatarFile').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f || !currentUser || !sb) return;
+    if (!f.type.startsWith('image/')) return toast('Chỉ hỗ trợ file ảnh');
+    toast('Đang tải ảnh đại diện...');
+    try {
+      const blob = await optimizeImage(f, 400, .85);
+      const path = `${currentUser.id}/avatar.webp`;
+      const { error } = await sb.storage.from('user-assets').upload(path, blob, {
+        contentType: 'image/webp',
+        upsert: true
+      });
+      if (error) return toast('Lỗi tải ảnh: ' + error.message);
+      profileData.avatar_url = path;
+      avatarSigned = await resolveUrl(path);
+      render();
+      if (await persistProfile()) toast('Đã cập nhật ảnh đại diện');
+    } catch {
+      toast('Không đọc được ảnh');
+    }
+  });
+
+  $('bannerFile').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f || !currentUser || !sb) return;
+    if (!f.type.startsWith('image/')) return toast('Chỉ hỗ trợ file ảnh');
+    toast('Đang tải ảnh bìa...');
+    try {
+      const blob = await optimizeImage(f, 1400, .82);
+      const path = `${currentUser.id}/banner.webp`;
+      const { error } = await sb.storage.from('user-assets').upload(path, blob, {
+        contentType: 'image/webp',
+        upsert: true
+      });
+      if (error) return toast('Lỗi tải ảnh bìa: ' + error.message);
+      profileData.banner_url = path;
+      bannerSigned = await resolveUrl(path);
+      render();
+      if (await persistProfile()) toast('Đã cập nhật ảnh bìa');
+    } catch {
+      toast('Không đọc được ảnh');
+    }
+  });
+
+  $('delAvatar').addEventListener('click', async () => {
+    if (!currentUser) return;
+    if (sb && profileData.avatar_url && !/^https?:\/\//i.test(profileData.avatar_url)) {
+      await sb.storage.from('user-assets').remove([profileData.avatar_url]);
+    }
+    profileData.avatar_url = '';
+    avatarSigned = '';
+    render();
+    await persistProfile();
+    toast('Đã xóa ảnh đại diện');
+  });
+
+  $('delBanner').addEventListener('click', async () => {
+    if (!currentUser) return;
+    if (sb && profileData.banner_url && !/^https?:\/\//i.test(profileData.banner_url)) {
+      await sb.storage.from('user-assets').remove([profileData.banner_url]);
+    }
+    profileData.banner_url = '';
+    bannerSigned = '';
+    render();
+    await persistProfile();
+    toast('Đã xóa ảnh bìa');
+  });
+
+  $('authBtn').addEventListener('click', async () => {
+    if (currentUser && sb) {
+      await sb.auth.signOut();
+      toast('Đã đăng xuất');
+      await loadProfile();
+    } else {
+      location.href = 'index.html#account';
+    }
+  });
+
+  if (sb) {
+    sb.auth.onAuthStateChange(() => { loadProfile(); });
+  }
+  loadProfile();
+})();
+</script>
+</body>
+</html>
