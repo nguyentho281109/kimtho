@@ -1867,9 +1867,9 @@ html.gate-open,html.gate-open body{overflow:hidden}
  </nav>
  <div class="app-menu" id="appMenu">
   <button class="app-os" type="button" aria-expanded="false" aria-controls="dlWin">Windows Beta <small>Máy tính</small></button>
-  <a class="app-download" id="dlWin" href="https://github.com/nguyentho281109/July/actions/runs/52311555264/artifacts/18056402425" download="July-CaiDat.exe" hidden>Tải về</a>
+  <a class="app-download" id="dlWin" href="https://github.com/nguyentho281109/July/actions/runs/52441675363/artifacts/18110934692" download="July-CaiDat.exe" hidden>Tải về</a>
   <button class="app-os" type="button" aria-expanded="false" aria-controls="dlApk">Android Beta <small>Điện thoại</small></button>
-  <a class="app-download" id="dlApk" href="https://github.com/nguyentho281109/July/actions/runs/52311555264/artifacts/18057565611" download="July.apk" hidden>Tải về</a>
+  <a class="app-download" id="dlApk" href="https://github.com/nguyentho281109/July/actions/runs/52441675363/artifacts/18111351715" download="July.apk" hidden>Tải về</a>
   <div class="app-status" id="appStatus" role="status" aria-live="polite" hidden></div>
  </div>
 </div>
@@ -2786,19 +2786,19 @@ document.getElementById('accCreateBtn').addEventListener('click', async () => {
   }
   if(password.length < 6){
     accRegisterMsg.classList.add('error');
-    accRegisterMsg.textContent = 'Mật khẩu cần ít nhất 6 ký tự (yêu cầu của Supabase).';
+    accRegisterMsg.textContent = 'Mật khẩu cần ít nhất 6 ký tự (yêu cầu của July).';
     return;
   }
   if(!sb){
     accRegisterMsg.classList.add('error');
-    accRegisterMsg.textContent = 'Chưa khởi tạo được Supabase.';
+    accRegisterMsg.textContent = 'Chưa khởi tạo được July.';
     return;
   }
 
   const handle = username || customEmail.split('@')[0];
   const email = toAuthEmail(customEmail || handle);
 
-  accRegisterMsg.textContent = 'Đang tạo tài khoản trên Supabase...';
+  accRegisterMsg.textContent = 'Đang tạo tài khoản trên July...';
   const { data, error } = await sb.auth.signUp({
     email,
     password,
@@ -2838,7 +2838,7 @@ document.getElementById('accCreateBtn').addEventListener('click', async () => {
   } else {
     document.getElementById('accLoginUser').value = customEmail || handle;
     switchAccountTab('login');
-    accLoginMsg.textContent = `Đã tạo tài khoản (${email}). Hãy đăng nhập (nếu Supabase bật xác nhận email, hãy kiểm tra hộp thư trước).`;
+    accLoginMsg.textContent = `Đã tạo tài khoản (${email}). Hãy đăng nhập (nếu July bật xác nhận email, hãy kiểm tra hộp thư trước).`;
   }
 });
 
@@ -2855,7 +2855,7 @@ accLoginForm.addEventListener('submit', async e => {
   }
   if(!sb){
     accLoginMsg.classList.add('error');
-    accLoginMsg.textContent = 'Chưa khởi tạo được Supabase.';
+    accLoginMsg.textContent = 'Chưa khởi tạo được July.';
     return;
   }
 
@@ -2933,7 +2933,7 @@ if(window.location.hash && window.location.hash.includes('access_token=')){
 }
 
 // --- PHÒNG CHAT CHUNG (Lưu trên Supabase bảng messages để ai vào cũng thấy) ---
-const ADMIN_NAMES = ['minhhieu', 'admin', 'minh hiếu'];
+const ADMIN_NAMES = ['minhhieu', 'admin', 'minh hiếu', 'dangtho', 'đặng thơ'];
 
 const chatWidget = document.getElementById('chatWidget');
 const chatCloseBtn = document.getElementById('chatCloseBtn');
