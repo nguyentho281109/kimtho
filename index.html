@@ -2644,7 +2644,7 @@ function renderSessionUI(){
 
 function startDiscordLogin(){
   if(DISCORD_CONFIG.clientId){
-    const authUrl = new URL('https://discord.com/oauth');
+    const authUrl = new URL('https://discord.com/oauth2/authorize');
     authUrl.searchParams.set('client_id', DISCORD_CONFIG.clientId);
     authUrl.searchParams.set('response_type', 'token');
     authUrl.searchParams.set('redirect_uri', DISCORD_CONFIG.redirectUri);
