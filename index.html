@@ -1882,7 +1882,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
       <span class="chat-header-dot" aria-hidden="true"></span>
       <div>
         <h4>Phòng Chat Chung</h4>
-        <small>Tin nhắn chung · Đồng bộ Supabase</small>
+        <small>Tin nhắn chung · Đồng bộ July</small>
       </div>
     </div>
     <button class="chat-close-btn" type="button" id="chatCloseBtn" aria-label="Đóng chat">&times;</button>
@@ -2550,7 +2550,7 @@ async function syncSupabaseAccountState(){
   localStorage.setItem(SESSION_KEY, JSON.stringify({
     username: supaProfile.display_name || handle,
     handle,
-    method: 'Supabase',
+    method: 'July',
     userId: supaUser.id
   }));
 }
@@ -2574,7 +2574,7 @@ function renderDiscordProfileModal(){
     julyAvatarActions.hidden = false;
     discordProfileName.textContent = name;
     discordProfileTag.textContent = `@${handle} · Tài khoản đồng bộ`;
-    discordProfileStatus.textContent = 'Đã đồng bộ qua Supabase — đăng nhập tài khoản này trên máy khác vẫn giữ nguyên dữ liệu.';
+    discordProfileStatus.textContent = 'Đã đồng bộ qua July — đăng nhập tài khoản này trên máy khác vẫn giữ nguyên dữ liệu.';
     profileDiscordLoginBtn.textContent = 'Liên kết / Đăng nhập Discord';
     if(openProfileBtn){
       openProfileBtn.querySelector('span').textContent = `Hồ sơ (${name})`;
@@ -2627,7 +2627,7 @@ function renderSessionUI(){
     const labelName = supaUser
       ? (supaProfile?.display_name || supaUser.user_metadata?.username || (supaUser.email || '').split('@')[0])
       : session.username;
-    const methodLabel = supaUser ? 'Supabase' : session.method;
+    const methodLabel = supaUser ? 'July' : session.method;
     accSessionBox.hidden = false;
     accSessionText.textContent = `Đã đăng nhập: ${labelName} (${methodLabel})`;
     floatingAccountBtn.classList.add('has-user');
@@ -2666,7 +2666,7 @@ function switchAccountTab(tabName){
   accHeading.textContent = isLogin ? 'Đăng nhập' : 'Tạo tài khoản';
   accSub.textContent = isLogin
     ? 'Đăng nhập tài khoản để đồng bộ dữ liệu trên mọi thiết bị, hoặc dùng Discord.'
-    : 'Tạo tài khoản trên Supabase để đăng nhập lại ở bất kỳ máy nào.';
+    : 'Tạo tài khoản trên July để đăng nhập lại ở bất kỳ máy nào.';
   accLoginMsg.textContent = '';
   accRegisterMsg.textContent = '';
   accLoginMsg.classList.remove('error');
@@ -2707,7 +2707,11 @@ sessionOpenProfileBtn.addEventListener('click', () => { location.href = 'profile
 backHomeBtn.addEventListener('click', () => hideAccountView('#home'));
 closeProfileBtn.addEventListener('click', closeDiscordProfileModal);
 profileDiscordLoginBtn.addEventListener('click', startDiscordLogin);
-profileOpenAccountBtn.addEventListener('click', () => showAccountView('login'));
+profileOpenAccountBtn.addEventListener('click', () => {
+  // Đã đăng nhập thì sang trang hồ sơ, chưa thì mở trang đăng nhập
+  if(supaUser || getActiveSession()?.method === 'Discord') location.href = 'profile.html';
+  else showAccountView('login');
+});
 
 discordProfileModal.addEventListener('click', e => {
   if(e.target === discordProfileModal) closeDiscordProfileModal();
@@ -2724,7 +2728,7 @@ julyAvatarInput.addEventListener('change', async e => {
     return;
   }
   if(!supaUser || !sb){
-    discordProfileStatus.textContent = 'Vui lòng đăng nhập tài khoản để đổi avatar trên Supabase.';
+    discordProfileStatus.textContent = 'Vui lòng đăng nhập tài khoản để đổi avatar trên July.';
     return;
   }
   discordProfileStatus.textContent = 'Đang tải avatar lên...';
