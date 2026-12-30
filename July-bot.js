@@ -299,7 +299,7 @@
 #jb-log .row2.mine{align-self:flex-end;justify-content:flex-end;transform-origin:bottom right}#jb-log .row2 img{object-fit:cover}
 #jb header small{margin-left:auto;font-weight:400;font-size:11px;color:#8d8d94}
 </style><button id="jb-btn" aria-label="Hỏi July"><img src="${AVA}" alt=""></button>
-<div id="jb" hidden><header><img src="${AVA}" alt="">Hỏi July<small id="jb-st" role="status"></small></header><div id="jb-log"></div><form><input placeholder="Nhập câu hỏi..." maxlength="200" aria-label="Câu hỏi"></form></div>`);
+<div id="jb" hidden><header><img src="${AVA}" alt="">Hỏi July<small id="jb-st" role="status"></small></header><div id="jb-log"></div><form><input placeholder="Nhập câu hỏi..." aria-label="Câu hỏi"></form></div>`);
   const box = document.getElementById('jb'), logBox = document.getElementById('jb-log'), input = box.querySelector('input');
   const say = (text, mine) => {
     const d = document.createElement('div');
@@ -349,7 +349,7 @@
   };
   box.querySelector('form').onsubmit = e => {
     e.preventDefault();
-    const q = input.value.trim();
+    const q = input.value.trim().slice(0, 200);
     if (!q) return;
     say(q, true); input.value = '';
     const a = answer(q);
