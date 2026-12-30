@@ -749,7 +749,7 @@ function home() {
         el('div', { className: 'note', textContent: x.at }), el('div', { textContent: x.t }))) : [el('div', { className: 'note', textContent: onlyErr ? 'Không có lỗi.' : 'Chưa có hoạt động.' })]));
 }
 $$('[data-f]').forEach(b => b.onclick = () => { onlyErr = b.dataset.f === 'err'; home(); });
-$('#copy').onclick = () => navigator.clipboard?.writeText(currentUser ? $('#uid').textContent : '');
+$('#copy').onclick = () => navigator.clipboard?.writeText(currentUser ? currentUser.identities?.find(x => x.provider === 'discord')?.identity_data?.provider_id || currentUser.id : '');
 $('#reload').onclick = () => isDirty() ? alert('Hãy Lưu hoặc Hủy thay đổi trước khi tải lại.') : loadFromSupabase();
 function tab(id) {
     $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== id);
@@ -1132,7 +1132,7 @@ render();
 #presets .card{padding:14px}
 </style>
 <script>
-$('#cfg').addEventListener('close', () => { if (saved && !saving) { S.ui = JSON.parse(saved).ui; render(); } });
+$('#cfg').addEventListener('close', () => { const ui = saved && JSON.parse(saved).ui; if (ui && !saving) { S.ui = ui; render(); } });
 </script>
 <style>
 /* Sửa thêm: ẩn avatar + tên trong phần Xem trước của Hồ sơ */
@@ -1140,6 +1140,6 @@ $('#cfg').addEventListener('close', () => { if (saved && !saving) { S.ui = JSON.
 /* Sửa thêm: avatar không bị ép méo */
 #avatar,#me{object-fit:cover;object-position:center;flex:none;aspect-ratio:1}
 </style>
-<script src="July-bot.js?v=2" charset="utf-8"></script>
+<script src="July-bot.js?v=3" charset="utf-8"></script>
 </body>
 </html>
