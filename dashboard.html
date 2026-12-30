@@ -58,7 +58,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
     <body>
         <aside>
             <b>july</b>
-            <nav aria-label="Điều khiển">
+            <nav aria-label="Điều khiển"><span id="pill"></span>
                 
                 <a href="#home">Tổng quan</a>
                 <a href="#profile">Hồ sơ</a>
@@ -69,7 +69,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
                 <a href="#shortcuts">Shortcuts</a>
             </nav>
             <a class="back" data-ic="back" href="index.html#back" aria-label="Về trang chính">Trang chính</a>
-        <div class="me"><img id="me" alt=""><b data-o="name"></b></div>
+        <button id="acb">Quản lý tài khoản</button><div class="me"><img id="me" alt=""><b data-o="name" style="margin-right:auto"></b><button id="dots" aria-label="Cài đặt">⋮</button></div>
 </aside>
         <main>
             <p class="note" id="msg" role="status">Bản demo: chưa kết nối máy chủ hay Discord. Bấm Lưu để giữ thay đổi.</p>
@@ -722,5 +722,233 @@ addEventListener('hashchange', route);
             loadCommunityPresets();
             subscribeCommunity();
         </script>
-    </body>
+    <style>
+body{background:var(--bg,#000) center/cover fixed}button.pri,.sw input:checked,.seg button[aria-pressed=true]{background:var(--acc,#fff);color:var(--on,#000)}.sw input:checked::after{background:var(--on,#000)}
+.me{display:flex!important}dialog.set{width:min(520px,96vw)}.set .body{flex:1;overflow:auto;padding:0 18px 18px}.seg{display:flex;gap:4px;flex-wrap:wrap;margin:0 18px 14px}.seg button{flex:1;justify-content:center}
+.set .line{margin:14px 0}#clk{font-size:38px;font-weight:700}.set input[type=color]{width:54px;height:40px;padding:3px}.set select{max-width:230px}
+</style>
+<dialog class="set" id="cfg" aria-label="Cài đặt"><div class="edh"><b>Cài đặt</b><button data-close aria-label="Đóng">✕</button></div>
+<div class="seg"><button data-s="tz">Múi giờ</button><button data-s="wx">Thời tiết</button><button data-s="ui">Giao diện</button><button data-s="ss">Phiên đăng nhập</button></div><div class="body" id="cfgb"></div>
+<div class="edf" style="justify-content:flex-end"><button data-close>Đóng</button><button class="pri" data-save>Lưu thay đổi</button></div></dialog>
+<dialog class="set" id="acd" aria-label="Quản lý tài khoản"><div class="edh"><b>Quản lý tài khoản</b><button data-close aria-label="Đóng">✕</button></div><div class="body" id="acl"></div></dialog>
+<script>
+(() => {
+const MAX = 2, AK = 'july_accounts';
+S.ui = S.ui || { tz: 'Asia/Ho_Chi_Minh', sync: false, unit: 'c', bg: '#000000', panel: '#0e0e10', accent: '#ffffff', img: '', fx: 'none',
+  city: { name: 'TP. Hồ Chí Minh', country: 'Việt Nam', lat: 10.8231, lon: 106.6297, tz: 'Asia/Ho_Chi_Minh' } };
+let wx = null, sec = 'tz';
+const zone = () => S.ui.sync ? S.ui.city.tz : S.ui.tz;
+const change = o => { Object.assign(S.ui, o); render(); draw(); };
+const line = (title, note, ctl) => el('div', { className: 'line' }, el('div', {}, el('b', { textContent: title }), el('div', { className: 'note', textContent: note })), ctl);
+const b = (textContent, onclick, pressed) => { const n = el('button', { textContent, onclick }); if (pressed !== undefined) n.setAttribute('aria-pressed', pressed); return n; };
+const sel = (list, value, fn) => { const s = el('select', { onchange: () => fn(s.value) }, ...list.map(([v, t]) => el('option', { value: v, textContent: t }))); s.value = value; return s; };
+
+// Thời tiết thật từ Open-Meteo
+async function weather() {
+  const c = S.ui.city;
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code&hourly=temperature_2m,precipitation_probability&forecast_hours=6&timezone=auto`);
+    if (!r.ok) throw 0;
+    wx = await r.json();
+  } catch (e) { wx = null; }
+  preview(); if (sec === 'wx' && $('#cfg').open) draw();
+}
+const deg = (c, u = S.ui.unit) => Math.round(u === 'f' ? c * 9 / 5 + 32 : c) + '°' + u.toUpperCase();
+const sky = n => n === 0 ? 'Trời quang' : n <= 3 ? 'Có mây' : n <= 48 ? 'Sương mù' : n <= 67 || (n >= 80 && n <= 82) ? 'Mưa' : n >= 95 ? 'Dông' : 'Tuyết';
+const vars = () => { const c = wx?.current; return { city: S.ui.city.name, country: S.ui.city.country, time: new Date().toLocaleTimeString('vi', { timeZone: zone(), hour: '2-digit', minute: '2-digit' }),
+  ...(c && { 'temp:c': deg(c.temperature_2m, 'c'), 'temp:f': deg(c.temperature_2m, 'f'), 'feelslike:c': deg(c.apparent_temperature, 'c'), humidity: c.relative_humidity_2m + '%', weather: sky(c.weather_code) }) }; };
+const fill = t => { const v = vars(); return (t || '').replace(/\{([a-z:]+)\}/g, (m, k) => v[k] ?? m); };
+const basePreview = preview;
+preview = () => {
+  basePreview();
+  for (const root of [$('#rpv'), $('#edpv')]) root.querySelectorAll('[data-o],.st').forEach(n => n.textContent = fill(n.dataset.o ? S[n.dataset.o] : n.textContent));
+  $('#pcustom').textContent = fill($('#pcustom').textContent);
+};
+
+function theme() {
+  const u = S.ui, st = document.documentElement.style, n = parseInt(u.accent.slice(1), 16);
+  st.setProperty('--bg', u.bg); st.setProperty('--p', u.panel); st.setProperty('--p2', `color-mix(in srgb, ${u.panel}, white 6%)`);
+  st.setProperty('--acc', u.accent); st.setProperty('--on', (n >> 16) * .3 + (n >> 8 & 255) * .6 + (n & 255) * .1 > 140 ? '#000' : '#fff');
+  const layers = [];
+  if (u.fx === 'dots') layers.push('radial-gradient(#fff2 1px, transparent 1px) 0 0/20px 20px');
+  if (signedUrls[u.img]) layers.push(`linear-gradient(#000a,#000a), url("${signedUrls[u.img]}") center/cover`);
+  document.documentElement.style.background = [...layers.map(x => x + ' fixed'), u.bg].join(',');
+}
+const baseExtra = extra;
+extra = () => { baseExtra(); theme(); };
+
+function clockNow() {
+  if (!$('#clk')) return;
+  const d = new Date(), timeZone = zone();
+  const t = d.toLocaleTimeString('en-GB', { timeZone });
+  $('#clk').textContent = t;
+  $('#cld').textContent = d.toLocaleDateString('vi', { timeZone, weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  $('#clz').textContent = timeZone + ' · ' + new Intl.DateTimeFormat('en', { timeZone, timeZoneName: 'longOffset' }).formatToParts(d).find(p => p.type === 'timeZoneName').value;
+  const [H, M, s] = t.split(':').map(Number);
+  [(H % 12) * 30 + M / 2, M * 6, s * 6].forEach((a, i) => $('#h' + i).setAttribute('transform', `rotate(${a} 50 50)`));
+}
+
+async function draw() {
+  const u = S.ui, box = $('#cfgb'), mine = sec;
+  $$('[data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === sec));
+  if (sec === 'tz') {
+    const face = el('div', { innerHTML: '<svg width="96" height="96" viewBox="0 0 100 100" stroke="currentColor" stroke-linecap="round" fill="none"><circle cx="50" cy="50" r="46" stroke-dasharray="1 11"/><path id="h0" d="M50 50V27" stroke-width="4"/><path id="h1" d="M50 50V15" stroke-width="2.5"/><path id="h2" d="M50 50V12"/></svg>' });
+    const dev = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const all = [...new Set([u.tz, 'Asia/Ho_Chi_Minh', ...(Intl.supportedValuesOf?.('timeZone') || [])])];
+    box.replaceChildren(
+      el('div', { className: 'box line' }, el('div', {}, el('div', { id: 'clk' }), el('b', { id: 'cld' }), el('div', { className: 'note', id: 'clz' })), face),
+      line('Múi giờ', 'Dùng cho các biến thời gian.', sel(all.map(z => [z, z]), u.tz, tz => change({ tz, sync: false }))),
+      line('Dùng múi giờ của thiết bị', dev, b('Áp dụng', () => change({ tz: dev, sync: false }))),
+      line('Đồng bộ theo thành phố', 'Theo thành phố ở tab Thời tiết.', b(u.sync ? 'Đang bật' : 'Đang tắt', () => change({ sync: !u.sync }), u.sync)));
+    clockNow();
+  } else if (sec === 'wx') {
+    const found = el('div'), q = el('input', { placeholder: 'Tìm thành phố rồi nhấn Enter', style: 'width:100%' });
+    q.onkeydown = async e => {
+      if (e.key !== 'Enter' || !q.value.trim()) return;
+      try {
+        const j = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=vi&name=' + encodeURIComponent(q.value.trim()))).json();
+        found.replaceChildren(...(j.results || []).map(r => b(r.name + ', ' + (r.country || ''), () => { change({ city: { name: r.name, country: r.country || '', lat: r.latitude, lon: r.longitude, tz: r.timezone } }); weather(); })));
+        if (!j.results) found.textContent = 'Không tìm thấy thành phố.';
+      } catch (err) { found.textContent = 'Không tìm được, hãy thử lại.'; }
+    };
+    const c = wx?.current;
+    box.replaceChildren(el('b', { textContent: 'Thành phố: ' + u.city.name }), q, found,
+      el('div', { className: 'box', style: 'margin-top:12px' }, c ? el('div', {}, el('h1', { textContent: deg(c.temperature_2m) }), el('div', { textContent: `${sky(c.weather_code)} · cảm giác ${deg(c.apparent_temperature)} · ẩm ${c.relative_humidity_2m}%` }),
+        ...wx.hourly.time.map((t, i) => el('div', { className: 'note', textContent: `${t.slice(11)}  ${deg(wx.hourly.temperature_2m[i])}  · mưa ${wx.hourly.precipitation_probability[i] ?? 0}%` }))) : 'Chưa tải được thời tiết.'),
+      line('Đơn vị nhiệt độ', 'Cho phần xem trước ở trên.', el('div', {}, b('°C', () => change({ unit: 'c' }), u.unit === 'c'), b('°F', () => change({ unit: 'f' }), u.unit === 'f'))),
+      el('div', { className: 'note', textContent: 'Bấm để sao chép, rồi dán vào Custom Status hoặc thẻ.' }),
+      ...['city', 'country', 'temp:c', 'temp:f', 'feelslike:c', 'humidity', 'weather', 'time'].map(k => b(`{${k}}`, () => navigator.clipboard?.writeText(`{${k}}`))));
+  } else if (sec === 'ui') {
+    const sets = { 'Đen': ['#000000', '#0e0e10', '#ffffff'], 'Đêm xanh': ['#050a18', '#0e1730', '#8ab4ff'], 'Hồng': ['#140810', '#24101d', '#ff8fc4'], 'Rừng': ['#06100b', '#0f1f17', '#7ee2a8'] };
+    const color = (k, t) => line(t, u[k], el('input', { type: 'color', value: u[k], ariaLabel: t, onchange: e => change({ [k]: e.target.value }) }));
+    box.replaceChildren(el('b', { textContent: 'Bộ màu' }), el('div', {}, ...Object.entries(sets).map(([n, [bg, panel, accent]]) => b(n, () => change({ bg, panel, accent })))),
+      color('bg', 'Nền'), color('panel', 'Khung'), color('accent', 'Màu nhấn'),
+      line('Ảnh nền', 'Chọn từ Kho ảnh.', sel([['', 'Không'], ...S.imagePaths.map((p, i) => [p, 'Ảnh ' + (i + 1)])], u.img, img => change({ img }))),
+      line('Hiệu ứng nền', '', sel([['none', 'Không'], ['dots', 'Chấm bi']], u.fx, fx => change({ fx }))));
+  } else {
+    if (!currentUser || !sb) return box.replaceChildren('Bạn chưa đăng nhập.');
+    box.replaceChildren('Đang tải...');
+    const { data: { session } } = await sb.auth.getSession();
+    let here = '';
+    try { here = JSON.parse(atob(session.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).session_id; } catch (e) {}
+    const { data, error } = await sb.rpc('july_sessions');
+    if (sec !== mine) return;
+    const name = a => (/Edg/.test(a) ? 'Edge' : /OPR/.test(a) ? 'Opera' : /Chrome/.test(a) ? 'Chrome' : /Firefox/.test(a) ? 'Firefox' : /Safari/.test(a) ? 'Safari' : 'Trình duyệt khác') + ' · ' + (/Android/.test(a) ? 'Android' : /iPhone|iPad/.test(a) ? 'iOS' : /Windows/.test(a) ? 'Windows' : /Mac/.test(a) ? 'macOS' : 'khác');
+    const list = error ? [] : data;
+    box.replaceChildren(...list.map(s => line(name(s.user_agent || '') + (s.id === here ? ' (thiết bị này)' : ''), `${s.ip || ''} · ${new Date(s.last_seen).toLocaleString('vi')}`,
+      b('Đăng xuất', async () => {
+        if (s.id === here) { await sb.auth.signOut({ scope: 'local' }); forget(currentUser.id); return location.reload(); }
+        const r = await sb.rpc('july_end_session', { sid: s.id }); if (r.error) alert(r.error.message); draw();
+      }))),
+      el('div', { className: 'note', textContent: error ? 'Muốn xem danh sách phiên, hãy chạy file supabase.sql trong Supabase.' : '' }),
+      b('Đăng xuất các phiên khác', async () => { const r = await sb.auth.signOut({ scope: 'others' }); if (r.error) alert(r.error.message); draw(); }));
+  }
+}
+
+// Nhiều tài khoản: phiên đăng nhập chỉ nằm trên thiết bị, danh sách tên lưu trên Supabase
+const stored = () => { try { return JSON.parse(localStorage.getItem(AK)) || []; } catch (e) { return []; } };
+const keep = l => localStorage.setItem(AK, JSON.stringify(l));
+const forget = id => keep(stored().filter(a => a.id !== id));
+const linked = () => { const l = stored(); (currentUser?.user_metadata?.linked || []).forEach(m => { if (!l.some(a => a.id === m.id)) l.push(m); }); return l; };
+async function remember() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  const u = session.user, l = stored();
+  const me = { id: u.id, name: u.user_metadata?.username || u.user_metadata?.name || u.email, at: session.access_token, rt: session.refresh_token };
+  const i = l.findIndex(a => a.id === u.id);
+  if (i >= 0) l[i] = me; else if (l.length < MAX) l.push(me);
+  keep(l);
+  const names = l.map(({ id, name }) => ({ id, name }));
+  if (JSON.stringify(names) !== JSON.stringify(u.user_metadata?.linked)) await sb.auth.updateUser({ data: { linked: names } });
+}
+async function leaveForLogin() {
+  if (isDirty()) return alert('Hãy Lưu hoặc Hủy thay đổi trước.');
+  await remember();
+  localStorage.removeItem(sb.auth.storageKey);
+  location.href = 'index.html';
+}
+async function swap(a) {
+  if (isDirty()) return alert('Hãy Lưu hoặc Hủy thay đổi trước.');
+  if (!a.rt) return leaveForLogin();
+  await remember();
+  const { error } = await sb.auth.setSession({ access_token: a.at, refresh_token: a.rt });
+  if (error) { forget(a.id); return alert('Phiên đã hết hạn, hãy bấm Thêm tài khoản để đăng nhập lại.'); }
+  location.reload();
+}
+async function accounts() {
+  if (!currentUser || !sb) return $('#acl').replaceChildren('Hãy đăng nhập ở Trang chủ trước.');
+  await remember();
+  const l = linked();
+  $('#acl').replaceChildren(...l.map(a => line(a.name, a.id === currentUser.id ? 'Đang dùng' : a.rt ? '' : 'Cần đăng nhập lại',
+    a.id === currentUser.id ? '' : el('div', {}, b('Chuyển', () => swap(a)), b('Gỡ', async () => {
+      forget(a.id); await sb.auth.updateUser({ data: { linked: l.filter(x => x.id !== a.id).map(({ id, name }) => ({ id, name })) } });
+      currentUser = (await sb.auth.getUser()).data.user; accounts();
+    })))), l.length < MAX ? b('+ Thêm tài khoản', leaveForLogin) : el('div', { className: 'note', textContent: `Tối đa ${MAX} tài khoản.` }));
+}
+
+$('#acb').innerHTML = icon('community') + ' Quản lý tài khoản';
+$('#acb').onclick = () => { $('#acd').showModal(); accounts(); };
+$('#dots').onclick = () => { $('#cfg').showModal(); draw(); };
+$$('[data-s]').forEach(x => x.onclick = () => { sec = x.dataset.s; draw(); });
+$$('[data-close]').forEach(x => x.onclick = () => x.closest('dialog').close());
+$$('#cfg [data-save]').forEach(x => x.onclick = commit);
+if (sb) sb.auth.onAuthStateChange(() => setTimeout(remember));
+else saved = snap();
+setInterval(clockNow, 1000);
+setInterval(weather, 600000);
+let lastCity = '';
+setInterval(() => { const k = S.ui.city.lat + ',' + S.ui.city.lon; if (k !== lastCity) { lastCity = k; weather(); } }, 1000);
+render();
+})();
+</script>
+<style>
+@view-transition{navigation:auto}
+:root{--ease:cubic-bezier(.19,1,.22,1)}
+html{background:var(--bg,#000);min-height:100%}body{background:none}
+html::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 25% 25%,#ffffff26,transparent 70%),radial-gradient(35% 40% at 80% 65%,#ffffff17,transparent 70%);animation:glow 14s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(5%,4%) rotate(3deg)}}
+aside{position:fixed;inset:0 auto auto 50%;translate:-50% 0;z-index:5;width:max-content;max-width:calc(100vw - 12px);flex-direction:row;align-items:center;gap:10px;padding:9px 12px 9px 20px;background:#0a0a0c;border:1px solid #23262d;border-radius:0 0 26px 26px;box-shadow:0 10px 28px #0006;animation:island 1s var(--ease);transition:top .65s var(--ease),border-radius .65s var(--ease),scale .65s var(--ease)}
+aside.scrolled{top:12px;border-radius:99px;scale:.95}
+@keyframes island{from{transform:translateY(-100%) scaleX(.5);opacity:0}}
+aside>b{font-size:18px;padding:0}nav{position:relative;flex-direction:row;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav a{position:relative;z-index:1;gap:7px;padding:7px 11px;font-size:13px;transition:color .4s}nav a:hover,nav a[aria-current]{background:none}
+#pill{position:absolute;top:0;bottom:0;left:0;border-radius:99px;background:#27292f;border:1px solid #3a3d45;transition:left .65s var(--ease),width .65s var(--ease)}
+.back{margin:0;flex:none;padding:7px 12px;gap:7px;border-radius:99px;background:#f4f3ef;color:#0a0a0c;font-size:12.5px;font-weight:700}
+#acb{font-size:0;gap:0;padding:8px;border-radius:99px;flex:none}.me{padding:0;background:none;gap:4px;flex:none}.me b{display:none}.me img{width:30px;height:30px}.me button{border:0;background:none;padding:4px 8px}
+main{margin:0 auto;max-width:1060px;padding:100px clamp(14px,4vw,40px) 100px}.pv{top:90px}
+h1{background:linear-gradient(160deg,#fff 40%,#8b8b91);-webkit-background-clip:text;background-clip:text;color:transparent}
+.box{backdrop-filter:blur(14px);transition:translate .6s var(--ease),box-shadow .6s var(--ease),border-color .3s}.box:hover{translate:0 -3px;box-shadow:0 16px 34px #0008;border-color:#4a4a52}
+button,.back{transition:scale .4s var(--ease),translate .4s var(--ease),background .3s}button:hover:not(:disabled),.back:hover{scale:1.04}button:active{scale:.96}
+input,select,textarea{transition:border-color .3s,box-shadow .5s var(--ease)}input:focus,select:focus,textarea:focus{border-color:#fff;box-shadow:0 0 0 4px #ffffff1f}
+.sw input::after{transition:left .55s cubic-bezier(.34,1.56,.64,1)}.thumb{transition:scale .6s var(--ease)}.thumb:hover{scale:1.05}
+section>*,dialog[open]{animation:rise .8s var(--ease) both}section>:nth-child(2){animation-delay:.08s}section>:nth-child(3){animation-delay:.16s}section>:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px)}}
+.ring{position:fixed;width:30px;height:30px;margin:-15px;border-radius:50%;border:1.5px solid #fff9;pointer-events:none;z-index:9}
+@media(max-width:1200px){nav a:not([aria-current]) span{display:none}}
+@media(max-width:700px){aside{padding:8px;gap:6px}aside>b{display:none}.back{font-size:0;gap:0;padding:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+(() => {
+const movePill = () => {
+  const a = $('nav a[aria-current]'), n = $('nav');
+  if (!a) return;
+  $('#pill').style.cssText = `left:${a.offsetLeft}px;width:${a.offsetWidth}px`;
+  n.scrollTo({ left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+};
+addEventListener('hashchange', movePill);
+addEventListener('resize', movePill);
+document.fonts.ready.then(movePill);
+movePill();
+addEventListener('scroll', () => $('aside').classList.toggle('scrolled', scrollY > 30), { passive: true });
+addEventListener('pointerdown', e => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = el('span', { className: 'ring' });
+  r.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`;
+  (e.target.closest('dialog') || document.body).append(r);
+  r.animate([{ scale: .2, opacity: .8 }, { scale: 2.4, opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.19,1,.22,1)' }).onfinish = () => r.remove();
+});
+})();
+</script>
+</body>
 </html>
