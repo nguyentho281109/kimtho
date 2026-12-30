@@ -167,6 +167,19 @@
     ['can lam gi tiep|buoc tiep theo|tiep theo la gi', 'Bạn gửi mục tiêu hiện tại hoặc kết quả vừa làm, mình sẽ gợi ý bước tiếp theo.'],
     ['ket thuc|dung lai|stop', 'Được nha, mình dừng tại đây. Khi cần hỗ trợ nội dung khác, bạn có thể bắt đầu yêu cầu mới.']
 
+    // ===== Các chức năng trong phần điều khiển =====
+    ,['dieu khien|dieu khien nhanh|bang dieu khien|chuc nang|cac chuc nang|july co gi', 'July có: Tổng quan, Hồ sơ, Cộng đồng, Kho ảnh, Treo Voice, Trả lời tự động và Shortcuts. Bạn muốn hỏi mục nào?'],
+    ['tong quan|trang tong quan', 'Tổng quan hiện ID người dùng, thiết bị, cách đăng nhập, số ảnh trong kho, điều khiển nhanh và nhật ký hoạt động.'],
+    ['bat july|tat july|cong tac july', 'Công tắc "Bật July" nằm ở góc trên của trang Tổng quan, cạnh đồng hồ thời gian đã mở.'],
+    ['chep id|copy id|id nguoi dung', 'Ở trang Tổng quan, bấm "Chép ID" để sao chép ID người dùng.'],
+    ['nhat ky|nhat ky hoat dong|xem loi|lich su hoat dong', 'Nhật ký hoạt động ở trang Tổng quan. Bấm "Tất cả" hoặc "Lỗi" để lọc, nút mũi tên tròn để tải lại.'],
+    ['ho so|muc ho so|phan ho so', 'Hồ sơ là nơi chỉnh thẻ Rich Presence, thêm keyframe, bật Timeline và xem trước thẻ.'],
+    ['timeline|keyframe|them keyframe', 'Trong Hồ sơ, bấm "Thêm keyframe" rồi bật Timeline. Nút phát ở ô Xem trước sẽ chạy thử lần lượt các thẻ.'],
+    ['rich presence la gi|loai hoat dong|dang choi|dang xem|dang nghe|dang stream', 'Rich Presence là thẻ hoạt động của bạn. Bạn chọn loại như Đang chơi, Đang xem, Đang nghe hoặc Đang stream. Trên July đây là bản xem trước.'],
+    ['treo voice|voice|kenh thoai|mic|tai nghe', 'Vào Treo Voice, nhập tên kênh rồi bật "Kết nối". Có thể bật hoặc tắt mic và tai nghe. Hiện đây là bản demo, chưa vào kênh Discord thật.'],
+    ['afk|che do afk|tra loi tu dong|tu dong tra loi', 'Vào Trả lời tự động, nhập tin nhắn rồi bật lên (hoặc bật "Chế độ AFK" ở Tổng quan). Hiện đây là bản demo, chưa gửi tin nhắn thật.'],
+    ['shortcut|shortcuts|them lenh|lenh tat|tao lenh', 'Vào Shortcuts, nhập tên lệnh (ví dụ .work), ghi mỗi bước một dòng rồi bấm "Thêm lệnh".'],
+    ['kho anh la gi|xoa anh|quan ly anh', 'Kho ảnh là nơi tải lên, xóa và chọn ảnh lớn, ảnh nhỏ cho thẻ.']
   ];
   const norm = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
   const answer = q => {
@@ -190,6 +203,9 @@
 @media(max-width:700px){#jb-btn{bottom:76px}#jb{bottom:140px;height:min(380px,55vh)}}
 #jb-btn img{width:100%;height:100%;border-radius:50%}#jb header{display:flex;gap:10px;align-items:center}#jb header img{width:32px;height:32px;border-radius:50%}
 #jb-log .row2{display:flex;gap:8px;align-items:flex-end;background:none;padding:0;max-width:100%}#jb-log .row2 img{width:26px;height:26px;border-radius:50%;flex:none}
+#jb-log>*{animation:jb-in .3s ease both}@keyframes jb-in{from{opacity:0;transform:translateY(8px)}}
+#jb-log .dots{display:flex;gap:4px;padding:13px 14px}.dots span{width:6px;height:6px;border-radius:50%;background:#8d8d94;animation:jb-dot 1.2s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes jb-dot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
 </style><button id="jb-btn" aria-label="Hỏi July"><img src="${AVA}" alt=""></button>
 <div id="jb" hidden><header><img src="${AVA}" alt="">Hỏi July</header><div id="jb-log"></div><form><input placeholder="Nhập câu hỏi..." maxlength="200" aria-label="Câu hỏi"></form></div>`);
   const box = document.getElementById('jb'), logBox = document.getElementById('jb-log'), input = box.querySelector('input');
@@ -203,6 +219,25 @@
       node.append(img, d);
     }
     logBox.append(node); logBox.scrollTop = logBox.scrollHeight;
+    return node;
+  };
+  // bot "đang suy nghĩ": hiện 3 chấm, rồi thay bằng câu trả lời
+  let readyAt = 0;
+  const think = text => {
+    const node = say('', false), bubble = node.lastChild;
+    bubble.className = 'dots';
+    bubble.setAttribute('aria-label', 'July đang suy nghĩ');
+    bubble.append(...[1, 2, 3].map(() => document.createElement('span')));
+    logBox.scrollTop = logBox.scrollHeight;
+    // câu dài nghĩ lâu hơn một chút; trả lời theo đúng thứ tự hỏi
+    const wait = 700 + Math.min(text.length * 12, 1300) + Math.random() * 500;
+    readyAt = Math.max(Date.now() + wait, readyAt + 300);
+    setTimeout(() => {
+      bubble.className = '';
+      bubble.removeAttribute('aria-label');
+      bubble.textContent = text;
+      logBox.scrollTop = logBox.scrollHeight;
+    }, readyAt - Date.now());
   };
   document.getElementById('jb-btn').onclick = () => { box.hidden = !box.hidden; if (!box.hidden) input.focus(); };
   box.querySelector('form').onsubmit = e => {
@@ -211,6 +246,6 @@
     if (!q) return;
     say(q, true); input.value = '';
     const a = answer(q);
-    if (a) setTimeout(() => say(a), 300);
+    if (a) think(a);
   };
 })();
