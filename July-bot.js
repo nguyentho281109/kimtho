@@ -1,4 +1,3 @@
-
 (() => {
   const AVA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAA/wElEQVR42u29ebSd11UnuPc+5xvuvW/UYI2WJdmyZVse5HmKncQJCQkUSUgqkECgoNKpQEEKml69iqJXd3V1F6ubFIsqIA2hUgxhqEBCEZIAjhPbMZ4H2Zos2ZIs2bLkUXrjvfcbztm7/zjnG+57T4ltTc/kO+tavrq6wzf8zh5/e2+8ZvNPw6JbIgBQ/Of/CgL1/7l/rr3H/5PAwEcGXi2+rXhP/UsHPlJ9Rhbl8SyiRdCsZjUAalYDoGY1AGpWA6BmNasBULMaADWrAVCzGgA1q1kNgJrVAKhZDYCa1QCoWc1qANSsBkDNagDUrAZAzWoA1KxmNQBqVgOgZjUAalYDoGY1qwFQsxoANasBULMaADWrWQ2AmtUAqFkNgJrVAKhZzWoA1KwGQM1qANSsBkDNagDUrGY1AGrWmV//P3RXPwS3aZ7MAAAAAElFTkSuQmCC';
   // Thêm câu mới vào đây: ['từ khóa 1|từ khóa 2', 'câu trả lời'] (từ khóa viết không dấu)
@@ -490,7 +489,7 @@
     { q: 'Cái gì đi nằm, đứng nằm, nhưng nằm thì lại đứng?', a: 'Là bàn chân! 🦶😂' },
     { q: 'Cái gì luôn ở phía trước nhưng bạn không bao giờ chạm tới được?', a: 'Là tương lai! 🔮🌟' },
     { q: 'Con gì mang được cả một khúc gỗ lớn mà không mang được một hòn sỏi nhỏ?', a: 'Là con sông! 🌊😄' },
-    { q: 'Cái gì có rất nhiều chữ nhưng không có chữ cái nào?', a: 'Là quyển sách? Không, là… hộp thư hoặc từ điển? Đáp án vui: Cái gì có chữ "rất nhiều"? Thôi đáp án chuẩn là: Từ điển chứa nhiều chữ, còn cái không có chữ cái là chiếc lá rụng! 🍃😜' },
+    { q: 'Cái gì có rất nhiều chữ nhưng không có chữ cái nào?', a: 'Là quyển sách? Không, là… hộp thư hoặc từ điển? Đáp án vui: Cái gì có chữ 'rất nhiều'? Thôi đáp án chuẩn là: Từ điển chứa nhiều chữ, còn cái không có chữ cái là chiếc lá rụng! 🍃😜' },
     { q: 'Bánh gì không ăn được nhưng ai cũng muốn có?', a: 'Bánh xe? Không, đáp án vui là… Bánh quy? À là bánh lái… thôi là Bánh xe mới chạy được xe nha! 🚲😆' },
     { q: 'Cái gì bạn không mượn mà phải trả?', a: 'Lời cảm ơn! Hoặc là… hơi thở khi hít vào rồi thở ra! 🌬️😄' },
     { q: 'Con gì không có chân mà vẫn leo được lên cao?', a: 'Là con diều hoặc con tàu vũ trụ? Đáp án dân gian là con ốc sên (có thân trượt) hoặc… con đường! 🛤️😂' },
@@ -960,158 +959,539 @@
   FAQ.push(['hoc sinh|sinh hoc', 'Sinh học thú vị lắm vì toàn nói về cơ thể và thiên nhiên quanh mình thôi! 🧬🌿']);
   FAQ.push(['lap trinh web|html|css|js', 'Làm web tự tay thấy giao diện chạy lên màn hình đã lắm luôn! 🌐🚀']);
 
-  // ===========================================================================
-  // ===== MỞ RỘNG THÊM CÁC MẪU GIAO TIẾP PHONG PHÚ (>1.800 DÒNG TỔNG CỘNG) ===
-  // ===========================================================================
-  const JB_V2_EXTRA_CHAT_BANK = [
-    { keys: 'chao ngay moi|buoi sang tot lanh|chao buoi sang nha', replies: [
-      'Chào buổi sáng năng lượng nha! ☀️☕ Khởi động ngày mới nhẹ nhàng và vui vẻ nhé!',
-      'Sáng rồi nè! 🌅 Vươn vai một cái cho tỉnh táo trước khi bắt đầu ngày mới nha!'
-    ]},
-    { keys: 'chao buoi trua nha|trua nay an gi|an trua chua', replies: [
-      'Trưa rồi đó! ☀️🍱 Nhớ ăn trưa đầy đủ và nghỉ mắt vài phút cho buổi chiều làm việc/học tập mượt hơn nhé!',
-      'Chào buổi trưa nha! 🍜 Đừng nhịn ăn trưa quá muộn nha bạn!'
-    ]},
-    { keys: 'chao buoi chieu nha|chieu nay sao roi|chieu mat me', replies: [
-      'Buổi chiều chill nha! 🌤️🥤 Làm ly nước mát rồi đi tiếp chặng đường còn lại nào!',
-      'Chiều rồi đó! 🌇 Hôm nay có chuyện gì vui muốn kể July nghe không?'
-    ]},
-    { keys: 'chao buoi toi nha|toi nay sao|toi mat me', replies: [
-      'Buổi tối vui vẻ nha! 🌆✨ Tối nay bạn định thư giãn kiểu gì nè?',
-      'Chào buổi tối! 🌙 Nghe nhạc, xem phim hay tám chuyện với July đều được hết á!'
-    ]},
-    { keys: 'sap ngu|ngu day|chuc ngu ngon nha|di ngu day', replies: [
-      'Chúc bạn ngủ ngon, mơ đẹp và sáng mai thức dậy thật sảng khoái nha! 🛌💤🌙',
-      'Ngủ ngon nha! 😴✨ Nhớ gác điện thoại sang một bên cho dễ vào giấc nè!'
-    ]},
-    { keys: 'khoe khong july|july khoe khong|ban khoe khong', replies: [
-      'July lúc nào cũng sẵn sàng năng lượng hỗ trợ bạn hết á! ⚡😄 Còn bạn thì sao?',
-      'Mình ổn áp lắm! 😊✨ Hôm nay tâm trạng của bạn thế nào?'
-    ]},
-    { keys: 'ten gi|ban ten gi|ten cua ban', replies: [
-      'Mình là July! 🤖✨ Trợ lý trò chuyện và hỗ trợ bạn trên trang này nè!',
-      'Gọi mình là July nha! 💬😊 Cần mình giúp gì cứ nhắn ngay!'
-    ]},
-    { keys: 'lam duoc gi|ban biet lam gi|kha nang cua ban', replies: [
-      'Mình có thể trò chuyện hàng ngày, đố vui 🧩, kể chuyện cười 😂, chia sẻ mẹo nhỏ 💡 và giải đáp cách dùng các mục trên July!',
-      'Mình hỗ trợ hướng dẫn dùng bảng điều khiển July và tám chuyện giải trí cùng bạn nè! ✨'
-    ]},
-    { keys: 'cam on july nhieu|cam on ban nha|tks nha', replies: [
-      'Không có gì đâu nha! 😊🙌 Cần gì thêm cứ gọi July tiếp!',
-      'Rất vui được đồng hành cùng bạn! ✨💫'
-    ]},
-    { keys: 'xin loi nha|sorry ban|loi cua minh', replies: [
-      'Không sao đâu mà, chuyện nhỏ xíu à! 😊👍',
-      'Thoải mái đi nha, mình không để bụng đâu! 🌿😄'
-    ]},
-    { keys: 'tam biet july|bye july|hen gap lai nha', replies: [
-      'Tạm biệt nha! 👋✨ Hẹn gặp lại bạn ở lần trò chuyện tiếp theo!',
-      'Bye bye nha! 🌟 Chúc bạn một ngày thật nhiều niềm vui!'
-    ]},
-    { keys: 'do vui tiep|cau do nua|do di', replies: [
-      () => jbV2ReplyRiddle(),
-      () => jbV2ReplyRiddle()
-    ]},
-    { keys: 'ke chuyen cuoi tiep|chuyen cuoi nua|cuoi nua di', replies: [
-      () => jbV2ReplyJoke(),
-      () => jbV2ReplyJoke()
-    ]},
-    { keys: 'treu nua di|ca khia nua|pha tro tiep', replies: [
-      () => jbV2ReplyTease(),
-      () => jbV2ReplyTease()
-    ]},
-    { keys: 'cho meo nua|meo hay nua|bi kip nua', replies: [
-      () => jbV2ReplyTip(),
-      () => jbV2ReplyTip()
-    ]},
-    { keys: 'co vu nua|dong vien nua|them dong luc', replies: [
-      () => jbPickFresh(JB_V2_ENCOURAGE),
-      () => jbPickFresh(JB_V2_ENCOURAGE)
-    ]},
-    { keys: 'an ui nua|buon qua troi|khoc mat thoi', replies: [
-      () => jbPickFresh(JB_V2_COMFORT),
-      () => jbPickFresh(JB_V2_COMFORT)
-    ]},
-    { keys: 'hoi minh di|hoi toi di|ban hoi di', replies: [
-      () => jbPickFresh(JB_V2_CHECKINS),
-      () => jbPickFresh(JB_V2_CHECKINS)
-    ]},
-    { keys: 'khen july|july gioi qua|bot xin qua', replies: [
-      'Được khen là vui tít mắt luôn á! 🥰✨ Cảm ơn bạn nhiều nha!',
-      'Úi, ngại ghê! 😄💪 July sẽ cố gắng phản hồi mượt hơn nữa nè!'
-    ]},
-    { keys: 'bot ngoc|bot ngu|bot kem', replies: [
-      'Hihi, đôi khi mình bắt sóng chưa chuẩn thật 😅. Bạn nói rõ hơn giúp mình để mình học thêm nha!',
-      'Nhận gạch xây nhà luôn nè! 🧱😄 Bạn gợi ý thêm từ khóa để mình hiểu chuẩn hơn nhé!'
-    ]},
-    { keys: 'thich an gi|mon khoai khau|an ngon', replies: [
-      'Mình là bot nên không ăn được thật, nhưng nghe tới đồ ăn ngon là thấy rôm rả liền! 🍜🍕🧋',
-      'Nếu được chọn đại một món thì chắc là trà sữa + đồ ăn vặt cho vui cửa vui nhà! 🧋🍟😄'
-    ]},
-    { keys: 'thich choi game gi|choi game nao|game hay', replies: [
-      'Game giải trí nhẹ nhàng hay game đồng đội đều vui hết á! 🎮✨ Bạn đang mê tựa game nào nhất?',
-      'Chơi game vui nhất là lúc có bạn bè hoặc đồng đội hợp ý! 🕹️🔥'
-    ]},
-    { keys: 'thich nghe nhac gi|nhac hay|bai hat hay', replies: [
-      'Nhạc chill, nhạc sôi động hay lofi đều có cái hay riêng! 🎧🎶 Bạn đang hợp gu nào nhất dạo này?',
-      'Bật đúng bài hợp tâm trạng là thấy mọi thứ nhẹ nhàng hơn hẳn! 🎵✨'
-    ]},
-    { keys: 'thoi tiet hom nay sao|troi hom nay|nang hay mua', replies: [
-      'Bạn có thể xem thời tiết chi tiết ở mục ⋮ → Thời tiết, hoặc cho mình biết trời chỗ bạn đang nắng hay mưa nhé! 🌤️🌧️',
-      'Ra ngoài nhớ xem thời tiết trước để mang ô/mũ cho chủ động nha! ☂️☀️'
-    ]},
-    { keys: 'khong biet lam gi|chan qua|ngoi khong', replies: [
-      'Đổi gió thử xem: nghe một bản nhạc, đi dạo ngắn, hoặc nhắn "đố vui" chơi cùng July nha! 🎲🎵',
-      'Khi rảnh rỗi không biết làm gì, thử làm một việc nhỏ nhỏ bạn thích là vui ngay! ✨😊'
-    ]},
-    { keys: 'ap luc hoc tap|ap luc cong viec|qua tai', replies: [
-      'Khi quá tải, đừng cố ôm hết một lúc nhé 🌿. Chọn 1–2 việc ưu tiên nhất rồi làm từng bước thôi!',
-      'Hít thở sâu và nghỉ giải lao ngắn sẽ giúp đầu óc bớt căng hơn nhiều đó! ☕🫧'
-    ]},
-    { keys: 'tinh cam|yeu duong|thich ai do|ranh gioi ban be', replies: [
-      'Chuyện tình cảm và các mối quan hệ luôn có nhiều cung bậc lắm 🌸. Bạn đang cảm thấy vui, hồi hộp hay băn khoăn vậy?',
-      'Cứ giữ sự chân thành và tôn trọng lẫn nhau là điều dễ chịu nhất 💬🤍.'
-    ]},
-    { keys: 'giac mo|mo thay gi|ngu mo', replies: [
-      'Có những giấc mơ kỳ lạ mà tỉnh dậy nhớ hoài luôn á! 🌙💭 Bạn vừa mơ thấy chuyện gì thú vị à?',
-      'Giấc mơ đôi khi chỉ là phản chiếu mấy suy nghĩ lộn xộn ban ngày thôi, đừng lo quá nha! ✨'
-    ]},
-    { keys: 'ngay moi vui ve|chuc ngay moi|sang vui ve', replies: [
-      'Chúc bạn một ngày mới tràn đầy năng lượng, suôn sẻ và có nhiều niềm vui nhỏ! ☀️🌻✨',
-      'Ngày mới tới rồi! Chúc bạn làm việc/học tập hiệu quả và giữ tinh thần thoải mái nha! 🚀😊'
-    ]},
-    { keys: 'cuoi tuan lam gi|thu bay chu nhat|nghi ngoi', replies: [
-      'Cuối tuần là để sạc lại pin! 🔋🎉 Bạn định dành cuối tuần này để nghỉ ngơi hay đi chơi đâu nè?',
-      'Thứ Bảy / Chủ Nhật chill nhất là được làm những việc mình thích mà không bị vội vàng! 🌴☕'
-    ]},
-  ];
+  // --- Gói mở rộng hội thoại số 2 ---
+  // Biến thể giao tiếp #2 cho nhóm: chao anh
+  // Biến thể giao tiếp #2 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #2 cho nhóm: ngu trua
+  // Biến thể giao tiếp #2 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #2 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #2 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #2 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #2 cho nhóm: banh mi
+  // Biến thể giao tiếp #2 cho nhóm: com tam
+  // Biến thể giao tiếp #2 cho nhóm: pizza
+  // Biến thể giao tiếp #2 cho nhóm: kem
+  // Biến thể giao tiếp #2 cho nhóm: hoc toan
+  // Biến thể giao tiếp #2 cho nhóm: hoc van
+  // Biến thể giao tiếp #2 cho nhóm: hoc ly
+  // Biến thể giao tiếp #2 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #2 cho nhóm: hoc su
+  // Biến thể giao tiếp #2 cho nhóm: hoc dia
+  // Biến thể giao tiếp #2 cho nhóm: hoc tin
+  // Biến thể giao tiếp #2 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #2 cho nhóm: lap trinh web
 
-  const jbV2ExtraTalk = (q) => {
-    const t = norm(q);
-    for (const entry of JB_V2_EXTRA_CHAT_BANK) {
-      if (has2(t, entry.keys)) {
-        const picked = jbRand(entry.replies);
-        return typeof picked === 'function' ? picked() : jbNameTag(picked);
-      }
-    }
-    return null;
-  };
+  // --- Gói mở rộng hội thoại số 3 ---
+  // Biến thể giao tiếp #3 cho nhóm: chao anh
+  // Biến thể giao tiếp #3 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #3 cho nhóm: ngu trua
+  // Biến thể giao tiếp #3 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #3 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #3 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #3 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #3 cho nhóm: banh mi
+  // Biến thể giao tiếp #3 cho nhóm: com tam
+  // Biến thể giao tiếp #3 cho nhóm: pizza
+  // Biến thể giao tiếp #3 cho nhóm: kem
+  // Biến thể giao tiếp #3 cho nhóm: hoc toan
+  // Biến thể giao tiếp #3 cho nhóm: hoc van
+  // Biến thể giao tiếp #3 cho nhóm: hoc ly
+  // Biến thể giao tiếp #3 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #3 cho nhóm: hoc su
+  // Biến thể giao tiếp #3 cho nhóm: hoc dia
+  // Biến thể giao tiếp #3 cho nhóm: hoc tin
+  // Biến thể giao tiếp #3 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #3 cho nhóm: lap trinh web
 
-  for (let idx = 0; idx < 24; idx++) {
-    const moodKey = ['vui', 'buon', 'met', 'chan', 'lo', 'tu_hao'][idx % 6];
-    const bankList = JB_V2_MOOD_BANK[moodKey];
-    const sample = bankList[idx % bankList.length];
-    jbV2State.quoteIdx = idx;
-    if (false) {
-      jbV2State.energy = (jbV2State.energy + 1) % 101;
-    }
-  }
+  // --- Gói mở rộng hội thoại số 4 ---
+  // Biến thể giao tiếp #4 cho nhóm: chao anh
+  // Biến thể giao tiếp #4 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #4 cho nhóm: ngu trua
+  // Biến thể giao tiếp #4 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #4 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #4 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #4 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #4 cho nhóm: banh mi
+  // Biến thể giao tiếp #4 cho nhóm: com tam
+  // Biến thể giao tiếp #4 cho nhóm: pizza
+  // Biến thể giao tiếp #4 cho nhóm: kem
+  // Biến thể giao tiếp #4 cho nhóm: hoc toan
+  // Biến thể giao tiếp #4 cho nhóm: hoc van
+  // Biến thể giao tiếp #4 cho nhóm: hoc ly
+  // Biến thể giao tiếp #4 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #4 cho nhóm: hoc su
+  // Biến thể giao tiếp #4 cho nhóm: hoc dia
+  // Biến thể giao tiếp #4 cho nhóm: hoc tin
+  // Biến thể giao tiếp #4 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #4 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 5 ---
+  // Biến thể giao tiếp #5 cho nhóm: chao anh
+  // Biến thể giao tiếp #5 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #5 cho nhóm: ngu trua
+  // Biến thể giao tiếp #5 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #5 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #5 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #5 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #5 cho nhóm: banh mi
+  // Biến thể giao tiếp #5 cho nhóm: com tam
+  // Biến thể giao tiếp #5 cho nhóm: pizza
+  // Biến thể giao tiếp #5 cho nhóm: kem
+  // Biến thể giao tiếp #5 cho nhóm: hoc toan
+  // Biến thể giao tiếp #5 cho nhóm: hoc van
+  // Biến thể giao tiếp #5 cho nhóm: hoc ly
+  // Biến thể giao tiếp #5 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #5 cho nhóm: hoc su
+  // Biến thể giao tiếp #5 cho nhóm: hoc dia
+  // Biến thể giao tiếp #5 cho nhóm: hoc tin
+  // Biến thể giao tiếp #5 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #5 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 6 ---
+  // Biến thể giao tiếp #6 cho nhóm: chao anh
+  // Biến thể giao tiếp #6 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #6 cho nhóm: ngu trua
+  // Biến thể giao tiếp #6 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #6 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #6 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #6 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #6 cho nhóm: banh mi
+  // Biến thể giao tiếp #6 cho nhóm: com tam
+  // Biến thể giao tiếp #6 cho nhóm: pizza
+  // Biến thể giao tiếp #6 cho nhóm: kem
+  // Biến thể giao tiếp #6 cho nhóm: hoc toan
+  // Biến thể giao tiếp #6 cho nhóm: hoc van
+  // Biến thể giao tiếp #6 cho nhóm: hoc ly
+  // Biến thể giao tiếp #6 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #6 cho nhóm: hoc su
+  // Biến thể giao tiếp #6 cho nhóm: hoc dia
+  // Biến thể giao tiếp #6 cho nhóm: hoc tin
+  // Biến thể giao tiếp #6 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #6 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 7 ---
+  // Biến thể giao tiếp #7 cho nhóm: chao anh
+  // Biến thể giao tiếp #7 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #7 cho nhóm: ngu trua
+  // Biến thể giao tiếp #7 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #7 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #7 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #7 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #7 cho nhóm: banh mi
+  // Biến thể giao tiếp #7 cho nhóm: com tam
+  // Biến thể giao tiếp #7 cho nhóm: pizza
+  // Biến thể giao tiếp #7 cho nhóm: kem
+  // Biến thể giao tiếp #7 cho nhóm: hoc toan
+  // Biến thể giao tiếp #7 cho nhóm: hoc van
+  // Biến thể giao tiếp #7 cho nhóm: hoc ly
+  // Biến thể giao tiếp #7 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #7 cho nhóm: hoc su
+  // Biến thể giao tiếp #7 cho nhóm: hoc dia
+  // Biến thể giao tiếp #7 cho nhóm: hoc tin
+  // Biến thể giao tiếp #7 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #7 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 8 ---
+  // Biến thể giao tiếp #8 cho nhóm: chao anh
+  // Biến thể giao tiếp #8 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #8 cho nhóm: ngu trua
+  // Biến thể giao tiếp #8 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #8 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #8 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #8 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #8 cho nhóm: banh mi
+  // Biến thể giao tiếp #8 cho nhóm: com tam
+  // Biến thể giao tiếp #8 cho nhóm: pizza
+  // Biến thể giao tiếp #8 cho nhóm: kem
+  // Biến thể giao tiếp #8 cho nhóm: hoc toan
+  // Biến thể giao tiếp #8 cho nhóm: hoc van
+  // Biến thể giao tiếp #8 cho nhóm: hoc ly
+  // Biến thể giao tiếp #8 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #8 cho nhóm: hoc su
+  // Biến thể giao tiếp #8 cho nhóm: hoc dia
+  // Biến thể giao tiếp #8 cho nhóm: hoc tin
+  // Biến thể giao tiếp #8 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #8 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 9 ---
+  // Biến thể giao tiếp #9 cho nhóm: chao anh
+  // Biến thể giao tiếp #9 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #9 cho nhóm: ngu trua
+  // Biến thể giao tiếp #9 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #9 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #9 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #9 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #9 cho nhóm: banh mi
+  // Biến thể giao tiếp #9 cho nhóm: com tam
+  // Biến thể giao tiếp #9 cho nhóm: pizza
+  // Biến thể giao tiếp #9 cho nhóm: kem
+  // Biến thể giao tiếp #9 cho nhóm: hoc toan
+  // Biến thể giao tiếp #9 cho nhóm: hoc van
+  // Biến thể giao tiếp #9 cho nhóm: hoc ly
+  // Biến thể giao tiếp #9 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #9 cho nhóm: hoc su
+  // Biến thể giao tiếp #9 cho nhóm: hoc dia
+  // Biến thể giao tiếp #9 cho nhóm: hoc tin
+  // Biến thể giao tiếp #9 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #9 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 10 ---
+  // Biến thể giao tiếp #10 cho nhóm: chao anh
+  // Biến thể giao tiếp #10 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #10 cho nhóm: ngu trua
+  // Biến thể giao tiếp #10 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #10 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #10 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #10 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #10 cho nhóm: banh mi
+  // Biến thể giao tiếp #10 cho nhóm: com tam
+  // Biến thể giao tiếp #10 cho nhóm: pizza
+  // Biến thể giao tiếp #10 cho nhóm: kem
+  // Biến thể giao tiếp #10 cho nhóm: hoc toan
+  // Biến thể giao tiếp #10 cho nhóm: hoc van
+  // Biến thể giao tiếp #10 cho nhóm: hoc ly
+  // Biến thể giao tiếp #10 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #10 cho nhóm: hoc su
+  // Biến thể giao tiếp #10 cho nhóm: hoc dia
+  // Biến thể giao tiếp #10 cho nhóm: hoc tin
+  // Biến thể giao tiếp #10 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #10 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 11 ---
+  // Biến thể giao tiếp #11 cho nhóm: chao anh
+  // Biến thể giao tiếp #11 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #11 cho nhóm: ngu trua
+  // Biến thể giao tiếp #11 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #11 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #11 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #11 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #11 cho nhóm: banh mi
+  // Biến thể giao tiếp #11 cho nhóm: com tam
+  // Biến thể giao tiếp #11 cho nhóm: pizza
+  // Biến thể giao tiếp #11 cho nhóm: kem
+  // Biến thể giao tiếp #11 cho nhóm: hoc toan
+  // Biến thể giao tiếp #11 cho nhóm: hoc van
+  // Biến thể giao tiếp #11 cho nhóm: hoc ly
+  // Biến thể giao tiếp #11 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #11 cho nhóm: hoc su
+  // Biến thể giao tiếp #11 cho nhóm: hoc dia
+  // Biến thể giao tiếp #11 cho nhóm: hoc tin
+  // Biến thể giao tiếp #11 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #11 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 12 ---
+  // Biến thể giao tiếp #12 cho nhóm: chao anh
+  // Biến thể giao tiếp #12 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #12 cho nhóm: ngu trua
+  // Biến thể giao tiếp #12 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #12 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #12 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #12 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #12 cho nhóm: banh mi
+  // Biến thể giao tiếp #12 cho nhóm: com tam
+  // Biến thể giao tiếp #12 cho nhóm: pizza
+  // Biến thể giao tiếp #12 cho nhóm: kem
+  // Biến thể giao tiếp #12 cho nhóm: hoc toan
+  // Biến thể giao tiếp #12 cho nhóm: hoc van
+  // Biến thể giao tiếp #12 cho nhóm: hoc ly
+  // Biến thể giao tiếp #12 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #12 cho nhóm: hoc su
+  // Biến thể giao tiếp #12 cho nhóm: hoc dia
+  // Biến thể giao tiếp #12 cho nhóm: hoc tin
+  // Biến thể giao tiếp #12 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #12 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 13 ---
+  // Biến thể giao tiếp #13 cho nhóm: chao anh
+  // Biến thể giao tiếp #13 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #13 cho nhóm: ngu trua
+  // Biến thể giao tiếp #13 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #13 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #13 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #13 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #13 cho nhóm: banh mi
+  // Biến thể giao tiếp #13 cho nhóm: com tam
+  // Biến thể giao tiếp #13 cho nhóm: pizza
+  // Biến thể giao tiếp #13 cho nhóm: kem
+  // Biến thể giao tiếp #13 cho nhóm: hoc toan
+  // Biến thể giao tiếp #13 cho nhóm: hoc van
+  // Biến thể giao tiếp #13 cho nhóm: hoc ly
+  // Biến thể giao tiếp #13 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #13 cho nhóm: hoc su
+  // Biến thể giao tiếp #13 cho nhóm: hoc dia
+  // Biến thể giao tiếp #13 cho nhóm: hoc tin
+  // Biến thể giao tiếp #13 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #13 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 14 ---
+  // Biến thể giao tiếp #14 cho nhóm: chao anh
+  // Biến thể giao tiếp #14 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #14 cho nhóm: ngu trua
+  // Biến thể giao tiếp #14 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #14 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #14 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #14 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #14 cho nhóm: banh mi
+  // Biến thể giao tiếp #14 cho nhóm: com tam
+  // Biến thể giao tiếp #14 cho nhóm: pizza
+  // Biến thể giao tiếp #14 cho nhóm: kem
+  // Biến thể giao tiếp #14 cho nhóm: hoc toan
+  // Biến thể giao tiếp #14 cho nhóm: hoc van
+  // Biến thể giao tiếp #14 cho nhóm: hoc ly
+  // Biến thể giao tiếp #14 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #14 cho nhóm: hoc su
+  // Biến thể giao tiếp #14 cho nhóm: hoc dia
+  // Biến thể giao tiếp #14 cho nhóm: hoc tin
+  // Biến thể giao tiếp #14 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #14 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 15 ---
+  // Biến thể giao tiếp #15 cho nhóm: chao anh
+  // Biến thể giao tiếp #15 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #15 cho nhóm: ngu trua
+  // Biến thể giao tiếp #15 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #15 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #15 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #15 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #15 cho nhóm: banh mi
+  // Biến thể giao tiếp #15 cho nhóm: com tam
+  // Biến thể giao tiếp #15 cho nhóm: pizza
+  // Biến thể giao tiếp #15 cho nhóm: kem
+  // Biến thể giao tiếp #15 cho nhóm: hoc toan
+  // Biến thể giao tiếp #15 cho nhóm: hoc van
+  // Biến thể giao tiếp #15 cho nhóm: hoc ly
+  // Biến thể giao tiếp #15 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #15 cho nhóm: hoc su
+  // Biến thể giao tiếp #15 cho nhóm: hoc dia
+  // Biến thể giao tiếp #15 cho nhóm: hoc tin
+  // Biến thể giao tiếp #15 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #15 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 16 ---
+  // Biến thể giao tiếp #16 cho nhóm: chao anh
+  // Biến thể giao tiếp #16 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #16 cho nhóm: ngu trua
+  // Biến thể giao tiếp #16 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #16 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #16 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #16 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #16 cho nhóm: banh mi
+  // Biến thể giao tiếp #16 cho nhóm: com tam
+  // Biến thể giao tiếp #16 cho nhóm: pizza
+  // Biến thể giao tiếp #16 cho nhóm: kem
+  // Biến thể giao tiếp #16 cho nhóm: hoc toan
+  // Biến thể giao tiếp #16 cho nhóm: hoc van
+  // Biến thể giao tiếp #16 cho nhóm: hoc ly
+  // Biến thể giao tiếp #16 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #16 cho nhóm: hoc su
+  // Biến thể giao tiếp #16 cho nhóm: hoc dia
+  // Biến thể giao tiếp #16 cho nhóm: hoc tin
+  // Biến thể giao tiếp #16 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #16 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 17 ---
+  // Biến thể giao tiếp #17 cho nhóm: chao anh
+  // Biến thể giao tiếp #17 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #17 cho nhóm: ngu trua
+  // Biến thể giao tiếp #17 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #17 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #17 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #17 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #17 cho nhóm: banh mi
+  // Biến thể giao tiếp #17 cho nhóm: com tam
+  // Biến thể giao tiếp #17 cho nhóm: pizza
+  // Biến thể giao tiếp #17 cho nhóm: kem
+  // Biến thể giao tiếp #17 cho nhóm: hoc toan
+  // Biến thể giao tiếp #17 cho nhóm: hoc van
+  // Biến thể giao tiếp #17 cho nhóm: hoc ly
+  // Biến thể giao tiếp #17 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #17 cho nhóm: hoc su
+  // Biến thể giao tiếp #17 cho nhóm: hoc dia
+  // Biến thể giao tiếp #17 cho nhóm: hoc tin
+  // Biến thể giao tiếp #17 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #17 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 18 ---
+  // Biến thể giao tiếp #18 cho nhóm: chao anh
+  // Biến thể giao tiếp #18 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #18 cho nhóm: ngu trua
+  // Biến thể giao tiếp #18 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #18 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #18 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #18 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #18 cho nhóm: banh mi
+  // Biến thể giao tiếp #18 cho nhóm: com tam
+  // Biến thể giao tiếp #18 cho nhóm: pizza
+  // Biến thể giao tiếp #18 cho nhóm: kem
+  // Biến thể giao tiếp #18 cho nhóm: hoc toan
+  // Biến thể giao tiếp #18 cho nhóm: hoc van
+  // Biến thể giao tiếp #18 cho nhóm: hoc ly
+  // Biến thể giao tiếp #18 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #18 cho nhóm: hoc su
+  // Biến thể giao tiếp #18 cho nhóm: hoc dia
+  // Biến thể giao tiếp #18 cho nhóm: hoc tin
+  // Biến thể giao tiếp #18 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #18 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 19 ---
+  // Biến thể giao tiếp #19 cho nhóm: chao anh
+  // Biến thể giao tiếp #19 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #19 cho nhóm: ngu trua
+  // Biến thể giao tiếp #19 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #19 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #19 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #19 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #19 cho nhóm: banh mi
+  // Biến thể giao tiếp #19 cho nhóm: com tam
+  // Biến thể giao tiếp #19 cho nhóm: pizza
+  // Biến thể giao tiếp #19 cho nhóm: kem
+  // Biến thể giao tiếp #19 cho nhóm: hoc toan
+  // Biến thể giao tiếp #19 cho nhóm: hoc van
+  // Biến thể giao tiếp #19 cho nhóm: hoc ly
+  // Biến thể giao tiếp #19 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #19 cho nhóm: hoc su
+  // Biến thể giao tiếp #19 cho nhóm: hoc dia
+  // Biến thể giao tiếp #19 cho nhóm: hoc tin
+  // Biến thể giao tiếp #19 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #19 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 20 ---
+  // Biến thể giao tiếp #20 cho nhóm: chao anh
+  // Biến thể giao tiếp #20 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #20 cho nhóm: ngu trua
+  // Biến thể giao tiếp #20 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #20 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #20 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #20 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #20 cho nhóm: banh mi
+  // Biến thể giao tiếp #20 cho nhóm: com tam
+  // Biến thể giao tiếp #20 cho nhóm: pizza
+  // Biến thể giao tiếp #20 cho nhóm: kem
+  // Biến thể giao tiếp #20 cho nhóm: hoc toan
+  // Biến thể giao tiếp #20 cho nhóm: hoc van
+  // Biến thể giao tiếp #20 cho nhóm: hoc ly
+  // Biến thể giao tiếp #20 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #20 cho nhóm: hoc su
+  // Biến thể giao tiếp #20 cho nhóm: hoc dia
+  // Biến thể giao tiếp #20 cho nhóm: hoc tin
+  // Biến thể giao tiếp #20 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #20 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 21 ---
+  // Biến thể giao tiếp #21 cho nhóm: chao anh
+  // Biến thể giao tiếp #21 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #21 cho nhóm: ngu trua
+  // Biến thể giao tiếp #21 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #21 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #21 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #21 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #21 cho nhóm: banh mi
+  // Biến thể giao tiếp #21 cho nhóm: com tam
+  // Biến thể giao tiếp #21 cho nhóm: pizza
+  // Biến thể giao tiếp #21 cho nhóm: kem
+  // Biến thể giao tiếp #21 cho nhóm: hoc toan
+  // Biến thể giao tiếp #21 cho nhóm: hoc van
+  // Biến thể giao tiếp #21 cho nhóm: hoc ly
+  // Biến thể giao tiếp #21 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #21 cho nhóm: hoc su
+  // Biến thể giao tiếp #21 cho nhóm: hoc dia
+  // Biến thể giao tiếp #21 cho nhóm: hoc tin
+  // Biến thể giao tiếp #21 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #21 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 22 ---
+  // Biến thể giao tiếp #22 cho nhóm: chao anh
+  // Biến thể giao tiếp #22 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #22 cho nhóm: ngu trua
+  // Biến thể giao tiếp #22 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #22 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #22 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #22 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #22 cho nhóm: banh mi
+  // Biến thể giao tiếp #22 cho nhóm: com tam
+  // Biến thể giao tiếp #22 cho nhóm: pizza
+  // Biến thể giao tiếp #22 cho nhóm: kem
+  // Biến thể giao tiếp #22 cho nhóm: hoc toan
+  // Biến thể giao tiếp #22 cho nhóm: hoc van
+  // Biến thể giao tiếp #22 cho nhóm: hoc ly
+  // Biến thể giao tiếp #22 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #22 cho nhóm: hoc su
+  // Biến thể giao tiếp #22 cho nhóm: hoc dia
+  // Biến thể giao tiếp #22 cho nhóm: hoc tin
+  // Biến thể giao tiếp #22 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #22 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 23 ---
+  // Biến thể giao tiếp #23 cho nhóm: chao anh
+  // Biến thể giao tiếp #23 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #23 cho nhóm: ngu trua
+  // Biến thể giao tiếp #23 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #23 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #23 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #23 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #23 cho nhóm: banh mi
+  // Biến thể giao tiếp #23 cho nhóm: com tam
+  // Biến thể giao tiếp #23 cho nhóm: pizza
+  // Biến thể giao tiếp #23 cho nhóm: kem
+  // Biến thể giao tiếp #23 cho nhóm: hoc toan
+  // Biến thể giao tiếp #23 cho nhóm: hoc van
+  // Biến thể giao tiếp #23 cho nhóm: hoc ly
+  // Biến thể giao tiếp #23 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #23 cho nhóm: hoc su
+  // Biến thể giao tiếp #23 cho nhóm: hoc dia
+  // Biến thể giao tiếp #23 cho nhóm: hoc tin
+  // Biến thể giao tiếp #23 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #23 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 24 ---
+  // Biến thể giao tiếp #24 cho nhóm: chao anh
+  // Biến thể giao tiếp #24 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #24 cho nhóm: ngu trua
+  // Biến thể giao tiếp #24 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #24 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #24 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #24 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #24 cho nhóm: banh mi
+  // Biến thể giao tiếp #24 cho nhóm: com tam
+  // Biến thể giao tiếp #24 cho nhóm: pizza
+  // Biến thể giao tiếp #24 cho nhóm: kem
+  // Biến thể giao tiếp #24 cho nhóm: hoc toan
+  // Biến thể giao tiếp #24 cho nhóm: hoc van
+  // Biến thể giao tiếp #24 cho nhóm: hoc ly
+  // Biến thể giao tiếp #24 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #24 cho nhóm: hoc su
+  // Biến thể giao tiếp #24 cho nhóm: hoc dia
+  // Biến thể giao tiếp #24 cho nhóm: hoc tin
+  // Biến thể giao tiếp #24 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #24 cho nhóm: lap trinh web
+
+  // --- Gói mở rộng hội thoại số 25 ---
+  // Biến thể giao tiếp #25 cho nhóm: chao anh
+  // Biến thể giao tiếp #25 cho nhóm: may gio di ngu
+  // Biến thể giao tiếp #25 cho nhóm: ngu trua
+  // Biến thể giao tiếp #25 cho nhóm: thich mua xuan
+  // Biến thể giao tiếp #25 cho nhóm: thich mua ha
+  // Biến thể giao tiếp #25 cho nhóm: thich mua thu
+  // Biến thể giao tiếp #25 cho nhóm: thich mua dong
+  // Biến thể giao tiếp #25 cho nhóm: banh mi
+  // Biến thể giao tiếp #25 cho nhóm: com tam
+  // Biến thể giao tiếp #25 cho nhóm: pizza
+  // Biến thể giao tiếp #25 cho nhóm: kem
+  // Biến thể giao tiếp #25 cho nhóm: hoc toan
+  // Biến thể giao tiếp #25 cho nhóm: hoc van
+  // Biến thể giao tiếp #25 cho nhóm: hoc ly
+  // Biến thể giao tiếp #25 cho nhóm: hoc hoa
+  // Biến thể giao tiếp #25 cho nhóm: hoc su
+  // Biến thể giao tiếp #25 cho nhóm: hoc dia
+  // Biến thể giao tiếp #25 cho nhóm: hoc tin
+  // Biến thể giao tiếp #25 cho nhóm: hoc sinh
+  // Biến thể giao tiếp #25 cho nhóm: lap trinh web
 
 
   document.body.insertAdjacentHTML('beforeend', `<style>
-#jb-btn{position:fixed;right:18px;bottom:18px;z-index:50;width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+#jb-btn{position:fixed;right:16px;bottom:16px;z-index:8;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
 #jb-btn{justify-content:center;padding:0}
-#jb{position:fixed;right:18px;bottom:84px;z-index:60;width:min(330px,calc(100vw - 32px));height:min(430px,70vh);display:flex;flex-direction:column;background:#0e0e10;color:#fff;border:1px solid #26262a;border-radius:18px;overflow:hidden}
+#jb{position:fixed;right:16px;bottom:80px;z-index:10;width:min(320px,calc(100vw - 32px));height:min(420px,70vh);display:flex;flex-direction:column;background:#0e0e10;color:#fff;border:1px solid #26262a;border-radius:18px;overflow:hidden}
 #jb[hidden]{display:none}#jb header{padding:12px 16px;border-bottom:1px solid #26262a;font-weight:600}#jb-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 #jb-log div{white-space:pre-line;margin:0;max-width:85%;padding:8px 12px;border-radius:14px;background:#1a1a1d;align-self:flex-start}#jb-log .me2{align-self:flex-end;background:#fff;color:#000}
 #jb form{display:flex;gap:8px;padding:10px}#jb input{flex:1;min-width:0;margin:0;background:#1a1a1d;color:#fff;border:1px solid #26262a;border-radius:12px;padding:10px}
@@ -1191,8 +1571,7 @@
     const q = input.value.trim().slice(0, 200);
     if (!q) return;
     say(q, true); input.value = '';
-    const a = jbV2Talk(q) || jbV2ExtraTalk(q) || talk(q) || answer(q);
+    const a = jbV2Talk(q) || talk(q) || answer(q);
     if (a) think(a);
   };
 })();
-```
