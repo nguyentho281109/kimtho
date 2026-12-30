@@ -489,7 +489,7 @@
     { q: 'Cái gì đi nằm, đứng nằm, nhưng nằm thì lại đứng?', a: 'Là bàn chân! 🦶😂' },
     { q: 'Cái gì luôn ở phía trước nhưng bạn không bao giờ chạm tới được?', a: 'Là tương lai! 🔮🌟' },
     { q: 'Con gì mang được cả một khúc gỗ lớn mà không mang được một hòn sỏi nhỏ?', a: 'Là con sông! 🌊😄' },
-    { q: 'Cái gì có rất nhiều chữ nhưng không có chữ cái nào?', a: 'Là quyển sách? Không, là… hộp thư hoặc từ điển? Đáp án vui: Cái gì có chữ 'rất nhiều'? Thôi đáp án chuẩn là: Từ điển chứa nhiều chữ, còn cái không có chữ cái là chiếc lá rụng! 🍃😜' },
+    { q: 'Cái gì có răng mà không biết cắn?', a: 'Là cái lược! 💇😄' },
     { q: 'Bánh gì không ăn được nhưng ai cũng muốn có?', a: 'Bánh xe? Không, đáp án vui là… Bánh quy? À là bánh lái… thôi là Bánh xe mới chạy được xe nha! 🚲😆' },
     { q: 'Cái gì bạn không mượn mà phải trả?', a: 'Lời cảm ơn! Hoặc là… hơi thở khi hít vào rồi thở ra! 🌬️😄' },
     { q: 'Con gì không có chân mà vẫn leo được lên cao?', a: 'Là con diều hoặc con tàu vũ trụ? Đáp án dân gian là con ốc sên (có thân trượt) hoặc… con đường! 🛤️😂' },
