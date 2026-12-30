@@ -1,5 +1,6 @@
+
 (() => {
-  const AVA = 'data:image/png;base64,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';
+  const AVA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAA/wElEQVR42u29ebSd11UnuPc+5xvuvW/UYI2WJdmyZVse5HmKncQJCQkUSUgqkECgoNKpQEEKml69iqJXd3V1F6ubFIsqIA2hUgxhqEBCEZIAjhPbMZ4H2Zos2ZIs2bLkUXrjvfcbztm7/zjnG+57T4ltTc/kO+tavrq6wzf8zh5/e2+8ZvNPw6JbIgBQ/Of/CgL1/7l/rr3H/5PAwEcGXi2+rXhP/UsHPlJ9Rhbl8SyiRdCsZjUAalYDoGY1AGpWA6BmNasBULMaADWrAVCzGgA1q1kNgJrVAKhZDYCa1QCoWc1qANSsBkDNagDUrAZAzWoA1KxmNQBqVgOgZjUAalYDoGY1qwFQsxoANasBULMaADWrWQ2AmtUAqFkNgJrVAKhZzWoA1KwGQM1qANSsBkDNagDUrGY1AGrWmV//P3RXPwS3aZ7MAAAAAElFTkSuQmCC';
   // Thêm câu mới vào đây: ['từ khóa 1|từ khóa 2', 'câu trả lời'] (từ khóa viết không dấu)
   const FAQ = [
     ['xin chao|chao ban|chao|hello|hi|helo|alo|hey', ['Chào bạn! Mình giúp gì được cho bạn?', 'Xin chào! Bạn muốn hỏi gì về July?', 'Hi bạn, mình nghe đây!']],
@@ -358,6 +359,348 @@
     return null;
   };
 
+  // ===== MỞ RỘNG GIAO TIẾP ĐỜI THƯỜNG, TÂM SỰ, AN ỦI, TRÊU CHỌC & ĐỘNG VIÊN (GIỮ NGUYÊN CODE CŨ) =====
+  const memState = {
+    lastMood: '',
+    lastCrushNote: '',
+    lastJokeIndex: 0,
+    lastRoastIndex: 0,
+    lastEncouragementIndex: 0,
+    lastCheckInIndex: 0,
+    turns: 0
+  };
+
+  const withName = msg => myName ? msg.replace(/\bbạn\b/g, myName) : msg;
+
+  const TEASE_LINES = [
+    'Nghe giọng này là biết sắp có chuyện thú vị rồi nè, khai thật đi!',
+    'Ủa, nay tự tin ghê ha. Có chuyện gì làm bạn phấn khởi vậy?',
+    'Nói vậy là đang muốn trêu July hay đang cần đồng minh đây?',
+    'Nghe có vẻ hơi "kịch tính" rồi đó. Kể tiếp xem nào!',
+    'Ủa ủa, nghe giống như vừa làm được điều gì đó oách lắm hả?',
+    'July ghi nhận độ "tự luyến" nhẹ này nha, kể thêm chi tiết đi!',
+    'Thế rốt cuộc là bạn kể để khoe hay để nhờ July cổ vũ đây?',
+    'Nghe tới đây là thấy giống phim dài tập rồi đó, tập tiếp theo sao nè?'
+  ];
+
+  const COMFORT_LINES = [
+    'Mình hiểu là lúc này mọi thứ hơi nặng nề. Bạn không cần phải cố tỏ ra ổn ngay lập tức đâu.',
+    'Nếu hôm nay chưa suôn sẻ như mong đợi, cứ cho mình một khoảng lặng nhỏ để thở đã nhé.',
+    'Cảm xúc thất vọng hay buồn bã là chuyện rất bình thường. Bạn cứ nói ra cho nhẹ lòng.',
+    'Đừng tự trách mình quá khắt khe nha. Ai cũng có những ngày chậm nhịp hoặc vấp ngã.',
+    'Khi lòng đang rối, thử làm một việc nhỏ nhẹ nhàng như uống ngụm nước mát hay rửa mặt xem sao.',
+    'Mình ở đây lắng nghe bạn kể tiếp. Từng chút một cũng được, không ai vội cả.',
+    'Có những chuyện chỉ cần được nói ra thành lời là đã bớt nặng đi một phần rồi.',
+    'Nếu chuyện này liên quan tới gia đình, bạn bè hay áp lực trường lớp, chia sẻ với người lớn đáng tin cậy cũng là một lựa chọn tốt nha.'
+  ];
+
+  const ENCOURAGE_LINES = [
+    'Bạn đã đi được tới đây rồi, đừng đánh giá thấp nỗ lực nhỏ mỗi ngày của mình nhé.',
+    'Cứ làm xong từng bước trước mắt thôi, nhìn cả núi việc một lúc dễ bị ngợp lắm.',
+    'Sai một nhịp không có nghĩa là hỏng cả hành trình. Sửa lại rồi đi tiếp thôi bạn.',
+    'Hôm nay làm được 50% hoặc 70% theo sức của mình vẫn tốt hơn là bỏ ngang hoàn toàn.',
+    'Nghỉ ngơi đúng lúc cũng là một phần của việc cố gắng, không phải lười biếng đâu nha.',
+    'Tin vào khả năng tự học và tự điều chỉnh của bạn thêm một chút nữa xem sao.',
+    'Có những tiến bộ rất âm thầm nhưng đến lúc nhìn lại sẽ thấy khác hẳn.',
+    'Cứ giữ nhịp đều đặn nhé, vội quá dễ vấp, chậm mà chắc vẫn ổn.'
+  ];
+
+  const CHECKIN_LINES = [
+    'Hôm nay nhịp sống của bạn thế nào? Có chuyện gì làm bạn bận tâm hay hào hứng không?',
+    'Dạo này bạn ngủ đủ giấc chưa, hay lại đang cú đêm làm việc/học tập đó?',
+    'Từ lúc mở máy tới giờ, có khoảnh khắc nào làm bạn mỉm cười chưa?',
+    'Hôm nay bạn dành thời gian cho bản thân được bao lâu rồi?',
+    'Có mục tiêu nhỏ nào bạn đang muốn hoàn thành trong hôm nay không?',
+    'Nếu chấm điểm tâm trạng hôm nay từ 1 tới 10, bạn chấm mấy điểm?'
+  ];
+
+  const RIDDLES = [
+    { q: 'Đố vui nhẹ nhàng nè: Cái gì càng kéo càng ngắn?', a: 'Là điếu thuốc hoặc sợi dây khi bị thắt nút — thôi mình chọn sợi dây bị thắt nút cho lành mạnh nha!' },
+    { q: 'Đố vui nè: Cái gì có mắt mà không nhìn thấy gì?', a: 'Là cây kim hoặc củ khoai tây đó!' },
+    { q: 'Thử một câu đố vui nhé: Cái gì luôn đi tới mà không bao giờ tới nơi?', a: 'Là ngày mai hoặc tương lai đó bạn!' },
+    { q: 'Đố vui nè: Cái gì có răng mà không cắn được?', a: 'Là cái lược hoặc cái cưa nè!' },
+    { q: 'Một câu đố nhẹ đầu: Cái gì càng chia sẻ càng nhiều lên?', a: 'Là niềm vui hoặc kiến thức đó!' }
+  ];
+
+  const LOVE_SCENARIOS = [
+    {
+      match: 'thich thầm|crush|nho nguoi ta|thich ai do|tim dap nhanh',
+      replies: [
+        'Ồ, cảm giác thích thầm ai đó lúc nào cũng làm tâm trạng lên xuống thất thường ha. Người đó có điểm gì khiến bạn để ý vậy?',
+        'Thích một người đôi khi vui mà cũng hơi hồi hộp nữa. Bạn thấy hai người hay nói chuyện với nhau nhiều không?',
+        'Cảm giác mong tin nhắn hay để ý từng hành động nhỏ của người ta quen lắm luôn. Hiện tại bạn thấy mối quan hệ này đang ở mức nào?'
+      ]
+    },
+    {
+      match: 'gian nhau|im lang|khong rep|seen|lanh nhat',
+      replies: [
+        'Bị rep chậm hoặc im lặng tự nhiên làm mình hay suy nghĩ lung tung lắm. Có thể người ta đang bận hoặc chưa biết nói gì thôi, đừng vội kết luận nha.',
+        'Lúc hai người đang xa cách hay hiểu lầm, lòng mình dễ chùng xuống thật. Bạn định nhắn hỏi thẳng hay chờ thêm một lúc?',
+        'Đôi khi mỗi người có cách xử lý cảm xúc khác nhau. Bạn thấy điều gì đang khiến bạn băn khoăn nhất lúc này?'
+      ]
+    },
+    {
+      match: 'lo lang tinh cam|so khong hop|khong biet nguoi ta nghi gi|so bi tu choi',
+      replies: [
+        'Chuyện tình cảm vốn khó đoán trước nên lo lắng cũng là dễ hiểu. Bạn có đang đặt kỳ vọng quá cao hay tự gây áp lực cho bản thân không?',
+        'Dù kết quả thế nào thì việc bạn biết trân trọng cảm xúc của mình cũng rất quan trọng. Bạn muốn tâm sự thêm về chuyện này không?',
+        'Mình không đoán được suy nghĩ của người khác, nhưng mình có thể cùng bạn gỡ rối từng ý một nếu bạn muốn kể.'
+      ]
+    },
+    {
+      match: 'hanh phuc|duoc quan tam|duoc tang qua|di choi vui',
+      replies: [
+        'Nghe có vẻ ngọt ngào và vui vẻ quá ha! Khoảnh khắc nào làm bạn nhớ nhất hôm nay?',
+        'Được quan tâm và thấy vui vẻ là điều rất đáng quý. Bạn có dự định gì sắp tới cùng người đó không?'
+      ]
+    }
+  ];
+
+  const EXTRA_TOPICS = [
+    {
+      id: 'tinh_cam_sau',
+      keys: ['chuyen tinh cam', 'yeu duong', 'cam xuc', 'trai tim', 'hen ho', 'thich mot ban', 'tinh cam'],
+      openers: [
+        'Chuyện tình cảm lúc nào cũng có nhiều cung bậc lắm. Hôm nay lòng bạn đang thấy thế nào?',
+        'Tâm sự chuyện tình cảm nha. Có chuyện gì mới xảy ra làm bạn suy nghĩ vậy?'
+      ],
+      followUps: [
+        'Nghe cũng nhiều cảm xúc đó. Theo bạn, điều khiến bạn vui hay bận tâm nhất trong chuyện này là gì?',
+        'Mỗi mối quan hệ đều có nhịp điệu riêng. Bạn thấy mình đang thoải mái hay đang phải gồng lên nhiều hơn?'
+      ],
+      nextTopic: 'tinh_cam_sau'
+    },
+    {
+      id: 'treu_choc',
+      keys: ['treu minh', 'treu toi', 'ca khia', 'do vui', 'choi vui', 'hai huoc', 'pha tro'],
+      openers: [
+        'Muốn July trêu nhẹ hay muốn chơi đố vui đây? Chọn một cái đi nào!',
+        'Sẵn sàng chưa? Để July thả một câu đố hoặc trêu nhẹ cho bớt căng thẳng nha.'
+      ],
+      followUps: [
+        'Haha, phản ứng của bạn nhanh đó! Thử thêm câu nữa hay đổi chủ đề khác nè?',
+        'Đừng để bị trêu vài câu mà tự ái nha, kể tiếp xem hôm nay bạn có pha nào hài hước không?'
+      ],
+      nextTopic: 'treu_choc'
+    },
+    {
+      id: 'an_ui_chia_se',
+      keys: ['an ui', 'chia se', 'kho tam', 'ngot ngat', 'kho noi', 'bat luc', 'tu ti', 'sam hoi'],
+      openers: [
+        'July ở đây để nghe và chia sẻ cùng bạn. Có chuyện gì đang làm bạn nặng lòng vậy?',
+        'Không cần giấu đâu, có chuyện gì khó nói cứ kể từ từ cho mình nghe.'
+      ],
+      followUps: [
+        'Cảm ơn bạn đã tin tưởng kể ra. Nếu đổi góc nhìn một chút, bạn thấy mình cần được hỗ trợ thêm điều gì?',
+        'Mình ghi nhận những gì bạn vừa chia sẻ. Bạn muốn nghe lời động viên hay chỉ cần kể tiếp cho vơi bớt?'
+      ],
+      nextTopic: 'an_ui_chia_se'
+    },
+    {
+      id: 'hoi_tham_dong_vien',
+      keys: ['hoi tham', 'quan tam minh', 'nho hoi tham', 'co gang', 'no luc', 'chua tot', 'bi che'],
+      openers: [
+        'Hỏi thăm nhau chút nhé: dạo này sức khỏe, việc học và tinh thần của bạn đang thế nào?',
+        'Động viên bạn một cái nha! Gần đây bạn đang cố gắng cho mục tiêu nào nhất?'
+      ],
+      followUps: [
+        'Nghe vậy là thấy bạn cũng đang rất cố gắng rồi đó. Nhớ giữ sức khỏe cho chặng đường dài nhé.',
+        'Nếu gặp đoạn chững lại, thử chia nhỏ việc ra từng bước 15–20 phút xem có dễ thở hơn không.'
+      ],
+      nextTopic: 'hoi_tham_dong_vien'
+    },
+    {
+      id: 'thoi_tiet_cam_xuc',
+      keys: ['troi mua', 'troi nang', 'troi lanh', 'troi nong', 'thoi tiet buon'],
+      openers: [
+        'Thời tiết cũng hay kéo theo tâm trạng lắm. Chỗ bạn đang mưa, nắng hay se lạnh vậy?',
+        'Trời thay đổi đôi khi làm người ta lười ra ngoài hẳn. Hôm nay ở chỗ bạn thời tiết sao?'
+      ],
+      followUps: [
+        'Thời tiết kiểu này mà ở nhà nghe nhạc hoặc làm việc nhẹ nhàng thì hợp lý quá còn gì.',
+        'Ra ngoài nhớ mang áo khoác hoặc ô/dù cho đỡ dầm mưa dãi nắng nha.'
+      ],
+      nextTopic: 'thoi_tiet_cam_xuc'
+    },
+    {
+      id: 'so_thich_giai_tri',
+      keys: ['xem phim', 'doc sach', 've tranh', 'chup anh', 'so thich', 'giai tri', 'anime', 'manga'],
+      openers: [
+        'Nói tới giải trí là thấy mắt sáng lên liền. Gần đây bạn đang mê phim, sách hay sở thích gì?',
+        'Những lúc rảnh rỗi bạn thường làm gì để xả stress?'
+      ],
+      followUps: [
+        'Sở thích đó nghe cuốn thật. Có tác phẩm hoặc khoảnh khắc nào làm bạn ấn tượng nhất gần đây không?',
+        'Duy trì một sở thích lành mạnh mỗi tuần giúp đầu óc nhẹ hơn hẳn đó.'
+      ],
+      nextTopic: 'so_thich_giai_tri'
+    }
+  ];
+
+  let extraFlow = null;
+  let extraHistory = [];
+
+  const rememberExtra = line => {
+    extraHistory.push(line);
+    if (extraHistory.length > 10) extraHistory.shift();
+  };
+
+  const pickUniqueExtra = list => {
+    const candidates = list.filter(x => !extraHistory.includes(x));
+    const pool = candidates.length ? candidates : list;
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    rememberExtra(chosen);
+    return withName(chosen);
+  };
+
+  const isBotIdentityOrFeelingQuestion = t => has2(
+    t,
+    'ban co cam xuc|ban biet buon|ban biet vui|ban biet yeu|ban la ai vay|ban co trai tim|bot co cam xuc|july co cam xuc'
+  );
+
+  const replyBotIdentityHonest = () => pickUniqueExtra([
+    'Mình là bot trò chuyện của July nên không có cảm xúc thật hay đời sống riêng như con người, nhưng mình luôn sẵn sàng lắng nghe và trò chuyện cùng bạn một cách chân thành trong khả năng của mình.',
+    'July là trợ lý bot, không vui buồn hay yêu ghét như người thật đâu nha. Nhưng chuyện của bạn thì mình có thể cùng phân tích và chia sẻ nè.'
+  ]);
+
+  const replyRiddleOrTease = t => {
+    if (has2(t, 'do vui|cau do|do di|do july')) {
+      const item = RIDDLES[memState.lastJokeIndex % RIDDLES.length];
+      memState.lastJokeIndex++;
+      return `${item.q}\n(Gợi ý nhẹ: nghĩ theo nghĩa đen hoặc chơi chữ xem sao nhé — đáp án: ${item.a})`;
+    }
+    const line = TEASE_LINES[memState.lastRoastIndex % TEASE_LINES.length];
+    memState.lastRoastIndex++;
+    return withName(line);
+  };
+
+  const replyLoveSpecific = t => {
+    for (const sc of LOVE_SCENARIOS) {
+      if (has2(t, sc.match)) {
+        memState.lastCrushNote = t.trim();
+        return pickUniqueExtra(sc.replies);
+      }
+    }
+    return null;
+  };
+
+  const replyComfortOrEncourage = t => {
+    if (has2(t, 'an ui|buon lam|tui than|co don mot minh|khong ai hieu|ap luc qua|met moi lam')) {
+      memState.lastMood = 'down';
+      const line = COMFORT_LINES[memState.lastEncouragementIndex % COMFORT_LINES.length];
+      memState.lastEncouragementIndex++;
+      return withName(line);
+    }
+    if (has2(t, 'dong vien|tiep suc|co len|bat dau lai|so khong lam duoc|thieu dong luc')) {
+      memState.lastMood = 'need_boost';
+      const line = ENCOURAGE_LINES[memState.lastEncouragementIndex % ENCOURAGE_LINES.length];
+      memState.lastEncouragementIndex++;
+      return withName(line);
+    }
+    if (has2(t, 'hoi tham|sao roi|hom nay sao|dao nay sao|tinh hinh sao')) {
+      const line = CHECKIN_LINES[memState.lastCheckInIndex % CHECKIN_LINES.length];
+      memState.lastCheckInIndex++;
+      return withName(line);
+    }
+    return null;
+  };
+
+  const extraTalk = q => {
+    memState.turns++;
+    const t = norm(q);
+
+    // Không chiếm quyền nếu người dùng đang hỏi trực tiếp về tính năng của web July
+    if (
+      has2(t, 'treo voice|afk|shortcut|shortcuts|kho anh|keyframe|timeline|rich presence|giao dien|tai khoan|cong dong|mui gio|dang nhap|nhat ky|hinh nen|anh nen|nut|the|tong quan|ho so')
+      && has2(t, 'bat|tat|cach|lam sao|o dau|la gi|loi|xoa|them|doi|chinh|sua')
+    ) {
+      extraFlow = null;
+      return null;
+    }
+
+    // Giữ an toàn nghiêm túc nếu có dấu hiệu tự hại / nguy hiểm
+    if (
+      has2(t, 'tu tu|tu sat|muon chet|khong muon song|chang muon song|ket thuc cuoc doi|tu lam dau|rach tay')
+      && !has2(t, '(doi|met|nong|lanh|buon ngu|tuc|so|cuoi) muon chet')
+    ) {
+      extraFlow = null;
+      return null;
+    }
+
+    if (isBotIdentityOrFeelingQuestion(t)) {
+      return replyBotIdentityHonest();
+    }
+
+    const loveReply = replyLoveSpecific(t);
+    if (loveReply) {
+      extraFlow = 'tinh_cam_sau';
+      return loveReply;
+    }
+
+    const careReply = replyComfortOrEncourage(t);
+    if (careReply) {
+      extraFlow = 'an_ui_chia_se';
+      return careReply;
+    }
+
+    if (has2(t, 'treu|ca khia|do vui|cau do|do di|pha tro|choi vui')) {
+      extraFlow = 'treu_choc';
+      return replyRiddleOrTease(t);
+    }
+
+    // Tiếp tục mạch chuyện mở rộng nếu đang ở trong một mạch riêng
+    if (extraFlow) {
+      const active = EXTRA_TOPICS.find(item => item.id === extraFlow);
+      if (active) {
+        if (has2(t, 'doi chuyen|thoi khong noi nua|chuyen khac|bo qua')) {
+          extraFlow = null;
+          return withName('Oke nha, mình đổi chủ đề khác. Hôm nay bạn muốn tâm sự, đố vui hay hỏi chuyện gì nè?');
+        }
+        return pickUniqueExtra(active.followUps);
+      }
+    }
+
+    // Khớp chủ đề mở rộng mới
+    for (const topic of EXTRA_TOPICS) {
+      if (topic.keys.some(k => t.includes(` ${k} `))) {
+        extraFlow = topic.nextTopic || null;
+        return pickUniqueExtra(topic.openers);
+      }
+    }
+
+    // Nếu người dùng nhắn câu rất ngắn hoặc biểu cảm khi đang có tâm trạng trước đó
+    const words = t.trim().split(' ').filter(Boolean);
+    if (words.length <= 3 && memState.lastMood === 'down') {
+      return withName('Mình vẫn đang nghe bạn đây. Nếu chưa muốn nói nhiều thì nhắn thêm vài chữ cũng được, không áp lực nha.');
+    }
+
+    return null;
+  };
+
+  const baseTalk = talk;
+  const enhancedTalk = q => {
+    const primary = baseTalk(q);
+    if (primary) return primary;
+    return extraTalk(q);
+  };
+
+  // Bảng mở rộng bổ sung thêm các mẫu câu phản hồi tự nhiên cho các tình huống giao tiếp hằng ngày
+  const EXTRA_SNIPPETS = [
+    ['nho qua|nho nha|nho ban be|nho nguoi quen', ['Nhớ người quen hay nhớ nhà đôi khi làm mình thấy chùng xuống thật. Bạn đang nhớ ai hay nhớ điều gì nhất?', 'Có những lúc bỗng dưng nhớ lại kỷ niệm cũ. Bạn muốn kể một kỷ niệm vui không?']],
+    ['bi mang|bi trach|bi hieu lam|oan uc', ['Bị hiểu lầm hay bị trách oan ức thật sự khó chịu. Bạn đã có cơ hội nói rõ suy nghĩ của mình chưa?', 'Nghe bực bội và tủi thân thật. Bạn có cần bình tĩnh lại một chút rồi mới nói chuyện tiếp không?']],
+    ['hoi hop|run qua|sap toi luot|lo qua', ['Hít thở chậm vài nhịp nha, hồi hộp là dấu hiệu cho thấy bạn đang quan tâm tới việc này. Bạn đang chuẩn bị cho việc gì vậy?', 'Cứ thả lỏng vai và cổ một chút nhé. Bạn làm được tới đây là đã chuẩn bị khá nhiều rồi.']],
+    ['tu hao|gioi qua|lam duoc roi|thanh cong roi', ['Quá xịn luôn! Tự hào về thành quả của chính mình là điều rất đáng làm đó.', 'Nghe tin tốt là thấy vui lây luôn. Bạn mất bao lâu để làm được điều này vậy?']],
+    ['luyen tap|on bai|chay deadline|lam do an|hoc khuya', ['Chạy việc hay ôn bài dồn dập dễ làm đầu óc căng như dây đàn. Bạn đã nghỉ giải lao mắt được chút nào chưa?', 'Nhớ chia nhỏ đầu mục ra làm từng cái một, đừng quên uống nước và giữ sức khỏe nha.']],
+    ['ca phe|tra sua|nuoc mia|an vat|do an dem', ['Đồ ăn thức uống đúng là cứu tinh lúc đổi gió! Hôm nay bạn chọn vị gì vậy?', 'Nghe hấp dẫn quá, nhưng ăn khuya hay uống nhiều ngọt thì nhớ điều độ cho đỡ nặng bụng nha.']],
+    ['nghe loi khuyen|xin loi khuyen|cho loi khuyen|nen lam sao', ['Mình có thể gợi ý vài góc nhìn để bạn tham khảo, còn quyết định cuối cùng vẫn là ở bạn. Tình huống cụ thể của bạn là gì?', 'Bạn kể rõ bối cảnh một chút nhé, mình sẽ cùng bạn liệt kê các cách xử lý nhẹ nhàng và thực tế.']],
+    ['khong ai quan tam|cam thay lac long|mot minh', ['Cảm giác lạc lõng thật sự không dễ chịu chút nào. Nếu thấy cô đơn kéo dài, bạn thử trò chuyện thêm với người thân, thầy cô hoặc bạn bè gần gũi nhé.', 'Mình luôn có mặt trong khung chat này để trò chuyện cùng bạn, nhưng ngoài đời có thêm người chia sẻ trực tiếp vẫn rất quý.']]
+  ];
+
+  for (const [k, r] of EXTRA_SNIPPETS) {
+    FAQ.push([k, r]);
+  }
+  // ===== KẾT THÚC PHẦN MỞ RỘNG (GIỮ NGUYÊN TOÀN BỘ PHẦN DƯỚI) =====
+
   document.body.insertAdjacentHTML('beforeend', `<style>
 #jb-btn{position:fixed;right:16px;bottom:16px;z-index:8;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
 #jb-btn{justify-content:center;padding:0}
@@ -441,7 +784,10 @@
     const q = input.value.trim().slice(0, 200);
     if (!q) return;
     say(q, true); input.value = '';
-    const a = talk(q) || answer(q);
+    const a = enhancedTalk(q) || answer(q);
     if (a) think(a);
   };
 })();
+
+
+Nếu bạn muốn mình viết thêm riêng cho một kiểu tính cách (ví dụ: thích đố vui nhiều hơn, hay tâm sự chuyện trường lớp/bạn bè sâu hơn), cứ nhắn cho mình biết nhé!
