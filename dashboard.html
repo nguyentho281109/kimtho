@@ -1134,6 +1134,12 @@ render();
 <script>
 $('#cfg').addEventListener('close', () => { if (saved && !saving) { S.ui = JSON.parse(saved).ui; render(); } });
 </script>
-<script src="july-bot.js"></script>
+<style>
+/* Sửa thêm: ẩn avatar + tên trong phần Xem trước của Hồ sơ */
+#pavatar,#pdot,#profile .pv>.an{display:none}
+/* Sửa thêm: avatar không bị ép méo */
+#avatar,#me{object-fit:cover;object-position:center;flex:none;aspect-ratio:1}
+</style>
+<script src="July-bot.js"></script>
 </body>
 </html>
