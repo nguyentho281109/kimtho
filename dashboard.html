@@ -369,7 +369,7 @@ async function resolveUrl(pathOrUrl) {
                         el('b', { textContent: p.name || p.t }),
                         el('div', { textContent: p.details || '' }),
                         el('div', { textContent: p.state || '' }),
-                        el('div', { className: 'time live', textContent: clock(opened) }))),
+                        el('div', { className: 'time live', since: p.created_at, textContent: clock(p.created_at ? Math.min(Date.parse(p.created_at), Date.now()) : opened) }))),
                 el('div', { className: 'links' }, ...links(p)));
 
             const log = (t, err = false) => {
@@ -392,11 +392,19 @@ async function resolveUrl(pathOrUrl) {
                 const s = Math.floor((Date.now() - from) / 1000);
                 return [s / 3600, s / 60 % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
             };
-            function tick() {
+            function presenceTime() {
+    if (!S.timer) return '';
+    const now = Date.now(), a = S.tstart ? +new Date(S.tstart) : 0, z = S.tend ? +new Date(S.tend) : 0;
+    const dur = ms => clock(Date.now() - Math.max(0, ms));
+    if (a && z > a) { const d = z - a; let e = Math.max(0, now - a); e = S.loop ? e % d : Math.min(e, d); return dur(e) + ' / ' + dur(d); }
+    if (!a && z) return 'Còn ' + dur(z - now);
+    return clock(a ? Math.min(a, now) : start);
+}
+function tick() {
                 $('#up').textContent = clock(opened);
                 $('#vt').textContent = S.voiceOn ? clock(voiceStart) : '';
-                $$('.ptime').forEach(n => n.textContent = S.timer ? clock(start) : '');
-                $$('.live').forEach(n => n.textContent = clock(opened));
+                $$('.ptime').forEach(n => n.textContent = presenceTime());
+                $$('.live').forEach(n => n.textContent = clock(n.since ? Math.min(Date.parse(n.since), Date.now()) : opened));
                 $('#vs').textContent = S.voiceOn ? 'Đã kết nối (demo) ' + clock(voiceStart) + (S.mic ? '' : ' · tắt mic') + (S.ear ? '' : ' · tắt tai nghe') : 'Chưa kết nối';
             }
             function render() {
@@ -948,6 +956,119 @@ addEventListener('pointerdown', e => {
   (e.target.closest('dialog') || document.body).append(r);
   r.animate([{ scale: .2, opacity: .8 }, { scale: 2.4, opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.19,1,.22,1)' }).onfinish = () => r.remove();
 });
+})();
+</script>
+<style>
+.ph{display:flex;gap:8px;align-items:center;margin-bottom:12px}.ph b{margin-right:auto;font-size:16px}.hint{color:var(--m);font-size:12px;margin:10px 0}
+.warn{background:var(--p2);border-radius:12px;padding:10px 12px;font-size:12px;margin-bottom:12px;display:flex;gap:8px}
+.tools{display:flex;justify-content:flex-end;gap:8px;align-items:center;font-size:11px;color:var(--m);margin-top:4px}.tools select{width:auto!important;padding:2px 6px;margin:0!important;font-size:11px}
+.tabs button{justify-content:flex-start}.menu{position:relative;flex:1;max-width:200px}.menu>button{width:100%}.menu>div{position:absolute;bottom:110%;left:0;right:0;background:var(--p);border:1px solid var(--l);border-radius:12px;padding:4px;z-index:3;max-height:260px;overflow:auto}
+.menu>div button{width:100%;border:0;background:none}.menu>div button[aria-pressed=true]{background:var(--p2)}
+.ptime{display:inline-block;margin-left:6px}#rpv .ic,#edpv .ic{vertical-align:middle;width:15px;height:15px}progress{width:100%;height:4px;accent-color:#fff}
+</style>
+<script>
+(() => {
+Object.assign(ICONS, {
+  pad: 'M7 7h10a5 5 0 015 5l-.5 5a2 2 0 01-3.5 1l-2-2H8l-2 2a2 2 0 01-3.500-1L2 12a5 5 0 015-5zM7 10v4M5 12h4M16 11h.01M18 13h.01',
+  tv: 'M3 5h18v12H3zM8 21h8', music: 'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',
+  live: 'M3 5h18v14H3zM10 9l5 3-5 3z', cup: 'M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 13v4M8 21h8',
+  phones: 'M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z', vr: 'M3 8h18v9h-6l-3-3-3 3H3z', reset: 'M4 4v6h6M4 10a8 8 0 112 8', info: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 8h.01'
+});
+Object.assign(S, { pon: false, du: '', su: '', tstart: '', tend: '', loop: false, watch: '', spot: '', ...Object.fromEntries(['pon','du','su','tstart','tend','loop','watch','spot'].filter(k => k in S).map(k => [k, S[k]])) });
+const TYPES = [['Playing','Đang chơi','pad'],['Watching','Đang xem','tv'],['Listening to','Đang nghe','music'],['Streaming','Đang stream','live'],['Competing','Đang thi đấu','cup'],['Spotify','Spotify','phones']];
+const PLATS = [['Máy tính','Máy tính','tv'],['Meta Quest','Meta Quest','vr'],['Xbox','Xbox','pad'],['PlayStation','PlayStation','pad']];
+$$('select[data-k=type]').forEach(s => TYPES.slice(4).forEach(([v, t]) => s.append(el('option', { value: v, textContent: t }))));
+const html = (tag, cls, inner) => el(tag, { className: cls, innerHTML: inner });
+const pane = id => $(`[data-pane="${id}"]`);
+const field = (k, t, extra = '') => `<label>${t}<input data-k="${k}" maxlength="511" ${extra}></label>`;
+for (const [id, label, ic, body] of [['watch', 'Nút Watch', 'play', field('watch', 'Link YouTube hoặc Twitch', 'placeholder="https://"')], ['spotify', 'Nút Spotify', 'music', field('spot', 'Link bài hát Spotify', 'placeholder="https://open.spotify.com/track/..."')]]) {
+  const t = html('button', '', icon(ic) + label); t.dataset.tab = id; t.onclick = () => tab(id); $('.tabs').append(t);
+  const p = html('div', '', body); p.dataset.pane = id; p.hidden = true; pane('name').parentNode.append(p);
+}
+pane('details').insertAdjacentHTML('beforeend', field('du', 'Link của Chi tiết', 'placeholder="https://"'));
+pane('state').insertAdjacentHTML('beforeend', field('su', 'Link của Trạng thái', 'placeholder="https://"'));
+pane('party').insertAdjacentHTML('afterbegin', '<label class="sw box">Bật Party<input type="checkbox" data-k="pon"></label>');
+pane('timer').insertAdjacentHTML('beforeend', '<label class="sw">Lặp lại<input type="checkbox" data-k="loop"></label><label>Bắt đầu<input type="datetime-local" step="1" data-k="tstart"></label><label>Kết thúc<input type="datetime-local" step="1" data-k="tend"></label><div class="hint">Hoặc nhập Unix timestamp (giây)</div><label>Bắt đầu<input type="number" data-unix="tstart"></label><label>Kết thúc<input type="number" data-unix="tend"></label>');
+$$('[data-unix]').forEach(i => i.onchange = () => { const d = new Date(i.value * 1000); S[i.dataset.unix] = i.value && !isNaN(d) ? new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19) : ''; render(); });
+const INFO = {
+  name: [['name'], 'Tên hoạt động, tối đa 128 ký tự.'],
+  details: [['details','du'], 'Dòng đầu tiên dưới tên. Link không bắt buộc.'],
+  state: [['state','su'], 'Dòng thứ hai dưới tên. Link không bắt buộc.'],
+  timer: [['tstart','tend','loop'], 'Để trống thì đếm từ 0. Chỉ có mốc kết thúc thì đếm ngược. Lặp lại cần đủ hai mốc.'],
+  big: [['big'], 'Ảnh vuông chính của thẻ. Tải ảnh mới ở Kho ảnh.'],
+  small: [['small'], 'Ảnh tròn nhỏ ở góc ảnh lớn.'],
+  party: [['pon','pd','pm'], 'Bật Party và nhập hai số lớn hơn 0 để hiện số người cạnh Trạng thái.'],
+  b1: [['b1','u1'], 'Nút hiện khi có chữ, tối đa 32 ký tự. Link bắt đầu bằng https://', 'Discord thường không hiện nút cho chính bạn, chỉ người khác thấy.'],
+  b2: [['b2','u2'], 'Bạn có thể tạo tối đa 2 nút.', 'Discord thường không hiện nút cho chính bạn, chỉ người khác thấy.'],
+  watch: [['watch'], 'Khi có link hợp lệ, nút Watch thay cho Nút 1 và Nút 2.', 'Nút Watch chỉ dùng với loại Đang stream.'],
+  spotify: [['spot'], 'Người xem bấm “Nghe cùng” để mở bài hát.', 'Nút Spotify chỉ dùng với loại Spotify.']
+};
+const setKeys = (keys, src) => { keys.forEach(k => S[k] = src[k] ?? (typeof S[k] === 'boolean' ? false : '')); document.activeElement?.blur(); render(); };
+for (const [id, [keys, hint, warn]] of Object.entries(INFO)) {
+  const p = pane(id), head = html('div', 'ph', `<b>${$(`[data-tab="${id}"]`).textContent}</b>`);
+  const r = html('button', '', icon('reset')); r.title = r.ariaLabel = 'Hoàn tác mục này'; r.onclick = () => setKeys(keys, JSON.parse(saved || '{}'));
+  const d = html('button', '', icon('trash') + 'Xóa'); d.onclick = () => setKeys(keys, {});
+  head.append(r, d);
+  if (warn) p.prepend(html('div', 'warn', icon('info') + warn));
+  p.prepend(head); p.append(el('div', { className: 'hint', textContent: hint }));
+}
+$('.tabs').prepend(el('div', { className: 'hint', textContent: 'Nội dung thẻ' }));
+
+const menus = [['type', 'Loại hoạt động', TYPES], ['platform', 'Nền tảng', PLATS]].map(([k, title, list]) => {
+  const old = $(`.edf select[data-k="${k}"]`).parentNode; old.hidden = true;
+  const btnEl = el('button', {}), drop = el('div', { hidden: true });
+  btnEl.onclick = () => drop.hidden = !drop.hidden;
+  old.after(el('div', { className: 'menu' }, el('span', { className: 'note', textContent: title }), btnEl, drop));
+  drop.style.display = '';
+  return () => {
+    const cur = list.find(x => x[0] === S[k]) || list[0];
+    btnEl.innerHTML = icon(cur[2]) + cur[1];
+    drop.replaceChildren(...list.map(([v, t, ic]) => { const o = html('button', '', icon(ic) + t); o.setAttribute('aria-pressed', v === S[k]); o.onclick = () => { S[k] = v; drop.hidden = true; render(); }; return o; }));
+  };
+});
+
+const count = i => { const t = i.nextElementSibling; if (t?.classList.contains('tools')) t.firstChild.textContent = i.value.length + '/' + i.maxLength; };
+function tools() {
+  $$('input[maxlength]').forEach(i => {
+    if (!i.nextElementSibling?.classList.contains('tools')) {
+      const pick = el('select', { ariaLabel: 'Chèn biến' }, ...['', 'city', 'temp:c', 'weather', 'humidity', 'time'].map(v => el('option', { value: v, textContent: v ? `{${v}}` : '{ } Biến' })));
+      pick.onchange = e => { e.stopPropagation(); i.value = (i.value + `{${pick.value}}`).slice(0, i.maxLength); pick.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); };
+      pick.oninput = e => e.stopPropagation();
+      i.after(el('span', { className: 'tools' }, el('span'), /^(u1|u2|du|su|watch|spot)$/.test(i.dataset.k) ? null : pick));
+    }
+    count(i);
+  });
+}
+document.addEventListener('input', e => e.target.maxLength > 0 && count(e.target));
+
+$('#rpv .ptime').insertAdjacentHTML('beforebegin', icon('pad'));
+$('#rpv .links').before(el('progress', { max: 1, hidden: true }));
+const ok = (u, re = /^https?:\/\//i) => re.test(u || '');
+const basePreview = preview;
+preview = () => {
+  basePreview();
+  const card = $('#rpv'), type = TYPES.find(x => x[0] === S.type) || TYPES[0], plat = PLATS.find(x => x[0] === S.platform) || PLATS[0];
+  card.querySelector('.head').innerHTML = icon(type[2]) + ' ';
+  card.querySelector('.head').append(`${type[1]} trên ${plat[1]} `, html('span', '', icon(plat[2])));
+  if (S.pon && +S.pd > 0 && +S.pm > 0) card.querySelector('.st').textContent += ''; else card.querySelector('.st').textContent = card.querySelector('.st').textContent.replace(/ \(\d+\/\d+\)$/, '');
+  for (const [sel, url] of [['[data-o="details"]', S.du], ['.st', S.su]]) { const n = card.querySelector(sel); n.style.textDecoration = ok(url) ? 'underline' : ''; n.title = ok(url) ? url : ''; }
+  const special = S.type === 'Streaming' && ok(S.watch, /^https:\/\/(www\.)?(youtube\.com|youtu\.be|twitch\.tv)\//i) ? ['Watch', S.watch] : S.type === 'Spotify' && ok(S.spot, /^https:\/\/open\.spotify\.com\//i) ? ['Nghe cùng', S.spot] : null;
+  card.querySelector('.links').replaceChildren(...links(special ? { b1: special[0], u1: special[1] } : S));
+  const a = +new Date(S.tstart), z = +new Date(S.tend), bar = card.querySelector('progress');
+  bar.hidden = !(S.timer && z > a && /Listening|Watching|Competing|Spotify/.test(S.type));
+  if (!bar.hidden) bar.value = Math.min(1, Math.max(0, (Date.now() - a) / (z - a)));
+  const c = card.cloneNode(true); c.removeAttribute('id'); c.hidden = false; $('#edpv').replaceChildren(c);
+};
+const baseExtra = extra;
+extra = () => {
+  baseExtra();
+  menus.forEach(m => m());
+  tools();
+  $$('[data-unix]').forEach(i => { if (i !== document.activeElement) i.value = S[i.dataset.unix] ? Math.floor(new Date(S[i.dataset.unix]) / 1000) : ''; });
+  tick();
+};
+setInterval(() => { if (S.tstart && S.tend) preview(); tick(); }, 1000);
+render();
 })();
 </script>
 </body>
