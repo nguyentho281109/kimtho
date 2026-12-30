@@ -3282,5 +3282,98 @@ sections.forEach(s=>observer.observe(s));
 </script>
 
 <script>if(location.hash === '#account') showAccountView('login');</script>
+  <style>
+:root{--ease:cubic-bezier(.19,1,.22,1)}
+/* Đảo thả xuống; chờ qua màn xác minh rồi mới chạy */
+.top-nav{animation:island 1s var(--ease) backwards}
+html.gate-open .top-nav{animation:none;opacity:0}
+@keyframes island{from{transform:translateY(-100%) scaleX(.5);opacity:0}}
+.top-nav-wrap.scrolled{padding-top:12px}
+.top-nav-wrap.scrolled .top-nav{transform:scale(.95)}
+
+/* Viên thuốc trượt theo mục đang chọn */
+.top-nav .nav-links{position:relative;gap:2px}
+#navPill{position:absolute;top:0;bottom:0;left:0;width:0;opacity:0;border-radius:99px;background:#27292f;border:1px solid #3a3d45;pointer-events:none;transition:left .65s var(--ease),width .65s var(--ease),opacity .3s}
+.top-nav .nav-links .nav-item{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;flex:none;background:none;border-color:transparent}
+.top-nav .nav-item svg{color:#b6bac2}
+.top-nav .nav-item.active svg,.top-nav .nav-item:hover svg{color:#fff}
+
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top-nav .nav-cta,.hero-actions a{display:inline-flex;align-items:center;gap:7px}
+
+/* Màn hẹp: chỉ mục đang chọn hiện chữ */
+@media(max-width:1000px){
+  .top-nav .nav-links .nav-item:not(.active){gap:0;padding-left:8px;padding-right:8px}
+  .top-nav .nav-item:not(.active) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:480px){.top-nav .nav-cta{display:none}}
+@media(prefers-reduced-motion:reduce){.top-nav,#navPill{animation:none!important;transition:none!important}}
+</style>
+<script>
+(() => {
+  const P = {
+    home: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',
+    work: 'M3 7h18v13H3zM8 7V4h8v3M3 12h18',
+    services: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    profile: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+    dash: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
+    account: 'M6 11h12v10H6zM8 11V7a4 4 0 018 0v4',
+    app: 'M12 3v12M7 10l5 5 5-5M4 21h16',
+    pen: 'M4 20l4-1L19 8l-3-3L5 16z',
+    play: 'M8 5l11 7-11 7z',
+    compass: 'M12 21a9 9 0 100-18 9 9 0 000 18zM15.5 8.5l-2 5-5 2 2-5z'
+  };
+  const add = (sel, key) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    el.insertAdjacentHTML('afterbegin', `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[key]}"/></svg>`);
+    el.title = el.textContent.trim();
+  };
+  add('.top-nav a[href="#home"].nav-item', 'home');
+  add('.top-nav a[href="#work"]', 'work');
+  add('.top-nav a[href="#services"]', 'services');
+  add('#openProfileBtn', 'profile');
+  add('.top-nav a[href="dashboard.html"]', 'dash');
+  add('#openAccountBtn', 'account');
+  add('#appMenuBtn', 'app');
+  add('.top-nav .nav-cta', 'pen');
+  add('.hero-actions .btn-light', 'play');
+  add('.hero-actions .btn-dark', 'compass');
+
+  const nav = document.querySelector('.top-nav .nav-links');
+  if (!nav) return; // mở riêng file này thì không có thanh menu
+  const pill = document.createElement('i');
+  pill.id = 'navPill';
+  nav.prepend(pill);
+
+  const move = () => {
+    const a = nav.querySelector('.nav-item.active');
+    pill.style.opacity = a ? 1 : 0;
+    if (!a) return;
+    pill.style.left = a.offsetLeft + 'px';
+    pill.style.width = a.offsetWidth + 'px';
+  };
+  const items = nav.querySelectorAll('.nav-item');
+  const sizes = new ResizeObserver(move);
+  const classes = new MutationObserver(move);
+  items.forEach(a => {
+    sizes.observe(a);
+    classes.observe(a, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  // Chọn mục theo vị trí cuộn (mục Dịch vụ quá cao nên cách cũ dễ bỏ sót)
+  addEventListener('scroll', () => {
+    if (document.body.classList.contains('account-view')) return;
+    let id = 'home';
+    ['work', 'services', 'faq', 'contact'].forEach(s => {
+      if (document.getElementById(s).getBoundingClientRect().top < innerHeight * .4) id = s;
+    });
+    nav.querySelectorAll('a.nav-item[href^="#"]').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  }, { passive: true });
+
+  move();
+  document.fonts.ready.then(move);
+})();
+</script>
 </body>
 </html>
