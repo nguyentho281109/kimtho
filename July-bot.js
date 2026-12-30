@@ -296,6 +296,7 @@
 #jb-log .reply{animation:jb-pop .4s cubic-bezier(.34,1.56,.64,1)}
 #jb-log .dots{background:linear-gradient(100deg,#1a1a1d 30%,#35294f 50%,#1a1a1d 70%);background-size:220% 100%;animation:jb-shine 1.4s linear infinite}.dots span{background:#c4b5fd}
 @keyframes jb-shine{from{background-position:120% 0}to{background-position:-100% 0}}
+#jb-log .row2.mine{align-self:flex-end;justify-content:flex-end;transform-origin:bottom right}#jb-log .row2 img{object-fit:cover}
 #jb header small{margin-left:auto;font-weight:400;font-size:11px;color:#8d8d94}
 </style><button id="jb-btn" aria-label="Hỏi July"><img src="${AVA}" alt=""></button>
 <div id="jb" hidden><header><img src="${AVA}" alt="">Hỏi July<small id="jb-st" role="status"></small></header><div id="jb-log"></div><form><input placeholder="Nhập câu hỏi..." maxlength="200" aria-label="Câu hỏi"></form></div>`);
@@ -308,6 +309,13 @@
       node = document.createElement('div'); node.className = 'row2';
       const img = document.createElement('img'); img.src = AVA; img.alt = '';
       node.append(img, d);
+    }
+    if (mine) { // avatar tài khoản đang dùng, lấy từ trang
+      node = document.createElement('div'); node.className = 'row2 mine';
+      const img = document.createElement('img'); img.alt = '';
+      img.src = document.getElementById('me')?.getAttribute('src') || document.getElementById('avatar')?.getAttribute('src')
+        || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#444"/><circle cx="12" cy="9" r="4" fill="#fff"/><path d="M4 22c0-10 16-10 16 0z" fill="#fff"/></svg>');
+      node.append(d, img);
     }
     logBox.append(node); logBox.scrollTop = logBox.scrollHeight;
     return node;
