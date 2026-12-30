@@ -7,596 +7,59 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <style>
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap'); @view-transition {
-                navigation: auto
-            }
-
-            :root {
-                color-scheme: light;
-                --ease: cubic-bezier(.19,1,.22,1);
-                --line: #dfe3e8;
-                --muted: #5b6068;
-                --display: 'Bricolage Grotesque','Be Vietnam Pro',sans-serif
-            }
-
-            * {
-                box-sizing: border-box
-            }
-
-            [hidden] {
-                display: none!important
-            }
-
-            body {
-                margin: 0;
-                background: #f4f5f7;
-                color: #111214;
-                font: 14px/1.55 'Be Vietnam Pro',system-ui,sans-serif;
-                min-height: 100vh;
-                overflow-x: hidden
-            }
-
-            body::before {
-                content: "";
-                position: fixed;
-                inset: 0;
-                pointer-events: none;
-                opacity: .065;
-                background-image: radial-gradient(#666 .65px,transparent .65px);
-                background-size: 19px 19px
-            }
-
-            aside {
-                position: fixed;
-                top: 0;
-                left: 50%;
-                translate: -50% 0;
-                z-index: 5;
-                width: max-content;
-                max-width: calc(100vw - 12px);
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 10px 12px 10px 22px;
-                background: #0a0a0c;
-                color: #f4f3ef;
-                border: 1px solid #23262d;
-                border-radius: 0 0 26px 26px;
-                box-shadow: 0 10px 28px #0006;
-                animation: island 1s var(--ease);
-                transition: top .65s var(--ease),border-radius .65s var(--ease),scale .65s var(--ease)
-            }
-
-            aside.scrolled {
-                top: 12px;
-                border-radius: 99px;
-                scale: .95
-            }
-
-            aside b {
-                font: 800 18px var(--display);
-                letter-spacing: -.04em
-            }
-
-            nav {
-                position: relative;
-                display: flex;
-                gap: 2px;
-                min-width: 0;
-                overflow-x: auto;
-                scrollbar-width: none
-            }
-
-            nav a {
-                position: relative;
-                z-index: 1;
-                color: #a4a8b2;
-                text-decoration: none;
-                padding: 7px 11px;
-                font-size: 13px;
-                font-weight: 500;
-                white-space: nowrap;
-                transition: color .4s
-            }
-
-            nav a[aria-current],nav a:hover {
-                color: #fff
-            }
-
-            #pill {
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                width: 0;
-                border-radius: 99px;
-                background: #27292f;
-                border: 1px solid #3a3d45;
-                transition: left .65s var(--ease),width .65s var(--ease)
-            }
-
-            .back {
-                flex: none;
-                background: #f4f3ef;
-                color: #0a0a0c;
-                text-decoration: none;
-                font-size: 12.5px;
-                font-weight: 700;
-                padding: 7px 14px;
-                border-radius: 99px;
-                transition: scale .4s var(--ease)
-            }
-
-            .back:hover {
-                scale: 1.05
-            }
-
-            main {
-                position: relative;
-                max-width: 1060px;
-                margin: auto;
-                padding: 100px clamp(16px,4vw,40px) 60px
-            }
-
-            h1 {
-                font: 800 clamp(34px,6vw,58px)/1.1 var(--display);
-                letter-spacing: -.04em;
-                margin: 0 0 24px
-            }
-
-            .box {
-                background: #fff;
-                border: 1px solid var(--line);
-                border-radius: 24px;
-                padding: 20px;
-                margin-bottom: 14px;
-                transition: translate .6s var(--ease),box-shadow .6s var(--ease)
-            }
-
-            .box:hover {
-                translate: 0 -3px;
-                box-shadow: 0 16px 34px #11121414
-            }
-
-            .two {
-                display: grid;
-                grid-template-columns: minmax(0,1fr) 340px;
-                gap: 16px;
-                align-items: start
-            }
-
-            .two>.card {
-                position: sticky;
-                top: 90px
-            }
-
-            .grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fill,minmax(190px,1fr));
-                gap: 12px
-            }
-
-            label {
-                display: block;
-                color: var(--muted);
-                font-size: 12px;
-                margin-bottom: 12px
-            }
-
-            input:not([type=checkbox]),select,textarea {
-                display: block;
-                width: 100%;
-                margin-top: 5px;
-                padding: 11px 13px;
-                border-radius: 14px;
-                border: 1px solid var(--line);
-                background: #f8f9fa;
-                color: #111214;
-                font: inherit;
-                transition: border-color .3s,box-shadow .5s var(--ease),background .3s
-            }
-
-            input:focus,select:focus,textarea:focus {
-                outline: 0;
-                border-color: #26292e;
-                background: #fff;
-                box-shadow: 0 0 0 4px #26292e1a
-            }
-
-            label.sw {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 12px;
-                font-size: 14px;
-                color: #111214
-            }
-
-            .sw input {
-                appearance: none;
-                width: 44px;
-                height: 24px;
-                border-radius: 99px;
-                background: #cfd3da;
-                position: relative;
-                cursor: pointer;
-                flex: none;
-                margin: 0;
-                transition: background .4s var(--ease)
-            }
-
-            .sw input::after {
-                content: "";
-                position: absolute;
-                width: 18px;
-                height: 18px;
-                border-radius: 50%;
-                background: #fff;
-                top: 3px;
-                left: 3px;
-                transition: translate .55s cubic-bezier(.34,1.56,.64,1)
-            }
-
-            .sw input:checked {
-                background: #111214
-            }
-
-            .sw input:checked::after {
-                translate: 20px 0
-            }
-
-            button {
-                font: inherit;
-                font-size: 13px;
-                font-weight: 600;
-                border: 0;
-                border-radius: 99px;
-                padding: 8px 15px;
-                background: #eceef1;
-                color: #111214;
-                cursor: pointer;
-                margin: 4px 4px 0 0;
-                transition: scale .4s var(--ease),translate .4s var(--ease),background .3s
-            }
-
-            button:hover {
-                translate: 0 -2px;
-                background: #e2e5ea
-            }
-
-            button:active {
-                scale: .94
-            }
-
-            button.pri,button.pri:hover {
-                background: #111214;
-                color: #fff
-            }
-
-            .card {
-                background: #1e1f22;
-                color: #f2f2f4;
-                border-radius: 20px;
-                padding: 18px;
-                overflow-wrap: anywhere;
-                box-shadow: 0 20px 40px #11121426
-            }
-
-            .card .note {
-                color: #a4a8b2
-            }
-
-            .row {
-                display: flex;
-                gap: 12px;
-                align-items: center
-            }
-
-            .art {
-                position: relative;
-                width: 84px;
-                height: 84px;
-                flex: none
-            }
-
-            .art .big {
-                width: 100%;
-                height: 100%;
-                border-radius: 12px
-            }
-
-            .art .small {
-                position: absolute;
-                right: -5px;
-                bottom: -5px;
-                width: 28px;
-                height: 28px;
-                border-radius: 50%;
-                border: 3px solid #1e1f22
-            }
-
-            img {
-                background: #cfd3da;
-                object-fit: cover
-            }
-
-            .time {
-                color: #3ecf74;
-                font-variant-numeric: tabular-nums
-            }
-
-            .links a {
-                display: block;
-                margin-top: 8px;
-                padding: 9px;
-                text-align: center;
-                border-radius: 10px;
-                background: #35373c;
-                color: #fff;
-                text-decoration: none;
-                font-weight: 600
-            }
-
-            .thumb {
-                width: 100%;
-                aspect-ratio: 1;
-                border-radius: 18px;
-                transition: scale .6s var(--ease)
-            }
-
-            .thumb:hover {
-                scale: 1.04
-            }
-
-            .note {
-                color: var(--muted);
-                font-size: 12px
-            }
-
-            .ring {
-                position: fixed;
-                width: 30px;
-                height: 30px;
-                margin: -15px;
-                border-radius: 50%;
-                border: 1.5px solid #11121488;
-                pointer-events: none;
-                z-index: 9
-            }
-
-            section>* {
-                animation: rise .8s var(--ease) both
-            }
-
-            section>:nth-child(2) {
-                animation-delay: .08s
-            }
-
-            section>:nth-child(3) {
-                animation-delay: .16s
-            }
-
-            section>:nth-child(4) {
-                animation-delay: .24s
-            }
-
-            @keyframes rise {
-                from {
-                    opacity: 0;
-                    transform: translateY(22px) scale(.985);
-                    filter: blur(6px)
-                }
-            }
-
-            @keyframes island {
-                from {
-                    transform: translateY(-100%) scaleX(.5);
-                    opacity: 0
-                }
-            }
-
-            @media(max-width: 860px) {
-                aside {
-                    width:calc(100vw - 12px);
-                    gap: 8px;
-                    padding: 8px
-                }
-
-                aside b {
-                    display: none
-                }
-
-                nav {
-                    flex: 1
-                }
-
-                .back {
-                    font-size: 0;
-                    padding: 7px 11px
-                }
-
-                .back::after {
-                    content: "←";
-                    font-size: 14px
-                }
-
-                .two {
-                    grid-template-columns: minmax(0,1fr)
-                }
-
-                .two>.card {
-                    position: static;
-                    order: -1
-                }
-            }
-
-            @media(prefers-reduced-motion:reduce) {
-                @view-transition {
-                    navigation: none
-                }
-
-                *,*::after {
-                    animation: none!important;
-                    transition: none!important
-                }
-            }
-        </style>
-        <style>
-            :root {
-                color-scheme: dark;
-                --line: #2a2a30;
-                --muted: #a4a8b2
-            }
-
-            html {
-                background: #050506
-            }
-
-            body {
-                background: none;
-                color: #f6f6f8
-            }
-
-            html::before {
-                content: "";
-                position: fixed;
-                inset: -20%;
-                z-index: -1;
-                background: radial-gradient(40% 35% at 25% 25%,#ffffff26,transparent 70%),radial-gradient(35% 40% at 80% 65%,#ffffff17,transparent 70%),linear-gradient(155deg,#171719,#27272b 32%,#0b0b0d 62%,#030303);
-                animation: glow 14s ease-in-out infinite alternate
-            }
-
-            @keyframes glow {
-                to {
-                    transform: translate(5%,4%) rotate(3deg)
-                }
-            }
-
-            body::before {
-                opacity: .12
-            }
-
-            .box {
-                background: #121215cc;
-                backdrop-filter: blur(14px)
-            }
-
-            .box:hover {
-                box-shadow: 0 16px 34px #0008;
-                border-color: #4a4a52
-            }
-
-            input:not([type=checkbox]),select,textarea {
-                background: #0c0c0e;
-                color: #fff
-            }
-
-            input:focus,select:focus,textarea:focus {
-                background: #101013;
-                border-color: #fff;
-                box-shadow: 0 0 0 4px #ffffff1f
-            }
-
-            label.sw {
-                color: #f6f6f8
-            }
-
-            .sw input {
-                background: #3a3a41
-            }
-
-            .sw input:checked {
-                background: #fff
-            }
-
-            .sw input:checked::after {
-                background: #000
-            }
-
-            button {
-                background: #25252a;
-                color: #fff
-            }
-
-            button:hover {
-                background: #34343b
-            }
-
-            button.pri,button.pri:hover {
-                background: #fff;
-                color: #000
-            }
-
-            .ring {
-                border-color: #fff9
-            }
-
-            h1 {
-                background: linear-gradient(160deg,#fff 40%,#8b8b91);
-                -webkit-background-clip: text;
-                background-clip: text;
-                color: transparent
-            }
-
-            #presets { grid-template-columns: repeat(auto-fill,minmax(min(280px,100%),1fr)) }
-            #presets .box>button { margin-top: 10px }
-
-            svg.ic {
-                width: 17px;
-                height: 17px;
-                flex: none;
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 1.8;
-                stroke-linecap: round;
-                stroke-linejoin: round
-            }
-
-            nav a {
-                display: flex;
-                align-items: center;
-                gap: 7px
-            }
-
-            .q {
-                display: flex;
-                align-items: center;
-                gap: 14px;
-                padding: 13px 0;
-                border-bottom: 1px solid var(--line)
-            }
-
-            .q:last-child {
-                border: 0
-            }
-
-            .q>div {
-                margin-right: auto
-            }
-
-            .q .sw {
-                margin: 0
-            }
-
-            .q>a {
-                color: var(--muted);
-                text-decoration: none;
-                font-size: 22px;
-                padding: 0 4px
-            }
-
-            @media(max-width: 1100px) {
-                nav a:not([aria-current]) span {
-                    display:none
-                }
-            }
-        </style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--p:#0e0e10;--p2:#1a1a1d;--l:#26262a;--m:#8d8d94}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#000;color:#fff;font:14px/1.5 'Be Vietnam Pro',system-ui,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:220px;padding:20px 12px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--l)}
+aside>b{font-size:26px;padding:0 8px}nav{display:flex;flex-direction:column;gap:3px}
+a{color:inherit;text-decoration:none}nav a,.back{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--m);font-weight:500;white-space:nowrap}
+nav a:hover,nav a[aria-current]{background:var(--p2);color:#fff}.back{margin-top:auto}
+.me{display:flex;gap:10px;align-items:center;background:var(--p);padding:8px;border-radius:12px}.me img{width:34px;height:34px;border-radius:50%}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{margin-left:220px;max-width:920px;padding:30px 28px 100px}h1{font-size:28px;margin:0 0 22px}
+.box,.card{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:16px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.row,.line{display:flex;gap:10px;align-items:center}.line>*:first-child{margin-right:auto}.note{color:var(--m);font-size:12px}
+label{display:block;color:var(--m);font-size:12px;margin-bottom:12px}
+input,select,textarea{font:inherit;color:#fff;background:var(--p2);border:1px solid var(--l);border-radius:10px;padding:10px 12px}
+label input:not([type=checkbox]),label select,textarea{display:block;width:100%;margin-top:5px}
+label.sw{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:14px}
+.sw input{appearance:none;width:40px;height:22px;padding:0;border-radius:20px;position:relative;cursor:pointer;margin-left:auto}
+.sw input::after{content:"";position:absolute;width:16px;height:16px;top:2px;left:2px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:checked{background:#fff}.sw input:checked::after{left:20px;background:#000}
+button{display:inline-flex;gap:8px;align-items:center;font:inherit;color:#fff;background:var(--p2);border:1px solid var(--l);border-radius:10px;padding:7px 12px;cursor:pointer}
+button.pri{background:#fff;color:#000;font-weight:600;border-radius:30px;padding:8px 20px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.q{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--l)}.q>div{margin-right:auto}.q label{margin:0}
+.art{position:relative;width:74px;height:74px;flex:none}.art .big{width:100%;height:100%;border-radius:8px;object-fit:cover}.art .small{position:absolute;right:-5px;bottom:-5px;width:26px;height:26px;border-radius:50%;border:2px solid #000}
+.links{display:flex;gap:8px;margin-top:10px}.links a{flex:1;text-align:center;background:var(--p2);border-radius:8px;padding:6px}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}#gallery button{margin:2px}
+.pv{position:sticky;top:20px}#pavatar{width:66px;height:66px;border-radius:50%}#pcustom{background:var(--p2);border-radius:20px;padding:5px 12px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}.online{background:#23a55a}.dnd{background:#f23f43}.idle{background:#f0b232}.off{background:#80848e}
+.kf input[type=number]{width:70px;padding:5px 8px}.kf .it{margin-top:14px}.kf .it>input{width:100%}
+dialog{width:min(920px,96vw);height:min(600px,92vh);padding:0;background:#000;color:#fff;border:1px solid var(--l);border-radius:22px}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+.edh,.edf{display:flex;gap:12px;align-items:center;padding:14px 18px}.edh b{margin-right:auto}.edf{border-top:1px solid var(--l)}.edf label{margin:0;flex:1;max-width:200px}
+.edb{flex:1;min-height:0;display:grid;grid-template-columns:180px minmax(0,1fr) 300px;gap:14px;padding:0 14px}.edb>*{overflow:auto}
+.tabs button{width:100%;background:none;border:0;margin-bottom:3px}.tabs button[aria-selected=true]{background:var(--p2)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}.pick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}.pick img.on{border-color:#fff}
+#bar{position:fixed;bottom:16px;left:50%;translate:-50% 0;z-index:9;display:flex;gap:14px;align-items:center;background:var(--p);border:1px solid var(--l);border-radius:40px;padding:8px 10px 8px 20px;white-space:nowrap}
+@media(max-width:850px){aside{position:static;width:auto}nav{flex-direction:row;overflow-x:auto}.me{display:none}main{margin:0;padding:16px 14px 100px}.two{grid-template-columns:1fr}.pv{position:static}
+.edb{display:block;overflow:auto}.tabs{display:flex;overflow-x:auto;gap:4px;margin-bottom:12px}.tabs button{width:auto;white-space:nowrap}}
+.hd,.info{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.hd{margin-bottom:20px}.who{margin-right:auto}.who h1{margin:0}.hd label{margin:0}
+.av{position:relative}.av img{width:54px;height:54px;border-radius:50%;display:block}#adot{position:absolute;right:0;bottom:0;border:2px solid #000}
+.info{justify-content:space-between;margin-bottom:22px}.info b{display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}h2{font-size:16px;margin:0 0 12px}.cols .line h2{margin:0}.cols .line{margin-bottom:8px}
+.q select{width:120px}button[aria-pressed=true]{background:#fff;color:#000}
+#log{max-height:320px;overflow:auto}#log>div{padding:8px 0;border-bottom:1px solid var(--l)}#log .err{color:#f0b232}
+@media(max-width:1050px){.cols{grid-template-columns:1fr}}
+</style>
     </head>
     <body>
         <aside>
             <b>july</b>
             <nav aria-label="Điều khiển">
-                <span id="pill"></span>
+                
                 <a href="#home">Tổng quan</a>
                 <a href="#profile">Hồ sơ</a>
                 <a href="#community">Cộng đồng</a>
@@ -605,124 +68,22 @@
                 <a href="#reply">Trả lời tự động</a>
                 <a href="#shortcuts">Shortcuts</a>
             </nav>
-            <a class="back" href="index.html#back" aria-label="Về trang chính">Trang chính</a>
-        </aside>
+            <a class="back" data-ic="back" href="index.html#back" aria-label="Về trang chính">Trang chính</a>
+        <div class="me"><img id="me" alt=""><b data-o="name"></b></div>
+</aside>
         <main>
-            <p class="note" id="msg" role="status">Bản demo: chưa kết nối máy chủ hay Discord. Thay đổi được tự lưu trên trình duyệt này.</p>
+            <p class="note" id="msg" role="status">Bản demo: chưa kết nối máy chủ hay Discord. Bấm Lưu để giữ thay đổi.</p>
             <section id="home">
-                <h1>Tổng quan</h1>
-                <div class="box row">
-                    <img id="avatar" alt="" width="64" height="64" style="border-radius:50%">
-                    <div style="margin-right:auto">
-                        <b data-o="name"></b>
-                        <div class="note">
-                            Đã mở <span id="up"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="two">
-                    <div class="box">
-                        <b>Điều khiển nhanh</b>
-                        <div class="q" data-i="voice">
-                            <div>
-                                <b>Treo Voice</b>
-                                <div class="note">Giữ kênh thoại (demo)</div>
-                            </div>
-                            <label class="sw">
-                                <input type="checkbox" data-k="voiceOn" aria-label="Treo Voice">
-                            </label>
-                            <a href="#voice" aria-label="Mở Treo Voice">›</a>
-                        </div>
-                        <div class="q" data-i="profile">
-                            <div>
-                                <b>Rich Presence</b>
-                                <div class="note">Chỉnh thẻ hồ sơ</div>
-                            </div>
-                            <a href="#profile" aria-label="Mở Rich Presence">›</a>
-                        </div>
-                        <div class="q" data-i="reply">
-                            <div>
-                                <b>Trả lời tự động</b>
-                                <div class="note">Tin nhắn khi bạn bận (demo)</div>
-                            </div>
-                            <label class="sw">
-                                <input type="checkbox" data-k="replyOn" aria-label="Trả lời tự động">
-                            </label>
-                            <a href="#reply" aria-label="Mở Trả lời tự động">›</a>
-                        </div>
-                        <div class="q" data-i="shortcuts">
-                            <div>
-                                <b>Shortcuts</b>
-                                <div class="note">Lệnh nhiều bước</div>
-                            </div>
-                            <a href="#shortcuts" aria-label="Mở Shortcuts">›</a>
-                        </div>
-                    </div>
-                    <div class="box">
-                        <b>Nhật ký hoạt động</b>
-                        <div id="log" class="note"></div>
-                    </div>
-                </div>
-            </section>
-            <section id="profile">
-                <h1>Hồ sơ</h1>
-                <div class="two">
-                    <div class="box">
-                        <label>
-                            Tên<input data-k="name" maxlength="128">
-                        </label>
-                        <label>
-                            Chi tiết<input data-k="details" maxlength="128">
-                        </label>
-                        <label>
-                            Trạng thái<input data-k="state" maxlength="128">
-                        </label>
-                        <label>
-                            Loại hoạt động
-                            <select data-k="type">
-                                <option value="Playing">Đang chơi</option>
-                                <option value="Watching">Đang xem</option>
-                                <option value="Listening to">Đang nghe</option>
-                                <option value="Streaming">Đang stream</option>
-                            </select>
-                        </label>
-                        <label>
-                            Chữ trên nút 1<input data-k="b1" maxlength="32">
-                        </label>
-                        <label>
-                            Link nút 1<input data-k="u1" type="url" placeholder="https://">
-                        </label>
-                        <label>
-                            Chữ trên nút 2<input data-k="b2" maxlength="32">
-                        </label>
-                        <label>
-                            Link nút 2<input data-k="u2" type="url" placeholder="https://">
-                        </label>
-                        <label class="sw">
-                            Hiện đồng hồ<input type="checkbox" data-k="timer">
-                        </label>
-                        <button id="restart">Chạy lại đồng hồ</button>
-                        <p class="note">Đổi ảnh trong mục Kho ảnh.</p>
-                    </div>
-                    <div class="card">
-                        <div class="note" id="head"></div>
-                        <div class="row">
-                            <div class="art">
-                                <img class="big" alt="">
-                                <img class="small" alt="">
-                            </div>
-                            <div>
-                                <b data-o="name"></b>
-                                <div data-o="details"></div>
-                                <div data-o="state"></div>
-                                <div class="time" id="time"></div>
-                            </div>
-                        </div>
-                        <div class="links"></div>
-                    </div>
-                </div>
-            </section>
-            <section id="community">
+<div class="hd"><div class="av"><img id="avatar" alt=""><span id="adot"></span></div><div class="who"><h1 data-o="name"></h1><div class="note" id="handle"></div></div>
+<div class="note" style="text-align:right"><b style="color:#fff;font-size:14px">Bật July</b><br>Đã mở <span id="up"></span></div><label class="sw"><input type="checkbox" data-k="on" aria-label="Bật July"></label></div>
+<div class="box info"><div><span class="note">ID người dùng</span><b id="uid"></b></div><div><span class="note">Thiết bị</span><b id="dev"></b></div><div><span class="note">Đăng nhập bằng</span><b id="prov"></b></div><div><span class="note">Ảnh trong kho</span><b id="nimg"></b></div><button id="copy" data-ic="copy">Chép ID</button></div>
+<div class="cols"><div><h2>Điều khiển nhanh</h2><div class="box"><div class="q" data-i="voice"><div><b>Treo Voice</b><div class="note" ><span data-o="channel"></span><br><b id="vt"></b> <span id="vm"></span></div></div><label class="sw"><input type="checkbox" data-k="voiceOn" aria-label="Treo Voice"></label><a href="#voice" aria-label="Mở Treo Voice">›</a></div><div class="q" data-i="profile"><div><b>Rich Presence</b><div class="note" id="rpn"></div></div><select data-k="type" aria-label="Loại hoạt động"><option value="Playing">Đang chơi</option><option value="Watching">Đang xem</option><option value="Listening to">Đang nghe</option><option value="Streaming">Đang stream</option></select><a href="#profile" aria-label="Mở Rich Presence">›</a></div><div class="q" data-i="afk"><div><b>Chế độ AFK</b><div class="note" id="afkn"></div></div><label class="sw"><input type="checkbox" data-k="replyOn" aria-label="Chế độ AFK"></label><a href="#reply" aria-label="Mở Chế độ AFK">›</a></div><div class="q" data-i="shortcuts"><div><b>Shortcuts</b><div class="note" id="scn"></div></div><a href="#shortcuts" aria-label="Mở Shortcuts">›</a></div></div></div><div><div class="line"><h2>Nhật ký hoạt động</h2><button data-f="all">Tất cả <span id="na"></span></button><button data-f="err">Lỗi <span id="ne"></span></button><button id="reload" data-ic="refresh" aria-label="Tải lại"></button></div><div class="box" id="log"></div></div></div></section>
+<section id="profile"><h1>Hồ sơ</h1><div class="two"><div>
+<label class="sw box">Timeline<input type="checkbox" data-k="tl"></label><div id="kfs"></div><button id="addKf" data-ic="plus">Thêm keyframe</button></div>
+<div class="card pv"><div class="line"><b>Xem trước</b><button id="prev" aria-label="Trước">‹</button><span id="kn"></span><button id="next" aria-label="Sau">›</button><button id="play" data-ic="play" aria-label="Phát"></button></div>
+<div class="row" style="margin:16px 0 8px"><img id="pavatar" alt=""><span id="pdot"></span><span id="pcustom"></span></div><b data-o="name"></b>
+<div id="rpv" class="box"><div class="note head"></div><div class="row"><div class="art"><img class="big" alt=""><img class="small" alt=""></div><div><b data-o="name"></b><div data-o="details"></div><div class="st"></div><div class="ptime" style="color:#23a55a"></div></div></div><div class="links"></div></div></div></div></section>
+<section id="community">
                 <h1>Cộng đồng</h1>
                 <button class="pri" id="share">Chia sẻ thẻ hiện tại lên cộng đồng</button>
                 <p class="note">Mọi mẫu được chia sẻ ở đây sẽ hiển thị cho tất cả người dùng theo thời gian thực.</p>
@@ -792,7 +153,9 @@
                 <div class="grid" id="cmds"></div>
             </section>
         </main>
-        <script>
+        <dialog id="ed" aria-label="Tùy chỉnh Rich Presence"><div class="edh"><button id="edx" data-ic="x" aria-label="Đóng"></button><b>Tùy chỉnh Rich Presence</b><button class="pri" data-save>Lưu</button></div><div class="edb"><div class="tabs"><button data-tab="name" data-ic="name">Tên</button><button data-tab="details" data-ic="details">Chi tiết</button><button data-tab="state" data-ic="state">Trạng thái</button><button data-tab="timer" data-ic="timer">Bộ đếm thời gian</button><button data-tab="big" data-ic="big">Ảnh lớn</button><button data-tab="small" data-ic="small">Ảnh nhỏ</button><button data-tab="party" data-ic="party">Party</button><button data-tab="b1" data-ic="b1">Nút 1</button><button data-tab="b2" data-ic="b2">Nút 2</button></div><div><div data-pane="name"><label>Tên<input data-k="name" maxlength="128"></label></div><div data-pane="details"><label>Chi tiết<input data-k="details" maxlength="128"></label></div><div data-pane="state"><label>Trạng thái<input data-k="state" maxlength="128"></label></div><div data-pane="timer"><label class="sw">Hiện đồng hồ<input type="checkbox" data-k="timer"></label><button id="restart">Chạy lại đồng hồ</button></div><div data-pane="big"><p>Ảnh lớn</p><div class="pick" data-slot="big"></div></div><div data-pane="small"><p>Ảnh nhỏ</p><div class="pick" data-slot="small"></div><button id="noSmall">Bỏ ảnh nhỏ</button></div><div data-pane="party"><label>Số người hiện tại<input data-k="pd" type="number" min="0"></label><label>Số người tối đa<input data-k="pm" type="number" min="0"></label></div><div data-pane="b1"><label>Chữ trên nút<input data-k="b1" maxlength="32"></label><label>Link<input data-k="u1" type="url" placeholder="https://"></label></div><div data-pane="b2"><label>Chữ trên nút<input data-k="b2" maxlength="32"></label><label>Link<input data-k="u2" type="url" placeholder="https://"></label></div></div><div><b>Xem trước</b><div id="edpv"></div></div></div><div class="edf"><label>Loại hoạt động<select data-k="type"><option value="Playing">Đang chơi</option><option value="Watching">Đang xem</option><option value="Listening to">Đang nghe</option><option value="Streaming">Đang stream</option></select></label><label>Nền tảng<select data-k="platform"><option value="Máy tính">Máy tính</option><option value="Meta Quest">Meta Quest</option><option value="Xbox">Xbox</option><option value="PlayStation">PlayStation</option></select></label></div></dialog>
+<div id="bar" hidden><span>Thay đổi chưa lưu</span><button id="undo">Hủy</button><button class="pri" data-save>Lưu ngay</button></div>
+<script>
             const sb = window.sb;
             const KEY = 'july_dash'
               , $ = s => document.querySelector(s)
@@ -806,6 +169,8 @@
             let communityChannel = null;
 
             let S = {
+                on: true, tl: true, platform: 'Máy tính', pd: '', pm: '',
+                kf: [{ sec: 15, custom: '', status: 'online', rp: true }],
                 name: 'July',
                 details: 'Đang làm web',
                 state: 'Việt Nam',
@@ -852,30 +217,26 @@
               , voiceStart = Date.now();
             const opened = Date.now();
 
-            const save = () => {
-                try {
-                    localStorage.setItem(KEY, JSON.stringify({ ...S, images: [] }));
-                } catch (e) {}
+            let saved = '', trash = [];
+const snap = () => { const { images, imagePaths, log, ...r } = S; return JSON.stringify(r); };
+const isDirty = () => saved !== '' && (snap() !== saved || trash.length > 0);
+const save = () => { $('#bar').hidden = !isDirty(); $$('[data-save]').forEach(b => b.disabled = !isDirty()); };
+async function commit() {
+    const { images, ...payload } = S, now = snap();
+    if (currentUser && sb) {
+        const { error } = await sb.from('user_dashboards').upsert({ user_id: currentUser.id, state: payload, updated_at: new Date().toISOString() });
+        if (error) { log('Chưa lưu được lên July: ' + error.message, true); render(); return; }
+        if (trash.length) {
+            const r = await sb.storage.from('user-assets').remove(trash);
+            if (r.error) { log('Chưa xóa được ảnh: ' + r.error.message, true); render(); return; }
+        }
+    }
+    try { localStorage.setItem(KEY, JSON.stringify(payload)); } catch (e) {}
+    trash = []; saved = now; save();
+    $('#msg').textContent = 'Đã lưu.';
+}
 
-                if (!currentUser || !sb) return;
-                clearTimeout(saveTimer);
-                saveTimer = setTimeout(async () => {
-                    const payload = { ...S };
-                    delete payload.images;
-                    const { error } = await sb.from('user_dashboards').upsert({
-                        user_id: currentUser.id,
-                        state: payload,
-                        updated_at: new Date().toISOString()
-                    });
-                    if (error) {
-                        $('#msg').textContent = 'Lỗi đồng bộ July: ' + error.message;
-                    } else {
-                        $('#msg').textContent = 'Đã đồng bộ dữ liệu lên July · Tài khoản: ' + (currentUser.user_metadata?.username || currentUser.email);
-                    }
-                }, 400);
-            };
-
-            async function resolveUrl(pathOrUrl) {
+async function resolveUrl(pathOrUrl) {
                 if (!pathOrUrl) return BLANK;
                 if (/^(https?:\/\/|data:)/i.test(pathOrUrl)) return pathOrUrl;
                 if (signedUrls[pathOrUrl]) return signedUrls[pathOrUrl];
@@ -941,13 +302,14 @@
             }
 
             async function loadFromSupabase() {
-                if (!sb) return;
+                if (!sb) { try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {} saved = snap(); render(); return; }
                 const { data: { user } } = await sb.auth.getUser();
                 currentUser = user || null;
 
                 if (!currentUser) {
                     $('#msg').textContent = 'Bạn chưa đăng nhập. Hãy đăng nhập ở Trang chủ để đồng bộ kho ảnh & dữ liệu trên mọi máy.';
                     try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+                    saved = snap(); trash = [];
                     render();
                     return;
                 }
@@ -978,6 +340,7 @@
 
                 await refreshAllSignedUrls();
                 $('#msg').textContent = 'Đã kết nối July · Tài khoản: ' + label;
+                saved = snap(); trash = [];
                 render();
             }
 
@@ -1009,8 +372,8 @@
                         el('div', { className: 'time live', textContent: clock(opened) }))),
                 el('div', { className: 'links' }, ...links(p)));
 
-            const log = t => {
-                S.log = [new Date().toLocaleTimeString('vi') + ' · ' + t, ...S.log].slice(0, 8);
+            const log = (t, err = false) => {
+                S.log = [{ at: new Date().toLocaleString('vi'), t, err }, ...S.log].slice(0, 30);
             };
             const el = (tag, props = {}, ...kids) => {
                 const n = Object.assign(document.createElement(tag), props);
@@ -1031,7 +394,8 @@
             };
             function tick() {
                 $('#up').textContent = clock(opened);
-                $('#time').textContent = S.timer ? clock(start) : '';
+                $('#vt').textContent = S.voiceOn ? clock(voiceStart) : '';
+                $$('.ptime').forEach(n => n.textContent = S.timer ? clock(start) : '');
                 $$('.live').forEach(n => n.textContent = clock(opened));
                 $('#vs').textContent = S.voiceOn ? 'Đã kết nối (demo) ' + clock(voiceStart) + (S.mic ? '' : ' · tắt mic') + (S.ear ? '' : ' · tắt tai nghe') : 'Chưa kết nối';
             }
@@ -1044,16 +408,16 @@
                         f.value = v ?? '';
                 });
                 $$('[data-o]').forEach(o => o.textContent = S[o.dataset.o] ?? '');
-                $('#head').textContent = S.type;
+                
 
                 const bigSrc = signedUrls[S.big] || (/^(https?:\/\/|data:)/i.test(S.big) ? S.big : BLANK);
                 const smallSrc = signedUrls[S.small] || (/^(https?:\/\/|data:)/i.test(S.small) ? S.small : BLANK);
-                $('.big').src = bigSrc;
-                $('.small').src = smallSrc;
-                $('.small').hidden = !S.small;
-                $('#avatar').src = bigSrc;
+                $('#rpv .big').src = bigSrc;
+                $('#rpv .small').src = smallSrc;
+                $('#rpv .small').hidden = !S.small;
+                $$('#avatar,#pavatar,#me').forEach(i => i.src = bigSrc);
 
-                $('.links').replaceChildren(...[1, 2].filter(i => S['b' + i]).map(i => el('a', {
+                $('#rpv .links').replaceChildren(...[1, 2].filter(i => S['b' + i]).map(i => el('a', {
                     textContent: S['b' + i],
                     ...(/^https?:\/\//i.test(S['u' + i]) ? {
                         href: S['u' + i],
@@ -1061,9 +425,7 @@
                         rel: 'noopener'
                     } : {})
                 })));
-                $('#log').replaceChildren(...(S.log.length ? S.log : ['Chưa có hoạt động.']).map(t => el('div', {
-                    textContent: t
-                })));
+                
 
                 const listPresets = communityPresets.length ? communityPresets : S.presets;
                 $('#presets').replaceChildren(...listPresets.map(p => el('div', {
@@ -1107,9 +469,7 @@
                             log('Đổi ảnh nhỏ');
                         }),
                         btn('Xóa', async () => {
-                            if (sb && currentUser) {
-                                await sb.storage.from('user-assets').remove([path]);
-                            }
+                            trash.push(path);
                             S.imagePaths.splice(i, 1);
                             delete signedUrls[path];
                             if (S.big === path) S.big = '';
@@ -1126,13 +486,15 @@
                 }), el('ol', {}, ...c.s.map(x => el('li', {
                     textContent: x
                 }))), btn('Xóa', () => S.cmds.splice(i, 1)))));
+                extra();
                 tick();
+                save();
             }
             function route() {
                 const id = $('section' + (location.hash || '#home')) ? location.hash.slice(1) || 'home' : 'home';
                 $$('section').forEach(s => s.hidden = s.id !== id);
                 $$('aside a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-                movePill();
+                $('#ed').close();
                 scrollTo(0, 0);
             }
             document.addEventListener('input', e => {
@@ -1243,6 +605,7 @@
             };
 
             const ICONS = {
+                afk: 'M20 15A9 9 0 019 4a8 8 0 1011 11z', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', refresh: 'M20 11a8 8 0 10-2 6M20 5v6h-6',
                 home: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
                 profile: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
                 community: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 010 6.5M18 15c2.5.6 4 2.3 4 5',
@@ -1257,45 +620,102 @@
                 a.innerHTML = icon(a.hash.slice(1)) + '<span>' + a.textContent + '</span>';
             });
             $$('.q').forEach(q => q.insertAdjacentHTML('afterbegin', icon(q.dataset.i)));
-            function movePill() {
-                const a = $('nav a[aria-current]')
-                  , n = $('nav');
-                if (!a)
-                    return;
-                $('#pill').style.cssText = `left:${a.offsetLeft}px;width:${a.offsetWidth}px`;
-                n.scrollTo({
-                    left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2,
-                    behavior: 'smooth'
-                });
-            }
-            addEventListener('resize', movePill);
-            document.fonts.ready.then(movePill);
-            addEventListener('scroll', () => $('aside').classList.toggle('scrolled', scrollY > 30), {
-                passive: true
-            });
-            addEventListener('pointerdown', e => {
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches)
-                    return;
-                const r = el('span', {
-                    className: 'ring'
-                });
-                r.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`;
-                document.body.append(r);
-                r.animate([{
-                    scale: .2,
-                    opacity: .8
-                }, {
-                    scale: 2.4,
-                    opacity: 0
-                }], {
-                    duration: 700,
-                    easing: 'cubic-bezier(.19,1,.22,1)'
-                }).onfinish = () => r.remove();
-            });
-            addEventListener('hashchange', route);
+            Object.assign(ICONS, {
+    name: 'M4 7h16M4 12h16M4 17h10', details: 'M4 6h16M4 12h10M4 18h14', state: 'M4 8h12M4 16h16',
+    timer: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2', big: 'M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4', small: 'M4 5h11v11H4zM18 14v6M15 17h6',
+    party: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-6 12-6 12 0M17 7a3 3 0 010 5M18 15c2 1 3 2 3 5', b1: 'M5 3l14 8-6 2-3 6z', b2: 'M5 3l14 8-6 2-3 6z',
+    plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18', play: 'M8 5l11 7-11 7z', back: 'M10 6l-6 6 6 6M4 12h16', edit: 'M4 20l4-1L19 8l-3-3L5 16z', trash: 'M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13'
+});
+$$('[data-ic]').forEach(b => b.insertAdjacentHTML('afterbegin', icon(b.dataset.ic)));
+
+let pi = 0, timer = null;
+const STATUS = { online: 'Trực tuyến', dnd: 'Không làm phiền', idle: 'Chờ', off: 'Ẩn' };
+const ib = (ic, label, fn) => { const b = btn('', fn); b.innerHTML = icon(ic); b.title = label; b.ariaLabel = label; return b; };
+function preview() {
+    pi = Math.min(pi, S.kf.length - 1);
+    const k = S.kf[S.tl ? pi : 0];
+    $('#kn').textContent = (S.tl ? pi + 1 : 1) + '/' + S.kf.length;
+    $('#pdot').className = 'dot ' + (k.status || 'off');
+    $('#pcustom').textContent = k.custom || ''; $('#pcustom').hidden = !k.custom;
+    $('#rpv').hidden = !k.rp;
+    $('#rpv .head').textContent = S.type + ' · ' + S.platform;
+    $('#rpv .st').textContent = S.state + (+S.pm ? ` (${+S.pd || 0}/${+S.pm})` : '');
+    const c = $('#rpv').cloneNode(true); c.removeAttribute('id'); c.hidden = false;
+    $('#edpv').replaceChildren(c);
+}
+function keyframe(k, i) {
+    const item = (title, key, body) => el('div', { className: 'it' },
+        el('div', { className: 'line' }, el('b', { textContent: title }), ib('x', 'Bỏ ' + title, () => { k[key] = null; })), body);
+    const sec = el('input', { type: 'number', min: 1, value: k.sec, ariaLabel: 'Số giây', oninput: e => { k.sec = Math.max(1, +e.target.value || 1); save(); } });
+    const del = ib('trash', 'Xóa keyframe', () => { S.kf.splice(i, 1); });
+    del.hidden = S.kf.length < 2;
+    return el('div', { className: 'box kf' },
+        el('div', { className: 'line' }, el('b', { textContent: 'Keyframe ' + (i + 1) }), sec, el('span', { textContent: 'giây' }), del),
+        k.custom != null && item('Custom Status', 'custom', el('input', { value: k.custom, maxLength: 128, placeholder: 'Bạn đang nghĩ gì?', oninput: e => { k.custom = e.target.value; preview(); save(); } })),
+        k.status != null && item('Trạng thái', 'status', el('div', { className: 'row' }, ...Object.entries(STATUS).map(([v, t]) => {
+            const b = btn('', () => { k.status = v; }); b.title = t; b.ariaLabel = t; b.append(el('span', { className: 'dot ' + v })); return b;
+        }), el('span', { textContent: STATUS[k.status] }))),
+        k.rp != null && item('Rich Presence', 'rp', el('button', { onclick: () => $('#ed').showModal(), innerHTML: icon('edit') + ' Chỉnh thẻ' })),
+        el('div', { className: 'it row' }, ...[['custom', 'Custom Status', ''], ['status', 'Trạng thái', 'online'], ['rp', 'Rich Presence', true]]
+            .filter(([key]) => k[key] == null).map(([key, t, v]) => btn('+ ' + t, () => { k[key] = v; }))));
+}
+function extra() {
+    home();
+    $('#kfs').replaceChildren(...S.kf.map(keyframe));
+    $$('.pick').forEach(box => box.replaceChildren(...(S.imagePaths.length ? S.imagePaths.map(path => el('img', {
+        src: signedUrls[path] || BLANK, alt: 'Chọn ảnh', tabIndex: 0, className: S[box.dataset.slot] === path ? 'on' : '',
+        onclick: () => { S[box.dataset.slot] = path; render(); }
+    })) : [el('a', { href: '#assets', textContent: 'Tải ảnh ở Kho ảnh' })])));
+    preview();
+}
+let onlyErr = false;
+function home() {
+    const u = currentUser, d = u?.identities?.find(x => x.provider === 'discord');
+    const nick = u?.user_metadata?.username || u?.user_metadata?.name || u?.email;
+    $('#handle').textContent = nick ? '@' + nick : 'Chưa đăng nhập';
+    $('#uid').textContent = d?.identity_data?.provider_id || u?.id?.slice(0, 18) || '—';
+    $('#prov').textContent = u ? (d ? 'Discord' : 'Tài khoản July') : '—';
+    $('#dev').textContent = /Mobi|Android/i.test(navigator.userAgent) ? 'Điện thoại' : 'Máy tính';
+    $('#nimg').textContent = S.imagePaths.length;
+    $('#adot').className = 'dot ' + (S.on ? S.kf[0].status || 'online' : 'off');
+    $('#vm').textContent = S.voiceOn ? (S.mic ? 'Mic bật' : 'Tắt mic') : 'Chưa kết nối';
+    $('#rpn').textContent = (S.kf.some(k => k.rp) ? '1 thẻ · ' : 'Chưa bật thẻ · ') + S.kf.length + ' keyframe';
+    $('#afkn').textContent = S.replyOn ? 'AFK đang bật · tự trả lời' : 'AFK đang tắt';
+    $('#scn').textContent = S.cmds.length + ' lệnh';
+    const all = S.log.map(x => typeof x === 'string' ? { at: '', t: x } : x), errs = all.filter(x => x.err);
+    $('#na').textContent = all.length; $('#ne').textContent = errs.length;
+    $$('[data-f]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.f === 'err') === onlyErr));
+    const list = onlyErr ? errs : all;
+    $('#log').replaceChildren(...(list.length ? list.map(x => el('div', { className: x.err ? 'err' : '' },
+        el('div', { className: 'note', textContent: x.at }), el('div', { textContent: x.t }))) : [el('div', { className: 'note', textContent: onlyErr ? 'Không có lỗi.' : 'Chưa có hoạt động.' })]));
+}
+$$('[data-f]').forEach(b => b.onclick = () => { onlyErr = b.dataset.f === 'err'; home(); });
+$('#copy').onclick = () => navigator.clipboard?.writeText(currentUser ? $('#uid').textContent : '');
+$('#reload').onclick = () => isDirty() ? alert('Hãy Lưu hoặc Hủy thay đổi trước khi tải lại.') : loadFromSupabase();
+function tab(id) {
+    $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== id);
+    $$('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+}
+$$('[data-tab]').forEach(b => b.onclick = () => tab(b.dataset.tab));
+tab('name');
+$('#edx').onclick = () => $('#ed').close();
+$('#noSmall').onclick = () => { S.small = ''; render(); };
+$('#addKf').onclick = () => { S.kf.push({ sec: 15, custom: '', status: 'online', rp: true }); pi = S.kf.length - 1; render(); };
+const step = d => { pi = (pi + d + S.kf.length) % S.kf.length; preview(); tick(); };
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
+const run = () => timer = setTimeout(() => { step(1); run(); }, S.kf[pi].sec * 1000);
+$('#play').onclick = () => { if (timer) { clearTimeout(timer); timer = null; } else run(); $('#play').setAttribute('aria-pressed', !!timer); };
+$$('[data-save]').forEach(b => b.onclick = commit);
+$('#undo').onclick = () => {
+    Object.assign(S, JSON.parse(saved));
+    S.imagePaths = [...trash, ...S.imagePaths]; trash = []; render();
+};
+addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
+addEventListener('hashchange', route);
             setInterval(tick, 1000);
             if (sb) {
-                sb.auth.onAuthStateChange(() => { loadFromSupabase(); });
+                sb.auth.onAuthStateChange(() => setTimeout(() => { if (!isDirty()) loadFromSupabase(); }));
             }
             route();
             loadFromSupabase();
