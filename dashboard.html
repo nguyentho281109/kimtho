@@ -415,13 +415,28 @@ async function resolveUrl(pathOrUrl) {
                 const s = Math.floor((Date.now() - from) / 1000);
                 return [s / 3600, s / 60 % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
             };
-            function account() {
+            let prof = null, profFor = '';
+const readJson = key => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+function account() {
+    // giống cách profile.html lấy tên và ảnh
+    const dc = readJson('mh_discord_profile_v1');
+    const isDc = readJson('mh_demo_session_v1')?.method === 'Discord' && dc;
+    const custom = isDc ? (readJson('mh_discord_custom_v1') || {})[dc.id] || {} : {};
+    if (!isDc && currentUser && sb && profFor !== currentUser.id) {
+        profFor = currentUser.id; prof = null;
+        sb.from('user_profiles').select('display_name,avatar_url').eq('user_id', currentUser.id).maybeSingle()
+            .then(({ data }) => { prof = data; account(); });
+    }
     const m = currentUser?.user_metadata || {};
-    const name = m.display_name || m.username || m.full_name || m.name || currentUser?.email?.split('@')[0] || 'Khách';
+    const name = isDc ? custom.name || dc.displayName || dc.username
+        : prof?.display_name || m.username || m.full_name || m.name || currentUser?.email?.split('@')[0] || 'Khách';
+    const pic = isDc ? custom.avatar || dc.avatarUrl : prof?.avatar_url || m.avatar_url || m.picture;
     $$('.an').forEach(n => n.textContent = name);
-    const letter = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#333"/><text x="32" y="42" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">${[...name][0].toUpperCase().replace(/[<&]/, '?')}</text></svg>`);
-    const show = src => $$('#avatar,#pavatar,#me').forEach(i => { if (i.getAttribute('src') !== src) i.src = src; });
-    const pic = m.avatar_url || m.avatar || m.picture;
+    const letter = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#333"/><text x="32" y="42" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">${[...name][0].toUpperCase().replace(/[<&]/, '?')}</text></svg>`);
+    const show = src => $$('#avatar,#pavatar,#me').forEach(i => {
+        i.onerror = () => { i.onerror = null; i.src = letter; };
+        if (i.getAttribute('src') !== src) i.src = src;
+    });
     if (!pic) return show(letter);
     resolveUrl(pic).then(u => show(u === BLANK ? letter : u));
 }
@@ -1119,5 +1134,6 @@ render();
 <script>
 $('#cfg').addEventListener('close', () => { if (saved && !saving) { S.ui = JSON.parse(saved).ui; render(); } });
 </script>
+<script src="july-bot.js"></script>
 </body>
 </html>
