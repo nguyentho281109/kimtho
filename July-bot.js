@@ -269,6 +269,95 @@
     }
     return chat || 'Mình chưa hiểu ý bạn. Bạn thử hỏi kiểu: "cách bật treo voice", "AFK đang bật chưa", "đổi ảnh nền ở đâu".';
   };
+  // ===== TRÒ CHUYỆN: bot nhớ đang nói chuyện gì, hỏi lại và nói tiếp =====
+  // Mỗi chuyện: say = câu mở (kèm câu hỏi), next = [từ khóa trả lời, câu đáp, chuyện nối tiếp], other = câu đáp khi không khớp
+  const has2 = (t, keys) => new RegExp(` (${keys}) `).test(t);
+  const CHAT = {
+    an: { on: 'an com|an chua|an gi chua|doi bung|doi qua|them an|an gi bay gio|an gi ngon|doi muon chet',
+      say: ['Nhắc tới ăn là thấy vui rồi đó. Bạn ăn gì chưa?', 'Ủa, đói bụng hả? Bạn ăn gì chưa đó?'],
+      next: [['chua|chua an|dang doi|doi', ['Trời, đừng để bụng đói nha. Bạn đang thèm món gì?'], 'mon'], ['roi|an roi|moi an|vua an', ['Giỏi ta. Nay ăn món gì vậy, kể nghe với?'], 'mon']],
+      other: ['Vụ ăn uống là phải tính kỹ à nha. Bạn thèm món gì nhất lúc này?'], then: 'mon' },
+    mon: { next: [['pho|bun|hu tieu|mi|banh canh', ['Món nước hả, húp miếng nóng nóng là đã. Bạn thích bỏ nhiều ớt không?']], ['com|com tam', ['Cơm thì chắc bụng khỏi bàn. Có miếng sườn nướng nữa là hết ý ha.']], ['tra sua|che|banh|kem', ['Đồ ngọt nữa hả, nghe là thấy thèm giùm luôn. Lâu lâu tự thưởng cũng vui ha.']]],
+      other: ['Nghe cũng hấp dẫn đó. Món đó bạn ăn ở nhà hay mua ngoài?', 'Ồ, món đó có gì mà bạn mê vậy?'] },
+    hoc: { on: 'di hoc|hoc ve|o truong|di thi|sap thi|kiem tra|bai tap nhieu|hoc hanh',
+      say: ['Chuyện học hả, kể nghe coi. Dạo này học có căng không?'],
+      next: [['cang|met|kho|nhieu|ap luc|chan', ['Nghe là thấy đuối giùm rồi. Môn nào hành bạn dữ nhất?'], 'mon_hoc'], ['binh thuong|on|khong|de|vui', ['Vậy là đỡ rồi. Có môn nào bạn thấy thích không?'], 'mon_hoc']],
+      other: ['Rồi sao nữa, kể tiếp đi. Môn nào làm bạn để ý nhất?'], then: 'mon_hoc' },
+    mon_hoc: { other: ['À, môn đó ha. Bạn kẹt ở phần nào, hay tại thầy cô giảng nhanh quá?', 'Ra là môn đó. Bạn thích hay sợ nó hơn?'] },
+    lam: { on: 'di lam|tan lam|tang ca|sep|cong viec|dong nghiep',
+      say: ['Đi làm chắc cũng nhiều chuyện ha. Nay công việc sao rồi?'],
+      next: [['met|cang|ap luc|chan|buc|tang ca|nhieu', ['Cực cho bạn ghê. Mệt vì việc nhiều hay vì người ta làm mình bực?']], ['on|binh thuong|vui|tot', ['Nghe ổn áp đó. Có chuyện gì vui ở chỗ làm không?']]],
+      other: ['Vậy hả. Rồi lúc đó bạn làm sao?'] },
+    ngu: { on: 'mat ngu|khong ngu duoc|chua ngu|thuc khuya|buon ngu',
+      say: ['Ủa, chuyện ngủ nghê sao đó? Bạn đang buồn ngủ hay là trằn trọc?'],
+      next: [['buon ngu|met|duoi', ['Vậy thì đi ngủ đi nè, chuyện gì mai nói tiếp cũng được.']], ['tran troc|khong ngu duoc|mat ngu|suy nghi', ['Nằm hoài mà mắt cứ mở là khó chịu lắm. Trong đầu đang nghĩ chuyện gì vậy?'], 'tam_su']],
+      other: ['Nhớ đừng thức khuya quá nha. Mà sao giờ này còn thức đó?'] },
+    game: { on: 'choi game|minecraft ne|lien quan|free fire|roblox|leo rank',
+      say: ['Game hả, chủ đề này vui nè. Bạn đang chơi game gì?'],
+      other: ['Nghe cuốn đó. Bạn thích chơi một mình hay rủ bạn bè?', 'Ghê nha. Chơi game đó có pha nào nhớ đời không?'] },
+    nhac: { on: 'bai hat|nghe bai gi|ca si|thich nhac',
+      say: ['Nói tới nhạc nè. Dạo này bạn hay nghe bài gì?'],
+      other: ['Bài đó hợp nghe lúc nào nhất, theo bạn?', 'Ồ, bạn thích nó vì giai điệu hay vì lời?'] },
+    yeu: { on: 'crush|nguoi yeu|that tinh|chia tay|thich mot nguoi|bi tu choi',
+      say: ['Ồ, chuyện tình cảm hả. Đang vui hay đang rầu đó?'],
+      next: [['vui|hanh phuc|thich lam', ['Nghe là thấy tim bay bay rồi. Người đó có gì làm bạn thích vậy?']], ['rau|buon|chia tay|that tinh|tu choi|dau', ['Thương bạn ghê, chuyện này đau thiệt. Bạn muốn kể từ đầu không, mình nghe.'], 'tam_su']],
+      other: ['Rồi người đó biết bạn nghĩ vậy chưa?'] },
+    buon: { on: 'buon|buon qua|chan doi|co don|ap luc|stress|muon khoc|tam su',
+      say: ['Sao vậy nè? Có chuyện gì thì cứ kể, mình đang nghe đây.'], then: 'tam_su' },
+    tam_su: { next: [['khong co gi|thoi|khong muon noi|bo di', ['Ừ, chưa muốn nói cũng không sao. Khi nào muốn thì mình nghe nha.'], null]],
+      other: ['Ừ, mình nghe nè. Rồi sao nữa?', 'Chuyện vậy thì buồn cũng phải thôi. Lúc đó bạn thấy sao?', 'Nghe nặng lòng thiệt. Có ai ngoài đời biết chuyện này chưa?', 'Cảm ơn bạn đã kể. Bạn nghĩ điều gì làm bạn khó chịu nhất trong chuyện đó?'], then: 'tam_su' },
+    vui: { on: 'vui qua|dang vui|tin vui|duoc diem cao|dau roi|trung thuong',
+      say: ['Ui, nghe có tin vui. Kể liền đi, chuyện gì vậy?'],
+      other: ['Đã quá ta! Vậy định ăn mừng sao đây?', 'Chúc mừng nha, xứng đáng đó. Ai là người bạn khoe đầu tiên?'] },
+    chan: { on: 'chan qua|dang chan|khong co gi lam|ranh qua|noi chuyen di|noi gi di|tro chuyen',
+      say: ['Rảnh thì tám chút đi. Bạn muốn nghe chuyện hay kể mình nghe ngày hôm nay?'],
+      next: [['nghe chuyen|ke chuyen|ke di|chuyen di|nghe', ['Ok, ngồi ngay ngắn nha. Có con mèo ngày nào cũng ra đầu hẻm ngồi chờ. Ai cũng tưởng nó chờ chủ. Muốn biết nó chờ gì không?'], 'meo'], ['ke|hom nay|ngay', ['Mình hóng đây. Hôm nay có gì đáng nhớ nhất?'], 'tam_su']],
+      other: ['Vậy đổi món nha: bạn thích biển hay núi hơn?'], then: 'bien' },
+    meo: { next: [['co|muon|ke|tiep|gi|sao|u|uh', ['Nó chờ xe cá của cô Tư đi ngang. Chủ nó biết được thì dỗi nguyên buổi chiều, còn nó vẫn ngủ ngon lành. Bạn có nuôi con gì không?'], 'thu']], other: ['Thôi để dành đoạn kết, khi nào muốn nghe thì nhắn "kể tiếp" nha.'], then: 'meo' },
+    thu: { on: 'con meo|con cho|thu cung|nuoi meo|nuoi cho', say: ['Nhà bạn nuôi bé nào hả? Kể nghe với.'], other: ['Nghe cưng ghê. Bé đó có tật gì mắc cười không?', 'Vậy ở nhà ai chiều nó nhất?'] },
+    bien: { next: [['bien', ['Biển ha, nghe sóng với ăn hải sản là hết sảy. Bạn đi biển lần gần nhất hồi nào?']], ['nui|rung', ['Núi thì mát mẻ, sáng ngắm mây thích lắm. Bạn thích đi với ai?']]], other: ['Cũng được ha. Nếu được đi đâu đó ngay bây giờ thì bạn chọn đâu?'] },
+  };
+  let flow = null, lastLine = '', myName = '';
+  try { myName = localStorage.getItem('jb-name') || ''; } catch {}
+  const pick = list => {
+    const rest = list.filter(x => x !== lastLine);
+    const pool = rest.length ? rest : list;
+    return lastLine = pool[Math.floor(Math.random() * pool.length)];
+  };
+  const talk = q => {
+    const t = norm(q);
+    // câu nói về việc muốn chết hoặc tự làm đau: luôn trả lời nghiêm túc, không đùa
+    if (has2(t, 'tu tu|tu sat|muon chet|khong muon song|chang muon song|ket thuc cuoc doi|tu lam dau|rach tay') && !has2(t, '(doi|met|nong|lanh|buon ngu|tuc|so|cuoi) muon chet')) {
+      flow = 'tam_su';
+      return 'Mình rất lo khi nghe bạn nói vậy. Bạn quan trọng, và bạn không nên ở một mình lúc này.\nHãy gọi hoặc nhắn ngay cho một người bạn tin tưởng và nhờ họ đến với bạn. Nếu đang nguy hiểm, gọi 115. Nếu bạn dưới 18 tuổi, gọi 111.\nBạn đang ở một mình không?';
+    }
+    // nhớ tên
+    const n = q.match(/(?:mình|tôi|tui|em|anh|chị) tên (?:là )?([\p{L} ]{1,20})/iu) || q.match(/^tên (?:mình|tôi|tui|em) là ([\p{L} ]{1,20})/iu);
+    if (n && !/ (gì|chi) *$/i.test(' ' + n[1])) {
+      myName = n[1].trim();
+      try { localStorage.setItem('jb-name', myName); } catch {}
+      return `Chào ${myName} nha, mình nhớ tên bạn rồi. Hôm nay của bạn sao rồi?`;
+    }
+    if (has2(t, 'ten minh la gi|ten toi la gi|minh ten gi|toi ten gi|nho ten minh khong'))
+      return myName ? `Bạn tên ${myName} chứ gì, mình nhớ mà.` : 'Bạn chưa nói tên cho mình nghe. Bạn tên gì vậy?';
+    // hỏi về chức năng của web thì để phần hỗ trợ trả lời
+    if (has2(t, 'treo voice|afk|shortcut|shortcuts|kho anh|keyframe|timeline|rich presence|giao dien|tai khoan|cong dong|mui gio|dang nhap|nhat ky|hinh nen|anh nen|nut|the')
+        && has2(t, 'bat|tat|cach|lam sao|o dau|la gi|loi|xoa|them|doi')) { flow = null; return null; }
+    // đang nói dở một chuyện
+    const cur = CHAT[flow];
+    for (const [keys, replies, to] of cur?.next || [])
+      if (has2(t, keys)) { flow = to || null; return pick(replies); }
+    // bắt đầu chuyện mới
+    for (const [id, c] of Object.entries(CHAT))
+      if (c.on && id !== flow && has2(t, c.on)) { flow = c.next ? id : c.then || id; return pick(c.say); }
+    // câu đệm ngắn
+    if (has2(t, 'haha|hihi|hehe|kkk')) return pick(['Cười vậy là vui rồi ha.', 'Haha, có gì vui kể nghe ké với.']);
+    if (has2(t, 'vay ha|that ha|vay a')) return pick(['Ừa đó. Còn bạn thấy sao?', 'Thiệt mà. Bạn nghĩ sao?']);
+    if (has2(t, 'tam biet|bye|ngu ngon|cam on|may gio|thu may')) { flow = null; return null; }
+    if (cur?.other) { flow = cur.then || null; return pick(cur.other); }
+    return null;
+  };
+
   document.body.insertAdjacentHTML('beforeend', `<style>
 #jb-btn{position:fixed;right:16px;bottom:16px;z-index:8;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
 #jb-btn{justify-content:center;padding:0}
@@ -344,7 +433,7 @@
   let closing;
   document.getElementById('jb-btn').onclick = () => {
     clearTimeout(closing);
-    if (box.hidden || box.classList.contains('out')) { box.classList.remove('out'); box.hidden = false; input.focus(); }
+    if (box.hidden || box.classList.contains('out')) { box.classList.remove('out'); box.hidden = false; input.focus(); if (!logBox.children.length) think(myName ? `${myName} quay lại rồi nè. Hôm nay sao rồi?` : 'Chào bạn, mình là July. Hôm nay của bạn thế nào?'); }
     else { box.classList.add('out'); closing = setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 220); }
   };
   box.querySelector('form').onsubmit = e => {
@@ -352,7 +441,7 @@
     const q = input.value.trim().slice(0, 200);
     if (!q) return;
     say(q, true); input.value = '';
-    const a = answer(q);
+    const a = talk(q) || answer(q);
     if (a) think(a);
   };
 })();
