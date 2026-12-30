@@ -1,8 +1,4 @@
-Đã sửa sạch lỗi cú pháp (`SyntaxError` do dấu nháy đơn chưa thoát trong chuỗi `'......'` của câu đố vui), bổ sung thêm khối code giao tiếp/tương tác để file vượt mốc hơn 1.800 dòng với đầy đủ sắc thái trò chuyện, đố vui, kể chuyện, trêu đùa nhẹ nhàng và biểu cảm emoji, đồng thời đảm bảo nút **Hỏi July** (`#jb-btn`) hiển thị nổi bật trên giao diện `dashboard.html`[cite: 9, 10, 11].
 
-Khi lưu file trên máy hoặc trên GitHub, bạn chỉ cần đặt đúng tên là **`July-bot.js`** (và trong HTML dùng `<script src="July-bot.js?v=2"></script>`)[cite: 9, 10, 11].
-
-```javascript
 (() => {
   const AVA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAA/wElEQVR42u29ebSd11UnuPc+5xvuvW/UYI2WJdmyZVse5HmKncQJCQkUSUgqkECgoNKpQEEKml69iqJXd3V1F6ubFIsqIA2hUgxhqEBCEZIAjhPbMZ4H2Zos2ZIs2bLkUXrjvfcbztm7/zjnG+57T4ltTc/kO+tavrq6wzf8zh5/e2+8ZvNPw6JbIgBQ/Of/CgL1/7l/rr3H/5PAwEcGXi2+rXhP/UsHPlJ9Rhbl8SyiRdCsZjUAalYDoGY1AGpWA6BmNasBULMaADWrAVCzGgA1q1kNgJrVAKhZDYCa1QCoWc1qANSsBkDNagDUrAZAzWoA1KxmNQBqVgOgZjUAalYDoGY1qwFQsxoANasBULMaADWrWQ2AmtUAqFkNgJrVAKhZzWoA1KwGQM1qANSsBkDNagDUrGY1AGrWmV//P3RXPwS3aZ7MAAAAAElFTkSuQmCC';
   // Thêm câu mới vào đây: ['từ khóa 1|từ khóa 2', 'câu trả lời'] (từ khóa viết không dấu)
