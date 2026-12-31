@@ -10,7 +10,6 @@ a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:1px solid #34363d;border-radius:12px;padding:9px 16px}
 button:disabled{opacity:.35;cursor:default}
 .sel,.solid{background:#f4f5f7!important;color:#111214!important}
-nav{position:sticky;top:12px;z-index:5;width:max-content;max-width:96%;margin:12px auto;display:flex;gap:18px;align-items:center;background:#1b1c21ee;border:1px solid #34363d;border-radius:99px;padding:8px 10px 8px 22px}
 .logo{font-size:22px}.av{width:34px;height:34px;border-radius:50%;padding:0;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
 #menu{position:fixed;top:70px;right:max(12px,calc(50% - 250px));width:240px;background:#141519;border:1px solid #34363d;border-radius:18px;padding:10px;z-index:6}
 #menu>*{display:block;width:100%;padding:9px 12px;border:0;text-align:left;border-radius:10px}#menu a:hover{background:#25262c}
@@ -24,19 +23,60 @@ h1{font-size:56px;text-align:center}h2{font-size:34px;margin-bottom:18px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #8884}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}td,th{padding:11px;border-bottom:1px solid #292b31;text-align:center}td:first-child,th:first-child{text-align:left}
 summary{padding:16px 0;border-bottom:1px solid #292b31;cursor:pointer;font-weight:600}details p{padding:10px 0;color:#a4a8b2}
-footer{border-top:1px solid #292b31;padding:32px 0;color:#a4a8b2}
 dialog{margin:auto;width:min(720px,95vw);background:#0f1013;color:#f6f6f8;border:1px solid #34363d;border-radius:22px;padding:22px}
 dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
 input{background:#1b1c21;border:1px solid #34363d;border-radius:12px;padding:9px 12px}
 .qr{display:block;width:220px;max-width:100%;margin:12px auto;border-radius:14px}
+
+:root{--e:cubic-bezier(.19,1,.22,1)}
+.wrap{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:center;z-index:5;pointer-events:none;transition:padding-top .65s var(--e)}
+.wrap nav{pointer-events:auto;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 12px);padding:11px 16px 11px 22px;background:#0a0a0c;border:1px solid #23262d;border-top:0;border-radius:0 0 26px 26px;box-shadow:0 10px 28px #0006;transform-origin:top;transition:transform .65s var(--e),border-radius .65s var(--e),box-shadow .65s var(--e);animation:island 1s var(--e) backwards}
+.wrap.scrolled{padding-top:12px}
+.wrap.scrolled nav{transform:scale(.93);border:1px solid #2e323c;border-radius:99px;background:#0c0d10eb;backdrop-filter:blur(16px);box-shadow:0 14px 36px #0009}
+@keyframes island{from{transform:translateY(-100%) scaleX(.5);opacity:0}}
+.links,.toggle{position:relative;display:flex;gap:2px}
+.gl{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:99px;background:#27292f;border:1px solid #3a3d45;transition:left .65s var(--e),width .65s var(--e)}
+.nav-item{position:relative;display:flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;color:#b6bac2;white-space:nowrap;transition:color .3s,transform .45s var(--e)}
+.nav-item:hover,.nav-item.on{color:#fff}.nav-item:hover{transform:translateY(-1px)}.nav-item:active{transform:scale(.95)}
+.nav-item svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding-top:70px}
+.toggle{border:1px solid #34363d;border-radius:99px;padding:4px;margin-top:14px}
+.toggle .gl{top:4px;bottom:4px;background:#f4f5f7}
+.toggle button{position:relative;border:0;border-radius:99px}
+.toggle button.sel{background:none!important}
+button,summary{position:relative;transition:transform .4s var(--e),box-shadow .4s var(--e),border-color .3s,background-color .3s}
+button{overflow:hidden}
+button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px #0007;border-color:#8b8f99}
+button:not(:disabled):active{transform:scale(.94)}
+summary:hover{transform:translateX(6px)}
+.card{transition:transform .5s var(--e)}.plans .card:hover{transform:translateY(-8px)}
+.rip{position:absolute;border-radius:50%;background:#8886;pointer-events:none}
+dialog[open],#menu,details[open] p{animation:pop .45s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+footer{margin-top:60px;background:#ededed;color:#55585f;overflow:hidden}
+.fin{max-width:980px;margin:auto;padding:0 16px}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;padding-bottom:28px;border-bottom:1px solid #ccc}
+.legal{padding-right:4px!important}.cols a,.legal{display:block;margin-top:10px;color:#111214;background:none;border:0;padding:0;text-align:left;box-shadow:none!important}
+.cols a{transition:transform .4s var(--e)}.cols a:hover{transform:translateX(5px)}
+footer .logo{color:#111214;font-size:28px}
+.base{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px 0;font-size:12px}
+.sw{background:#111214;border-radius:99px;padding:3px}.sw button{border:0;border-radius:99px;padding:2px 10px;color:#fff}.sw .sel{color:#111214}
+.big{display:block;width:100%;margin-top:20px;transition:transform .8s var(--e)}.big:hover{transform:translateY(-8px)}
+.wave{display:block;width:100%;height:clamp(240px,30vw,400px);margin-bottom:10px}
+.dip{animation:sway 9s ease-in-out infinite alternate}.s1{animation:sway 7s ease-in-out infinite alternate-reverse}.s2{animation:sway 8s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-35px)}to{transform:translateX(35px)}}
+@media(max-width:600px){.wrap nav{gap:6px;padding:9px 10px}.nav-item{font-size:11px;padding:5px 7px}.nav-item svg{display:none}.cols{grid-template-columns:1fr 1fr}.cols>:first-child{grid-column:1/-1}h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<nav><a class="logo" href="index.html">july.</a><a href="bang-gia.html"><b>Bảng giá</b></a><a href="dashboard.html">Điều khiển</a>
-<a href="https://discord.com/" target="_blank" rel="noopener">Discord</a><button class="av" id="avBtn" aria-label="Tài khoản"><img id="avImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt=""></button></nav>
+<div class="wrap" id="wrap"><nav><a class="logo" href="index.html">july.</a><div class="links" id="links"><i class="gl"></i>
+<a class="nav-item on" href="bang-gia.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9zM7.5 7.5h.01"/></svg>Bảng giá</a>
+<a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>Điều khiển</a>
+<a class="nav-item" href="https://discord.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discord</a></div><button class="av" id="avBtn" aria-label="Tài khoản"><img id="avImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt=""></button></nav></div>
 <div id="menu" hidden><div><b id="uName">Chưa đăng nhập</b><br><small>basic</small></div><a href="dashboard.html">Vào dashboard</a><a href="dashboard.html">Cài đặt</a>
 <div class="row"><button id="out" style="border:0;color:#f87171;padding:0">Đăng xuất</button><span><button class="lang sel">VI</button> <button class="lang">EN</button></span></div></div>
 <main>
-<section><h1>Bảng giá</h1><div class="toggle"><button id="mo" class="sel">Theo tháng</button><button id="yr">Theo năm −20%</button></div><div class="plans" id="plans"></div></section>
+<section><h1>Bảng giá</h1><div class="toggle" id="tg"><i class="gl"></i><button id="mo" class="sel">Theo tháng</button><button id="yr">Theo năm −20%</button></div><div class="plans" id="plans"></div></section>
 <section><h2>Bắt đầu miễn phí</h2><p>1 tài khoản Discord, 1 server Voice, 1 Auto Quest, 1 hồ sơ, 20 MB lưu trữ. Không cần thẻ thanh toán.</p><p style="margin-top:14px"><a href="dashboard.html"><button>Mở july.</button></a></p></section>
 <section><h2>Add-on</h2><div id="addList"></div></section>
 <section><h2>So sánh các gói</h2><div class="scroll"><table id="tb"></table></div></section>
@@ -46,8 +86,19 @@ input{background:#1b1c21;border:1px solid #34363d;border-radius:12px;padding:9px
 <details><summary>Tôi thanh toán bằng cách nào?</summary><p>VietQR, USDT hoặc Litecoin.</p></details>
 <details><summary>Tôi có thể đổi gói không?</summary><p>Liên hệ admin qua Discord để đổi gói.</p></details>
 <details><summary>Đơn vẫn đang chờ xử lý thì làm gì?</summary><p>Gửi mã đơn và biên lai cho admin trên Discord.</p></details></section>
-<footer><b class="logo">july.</b><p>© 2026 july. · Không liên kết với Discord.</p></footer>
+
 </main>
+<footer><svg class="wave" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+<defs><filter id="b" color-interpolation-filters="sRGB" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="36"/></filter><filter id="b2" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<path class="dip" filter="url(#b)" fill="#09090b" d="M-200-150H1200V95C900 65 690 80 600 150C550 200 530 265 470 265S390 200 340 150C250 80 80 65-200 100Z"/>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#09090b"/><stop offset="1" stop-color="#09090b" stop-opacity="0"/></linearGradient><rect width="1000" height="130" fill="url(#t)"/>
+<g filter="url(#b2)" fill="#000" opacity=".13"><path class="s1" d="M-60 205Q90 190 280 235Q100 232-60 205Z"/><path class="s2" d="M660 232Q900 180 1060 188Q900 220 660 232Z"/></g></svg><div class="fin"><div class="cols">
+<div><b class="logo">july.</b><p>Trạng thái Discord của bạn,<br>luôn sáng 24/7.</p></div>
+<div>Cộng đồng<a href="https://discord.com/" target="_blank" rel="noopener">Server Discord</a><a href="dashboard.html">Dashboard</a></div>
+<div>Pháp lý<button class="legal" data-t="Điều khoản sử dụng">Điều khoản sử dụng</button><button class="legal" data-t="Chính sách bảo mật">Chính sách bảo mật</button></div></div>
+<div class="base"><p>© 2026 july. Bảo lưu mọi quyền.<br>Không liên kết với Discord.<br><b>Thiết kế bởi Minh Hiếu</b></p><span class="sw"><button class="lang sel">VI</button><button class="lang">EN</button></span><span>Luôn hiện diện, theo cách của bạn.</span></div>
+<svg class="big" viewBox="0 0 1000 390" role="img" aria-label="july."><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0b0c"/><stop offset=".45" stop-color="#7a7c80"/><stop offset=".75" stop-color="#111214"/></linearGradient></defs><text x="20" y="305" textLength="960" lengthAdjust="spacingAndGlyphs" fill="url(#g)" style="font:800 400px 'Bricolage Grotesque',sans-serif">july.</text></svg>
+</div></footer>
 <dialog id="dlg"></dialog>
 <script>
 // SỬA THÔNG TIN THANH TOÁN Ở ĐÂY
@@ -63,7 +114,7 @@ let year=false,plan=0,months=1,qty=[0,0,0],timer;
 const rows=p=>L.map((l,i)=>`<div class="row"><span>${l}</span><b>${p[i+2]}</b></div>`).join('');
 const base=()=>Math.round(P[plan][1]*months*(1-D[months]));
 const total=()=>base()+A.reduce((s,a,i)=>s+a[1]*qty[i]*months,0);
-function draw(){$('#plans').innerHTML=P.map((p,i)=>`<div class="card ${i==2?'hot':''}"><h3>${p[0]}${i==2?' · Khuyên dùng':''}</h3><div class="price">${vnd(year?p[1]*9.6:p[1])}</div><small>mỗi ${year?'năm':'30 ngày'}</small><button class="${i==2?'sel':''}" style="${i==2?'filter:invert(1)':''}" onclick="openPlan(${i})">Chọn ${p[0]}</button>${rows(p)}</div>`).join('');$('#mo').className=year?'':'sel';$('#yr').className=year?'sel':''}
+function draw(){$('#plans').innerHTML=P.map((p,i)=>`<div class="card ${i==2?'hot':''}"><h3>${p[0]}${i==2?' · Khuyên dùng':''}</h3><div class="price">${vnd(year?p[1]*9.6:p[1])}</div><small>mỗi ${year?'năm':'30 ngày'}</small><button class="${i==2?'sel':''}" style="${i==2?'filter:invert(1)':''}" onclick="openPlan(${i})">Chọn ${p[0]}</button>${rows(p)}</div>`).join('');$('#mo').className=year?'':'sel';$('#yr').className=year?'sel':'';glide($('#tg'),$(year?'#yr':'#mo'))}
 $('#mo').onclick=()=>{year=false;draw()};$('#yr').onclick=()=>{year=true;draw()};
 $('#addList').innerHTML=A.map(a=>`<div class="row"><span>${a[0]}</span><b>${vnd(a[1])} / 30 ngày</b></div>`).join('');
 $('#tb').innerHTML=[['Tính năng','Miễn phí',...P.map(p=>p[0])],...L.map((l,i)=>[l,[1,1,1,'–'][i],...P.map(p=>p[i+2]||'–')]),['Lưu trữ','20 MB','20 MB','50 MB','150 MB','500 MB'],['Hồ sơ lưu được',1,2,5,15,50],['Quy tắc Auto Responder','–',3,10,30,100],['Shortcut','–','–',8,25,80]].map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');
@@ -82,8 +133,17 @@ $('#dlg').innerHTML=head('Hoàn tất thanh toán',3)+`<p>Đang chờ thanh toá
 clearInterval(timer);timer=setInterval(()=>{s--;$('#cd').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(timer);$('#cd').textContent='đã hết hạn'}},1000)}
 $('#avBtn').onclick=e=>{e.stopPropagation();$('#menu').hidden=!$('#menu').hidden};
 document.onclick=e=>{if(!e.target.closest('#menu'))$('#menu').hidden=true};
-document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('sel',x==b)));
+document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('sel',x.textContent==b.textContent)));
 try{const u=JSON.parse(localStorage.getItem('mh_discord_profile_v1'));if(u){$('#uName').textContent=u.displayName||u.username;if(u.avatarUrl)$('#avImg').src=u.avatarUrl}}catch(e){}
 $('#out').onclick=()=>{localStorage.removeItem('mh_discord_profile_v1');localStorage.removeItem('mh_demo_session_v1');location.href='index.html'};
-draw();
+function glide(box,el){const g=box.querySelector('.gl');g.style.left=el.offsetLeft+'px';g.style.width=el.offsetWidth+'px'}
+const links=$('#links'),home=()=>glide(links,links.querySelector('.on'));
+links.querySelectorAll('.nav-item').forEach(a=>{a.onmouseenter=a.onfocus=()=>glide(links,a)});
+links.onmouseleave=home;
+addEventListener('scroll',()=>$('#wrap').classList.toggle('scrolled',scrollY>30),{passive:true});
+addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,i=document.createElement('span');i.className='rip';i.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(i);i.animate([{transform:'scale(0)',opacity:1},{transform:'scale(1)',opacity:0}],600).onfinish=()=>i.remove()});
+document.querySelectorAll('.legal').forEach(b=>b.onclick=()=>{$('#dlg').innerHTML=`<h2>${b.dataset.t}</h2><p>Nội dung đang được cập nhật.</p><p style="margin-top:14px"><button onclick="closeDlg()">Đóng</button></p>`;$('#dlg').showModal()});
+draw();home();
+document.fonts.ready.then(()=>{home();draw()});
+addEventListener('resize',()=>{home();draw()});
 </script></body></html>
