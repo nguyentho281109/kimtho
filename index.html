@@ -1759,6 +1759,8 @@ html.gate-open,html.gate-open body{overflow:hidden}
 #gLogin>:nth-child(6){animation-delay:1.48s}
 #gLogin>:nth-child(7){animation-delay:1.66s}
 #gLogin>:nth-child(8){animation-delay:1.84s}
+#gLogin>:nth-child(9){animation-delay:2.02s}
+#gLogin>:nth-child(10){animation-delay:2.20s}
 #gLogin>svg{width:96px;height:54px;overflow:visible;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #fff8)}
 #gLogin>svg path{stroke-width:1.4;stroke-dasharray:46 8;transform-box:fill-box;transform-origin:center;animation:jg-wave 1.4s ease-in-out infinite alternate,jg-flow 2s linear infinite}
 #gLogin>svg path:nth-child(1){animation-delay:-0.00s}
@@ -1811,6 +1813,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
     <h2>Đăng nhập July</h2>
     <button type="button" data-a="continue" hidden></button>
     <input name="user" autocomplete="username" placeholder="Tên đăng nhập hoặc email" aria-label="Tên đăng nhập hoặc email" required>
+    <input name="email" type="email" autocomplete="email" placeholder="Email (không bắt buộc)" aria-label="Email" hidden>
     <input name="pass" type="password" autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu" required>
     <button type="submit">Đăng nhập</button>
     <button type="button" data-a="discord"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.49 0c-.16-.39-.4-.87-.62-1.25a.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.02.08.08 0 0 0 .09-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.1 13 13 0 0 1-1.87-.9.08.08 0 0 1-.01-.12l.37-.3a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01l.37.3a.08.08 0 0 1-.01.12c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.1c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg><span>Đăng nhập bằng Discord</span></button>
@@ -1882,12 +1885,18 @@ html.gate-open,html.gate-open body{overflow:hidden}
     newBtn.title = t.new; newBtn.setAttribute('aria-label', t.new);
     msg.textContent = failed ? t.bad : t.hint;
     msg.classList.toggle('err', failed);
-    const L = lang === 'vi'
-      ? ['Đăng nhập July', 'Tên đăng nhập hoặc email', 'Mật khẩu', 'Đăng nhập', 'Đăng nhập bằng Discord', 'Chưa có tài khoản? Đăng ký']
-      : ['Sign in to July', 'Username or email', 'Password', 'Sign in', 'Sign in with Discord', 'No account? Sign up'];
-    const f = gate.querySelector('#gLogin'), q = x => f.querySelector(x);
+    const f = gate.querySelector('#gLogin'), q = x => f.querySelector(x), reg = f.dataset.reg === '1', vi = lang === 'vi';
+    const L = reg
+      ? (vi ? ['Tạo tài khoản July', 'Tên tài khoản', 'Mật khẩu (ít nhất 6 ký tự)', 'Tạo tài khoản', 'Đăng nhập bằng Discord', 'Đã có tài khoản? Đăng nhập']
+            : ['Create July account', 'Username', 'Password (6+ characters)', 'Create account', 'Sign in with Discord', 'Have an account? Sign in'])
+      : (vi ? ['Đăng nhập July', 'Tên đăng nhập hoặc email', 'Mật khẩu', 'Đăng nhập', 'Đăng nhập bằng Discord', 'Chưa có tài khoản? Đăng ký']
+            : ['Sign in to July', 'Username or email', 'Password', 'Sign in', 'Sign in with Discord', 'No account? Sign up']);
+    f.email.hidden = !reg;
+    f.email.placeholder = vi ? 'Email (không bắt buộc)' : 'Email (optional)';
+    f.pass.autocomplete = reg ? 'new-password' : 'current-password';
     q('h2').textContent = L[0];
     const keep = q('[data-a=continue]');
+    keep.hidden = reg || !keep.dataset.name;
     keep.textContent = (lang === 'vi' ? 'Tiếp tục với ' : 'Continue as ') + (keep.dataset.name || '');
     ['user', 'pass'].forEach((n, i) => { f[n].placeholder = L[i + 1]; f[n].setAttribute('aria-label', L[i + 1]); });
     ['[type=submit]', '[data-a=discord] span', '[data-a=register]'].forEach((x, i) => q(x).textContent = L[i + 3]);
@@ -1927,6 +1936,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
     const user = res?.data?.session?.user;
     const keep = login.querySelector('[data-a=continue]');
     keep.hidden = !user;
+    delete keep.dataset.name;
     if (user) keep.dataset.name = user.user_metadata?.username || user.email.split('@')[0];
     render();
     gate.classList.add('pass');
@@ -1937,10 +1947,37 @@ html.gate-open,html.gate-open body{overflow:hidden}
     playIntro(() => { unlock(); window.scrollTo(0, 0); });
     setTimeout(() => gate.style.display = 'none', 450);
   }
+  async function createAccount(btn) {
+    const handle = login.user.value.trim(), password = login.pass.value;
+    const email = toAuthEmail(login.email.value.trim() || handle);
+    if (!handle) { note.textContent = 'Vui lòng nhập tên tài khoản.'; return; }
+    if (password.length < 6) { note.textContent = 'Mật khẩu cần ít nhất 6 ký tự.'; return; }
+    btn.disabled = true; note.textContent = 'Đang tạo tài khoản...';
+    try {
+      const { data, error } = await window.sb.auth.signUp({ email, password, options: { data: { username: handle, display_name: handle } } });
+      if (error) throw error;
+      const users = getSavedUsers();
+      users[handle] = { email };
+      setSavedUsers(users);
+      if (data.session) {
+        await window.sb.from('user_profiles').upsert({ user_id: data.user.id, display_name: handle, avatar_url: '', banner_url: '', updated_at: new Date().toISOString() });
+      }
+      await window.sb.auth.signOut({ scope: 'local' });
+      delete login.querySelector('[data-a=continue]').dataset.name;
+      login.dataset.reg = ''; login.pass.value = ''; login.email.value = '';
+      render();
+      note.textContent = data.session ? 'Đã tạo tài khoản. Nhập mật khẩu mới để vào web.' : 'Đã tạo tài khoản. Nếu July yêu cầu xác nhận email, hãy xác nhận rồi đăng nhập.';
+      login.pass.focus({ preventScroll: true });
+    } catch (err) {
+      note.textContent = 'Tạo tài khoản thất bại: ' + err.message;
+    }
+    btn.disabled = false;
+  }
   login.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = login.querySelector('[type=submit]');
     if (!window.sb) { note.textContent = 'Chưa khởi tạo được July.'; return; }
+    if (login.dataset.reg === '1') return createAccount(btn);
     const name = login.user.value.trim();
     btn.disabled = true; note.textContent = 'Đang đăng nhập...';
     try {
@@ -1959,7 +1996,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
   login.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
     const a = b.dataset.a;
     if (a === 'continue') enter();
-    if (a === 'register') { unlock(); showAccountView('register'); }
+    if (a === 'register') { login.dataset.reg = login.dataset.reg === '1' ? '' : '1'; login.pass.value = ''; note.textContent = ''; render(); login.user.focus({ preventScroll: true }); }
     if (a === 'discord') { sessionStorage.setItem('jIntro', '1'); startDiscordLogin(); }
   }));
 
