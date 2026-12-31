@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng giá — july.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09090b;color:#f6f6f8;font:14px/1.6 'Be Vietnam Pro',sans-serif}
+h1,h2,h3,.logo,.price{font-family:'Bricolage Grotesque',sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid #34363d;border-radius:12px;padding:9px 16px}
+button:disabled{opacity:.35;cursor:default}
+.sel,.solid{background:#f4f5f7!important;color:#111214!important}
+nav{position:sticky;top:12px;z-index:5;width:max-content;max-width:96%;margin:12px auto;display:flex;gap:18px;align-items:center;background:#1b1c21ee;border:1px solid #34363d;border-radius:99px;padding:8px 10px 8px 22px}
+.logo{font-size:22px}.av{width:34px;height:34px;border-radius:50%;padding:0;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+#menu{position:fixed;top:70px;right:max(12px,calc(50% - 250px));width:240px;background:#141519;border:1px solid #34363d;border-radius:18px;padding:10px;z-index:6}
+#menu>*{display:block;width:100%;padding:9px 12px;border:0;text-align:left;border-radius:10px}#menu a:hover{background:#25262c}
+main{max-width:980px;margin:auto;padding:0 16px}section{padding:48px 0}
+h1{font-size:56px;text-align:center}h2{font-size:34px;margin-bottom:18px}
+.toggle{display:flex;gap:4px;width:max-content;margin:14px auto 28px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{background:#141519;border:1px solid #292b31;border-radius:20px;padding:22px}
+.card.hot{background:#f4f5f7;color:#111214}.price{font-size:32px}
+.card button{width:100%;margin:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #8884}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}td,th{padding:11px;border-bottom:1px solid #292b31;text-align:center}td:first-child,th:first-child{text-align:left}
+summary{padding:16px 0;border-bottom:1px solid #292b31;cursor:pointer;font-weight:600}details p{padding:10px 0;color:#a4a8b2}
+footer{border-top:1px solid #292b31;padding:32px 0;color:#a4a8b2}
+dialog{margin:auto;width:min(720px,95vw);background:#0f1013;color:#f6f6f8;border:1px solid #34363d;border-radius:22px;padding:22px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+input{background:#1b1c21;border:1px solid #34363d;border-radius:12px;padding:9px 12px}
+.qr{display:block;width:220px;max-width:100%;margin:12px auto;border-radius:14px}
+</style></head><body>
+<nav><a class="logo" href="index.html">july.</a><a href="bang-gia.html"><b>Bảng giá</b></a><a href="dashboard.html">Điều khiển</a>
+<a href="https://discord.com/" target="_blank" rel="noopener">Discord</a><button class="av" id="avBtn" aria-label="Tài khoản"><img id="avImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt=""></button></nav>
+<div id="menu" hidden><div><b id="uName">Chưa đăng nhập</b><br><small>basic</small></div><a href="dashboard.html">Vào dashboard</a><a href="dashboard.html">Cài đặt</a>
+<div class="row"><button id="out" style="border:0;color:#f87171;padding:0">Đăng xuất</button><span><button class="lang sel">VI</button> <button class="lang">EN</button></span></div></div>
+<main>
+<section><h1>Bảng giá</h1><div class="toggle"><button id="mo" class="sel">Theo tháng</button><button id="yr">Theo năm −20%</button></div><div class="plans" id="plans"></div></section>
+<section><h2>Bắt đầu miễn phí</h2><p>1 tài khoản Discord, 1 server Voice, 1 Auto Quest, 1 hồ sơ, 20 MB lưu trữ. Không cần thẻ thanh toán.</p><p style="margin-top:14px"><a href="dashboard.html"><button>Mở july.</button></a></p></section>
+<section><h2>Add-on</h2><div id="addList"></div></section>
+<section><h2>So sánh các gói</h2><div class="scroll"><table id="tb"></table></div></section>
+<section class="card"><h2>Mời bạn bè, nhận 10% từ đơn đầu tiên</h2><p>Lấy link giới thiệu trong dashboard.</p></section>
+<section><h2>Câu hỏi thường gặp</h2>
+<details><summary>Giá theo năm được tính thế nào?</summary><p>Bằng 12 tháng, giảm 20%.</p></details>
+<details><summary>Tôi thanh toán bằng cách nào?</summary><p>VietQR, USDT hoặc Litecoin.</p></details>
+<details><summary>Tôi có thể đổi gói không?</summary><p>Liên hệ admin qua Discord để đổi gói.</p></details>
+<details><summary>Đơn vẫn đang chờ xử lý thì làm gì?</summary><p>Gửi mã đơn và biên lai cho admin trên Discord.</p></details></section>
+<footer><b class="logo">july.</b><p>© 2026 july. · Không liên kết với Discord.</p></footer>
+</main>
+<dialog id="dlg"></dialog>
+<script>
+// SỬA THÔNG TIN THANH TOÁN Ở ĐÂY
+const PAY={owner:'NGUYỄN ĐẶNG KIM THƠ',bank:'(điền ngân hàng)',stk:'(điền số tài khoản)',
+qr:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><rect width="220" height="220" fill="#fff"/><path d="M20 20h60v60H20zM140 20h60v60h-60zM20 140h60v60H20z" fill="none" stroke="#111" stroke-width="14"/><text x="110" y="115" text-anchor="middle" font-size="18">ẢNH QR MẪU</text></svg>')};
+const $=s=>document.querySelector(s),vnd=n=>n.toLocaleString('vi-VN')+' đ';
+// tên, giá tháng, tài khoản, server voice, quest, badge
+const P=[['basic',10000,1,1,1,0],['basic plus',25000,5,3,2,1],['pro',50000,10,5,5,2],['premium',200000,50,10,50,5]];
+const L=['Tài khoản Discord','Server treo Voice','Quest cùng lúc','Slot Streaming Badge'];
+const A=[['Thêm tài khoản Discord (+5)',30000],['Thêm slot Stream Badge (từ basic plus)',10000],['Thêm server Voice (+1)',7000]];
+const D={1:0,3:.05,6:.1,12:.2};
+let year=false,plan=0,months=1,qty=[0,0,0],timer;
+const rows=p=>L.map((l,i)=>`<div class="row"><span>${l}</span><b>${p[i+2]}</b></div>`).join('');
+const base=()=>Math.round(P[plan][1]*months*(1-D[months]));
+const total=()=>base()+A.reduce((s,a,i)=>s+a[1]*qty[i]*months,0);
+function draw(){$('#plans').innerHTML=P.map((p,i)=>`<div class="card ${i==2?'hot':''}"><h3>${p[0]}${i==2?' · Khuyên dùng':''}</h3><div class="price">${vnd(year?p[1]*9.6:p[1])}</div><small>mỗi ${year?'năm':'30 ngày'}</small><button class="${i==2?'sel':''}" style="${i==2?'filter:invert(1)':''}" onclick="openPlan(${i})">Chọn ${p[0]}</button>${rows(p)}</div>`).join('');$('#mo').className=year?'':'sel';$('#yr').className=year?'sel':''}
+$('#mo').onclick=()=>{year=false;draw()};$('#yr').onclick=()=>{year=true;draw()};
+$('#addList').innerHTML=A.map(a=>`<div class="row"><span>${a[0]}</span><b>${vnd(a[1])} / 30 ngày</b></div>`).join('');
+$('#tb').innerHTML=[['Tính năng','Miễn phí',...P.map(p=>p[0])],...L.map((l,i)=>[l,[1,1,1,'–'][i],...P.map(p=>p[i+2]||'–')]),['Lưu trữ','20 MB','20 MB','50 MB','150 MB','500 MB'],['Hồ sơ lưu được',1,2,5,15,50],['Quy tắc Auto Responder','–',3,10,30,100],['Shortcut','–','–',8,25,80]].map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');
+const head=(t,n)=>`<div class="row"><h2 style="margin:0">${t}</h2><span>Bước ${n}/3</span><button onclick="closeDlg()" aria-label="Đóng">✕</button></div>`;
+const foot=(back,next,label)=>`<div class="row" style="border:0;margin-top:12px">${back?`<button onclick="${back}">← Quay lại</button>`:'<span></span>'}<span>Tổng cộng <b>${vnd(total())}</b></span><button class="solid" onclick="${next}">${label}</button></div>`;
+function openPlan(i){plan=i;months=year?12:1;qty=[0,0,0];step1();$('#dlg').showModal()}
+function closeDlg(){clearInterval(timer);$('#dlg').close()}
+$('#dlg').oncancel=()=>clearInterval(timer);
+function step1(){if(!plan)qty[1]=0;$('#dlg').innerHTML=head('Chọn gói',1)+`<div class="opts">${P.map((p,i)=>`<button class="${i==plan?'sel':''}" onclick="plan=${i};step1()"><b>${p[0]}</b><br>${vnd(p[1])}</button>`).join('')}</div><b>Thời hạn</b><div class="opts">${Object.keys(D).map(m=>`<button class="${m==months?'sel':''}" onclick="months=${m};step1()">${m} tháng${D[m]?' −'+D[m]*100+'%':''}</button>`).join('')}</div><b>Add-on</b>${A.map((a,i)=>`<div class="row"><span>${a[0]}<br><small>${vnd(a[1])} / 30 ngày</small></span><span><button ${qty[i]?'':'disabled'} onclick="qty[${i}]--;step1()">−</button> ${qty[i]} <button ${i==1&&!plan?'disabled':''} onclick="qty[${i}]++;step1()">+</button></span></div>`).join('')}<div class="row"><span>Gói ${P[plan][0]}</span><b>${vnd(base())}</b></div>${rows(P[plan])}<div class="opts"><input placeholder="Mã giảm giá"><button onclick="this.textContent='Mã không hợp lệ'">Áp dụng</button></div>`+foot('','step2()','Tiếp tục →')}
+let method='VietQR';
+function step2(){$('#dlg').innerHTML=head('Phương thức thanh toán',2)+`<div class="opts">${['VietQR','USDT','Litecoin'].map(m=>`<button class="${m==method?'sel':''}" onclick="method='${m}';step2()">${m}</button>`).join('')}</div>`+foot('step1()','verify(this)','Thanh toán →')}
+function verify(b){b.disabled=true;b.textContent='Đang xác minh…';setTimeout(()=>$('#dlg').open&&step3(),1200)}
+function step3(){const id=String(Date.now()).slice(-6);let s=1800;
+const info=method=='VietQR'?[['Số tiền',vnd(total())],['Ngân hàng',PAY.bank],['Chủ tài khoản',PAY.owner],['Số tài khoản',PAY.stk],['Nội dung CK','JULY'+id]]:[['Số tiền',vnd(total())],['Địa chỉ ví '+method,'(chưa cấu hình)']];
+$('#dlg').innerHTML=head('Hoàn tất thanh toán',3)+`<p>Đang chờ thanh toán · Đơn #${id} hết hạn sau <b id="cd">30:00</b></p><img class="qr" src="${PAY.qr}" alt="Ảnh QR mẫu">${info.map(r=>`<div class="row"><span>${r[0]}</span><span><b>${r[1]}</b> <button onclick="navigator.clipboard.writeText('${r[1]}')">Chép</button></span></div>`).join('')}<p style="text-align:right;margin-top:12px"><button onclick="closeDlg()">Hủy đơn</button></p>`;
+clearInterval(timer);timer=setInterval(()=>{s--;$('#cd').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(timer);$('#cd').textContent='đã hết hạn'}},1000)}
+$('#avBtn').onclick=e=>{e.stopPropagation();$('#menu').hidden=!$('#menu').hidden};
+document.onclick=e=>{if(!e.target.closest('#menu'))$('#menu').hidden=true};
+document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('sel',x==b)));
+try{const u=JSON.parse(localStorage.getItem('mh_discord_profile_v1'));if(u){$('#uName').textContent=u.displayName||u.username;if(u.avatarUrl)$('#avImg').src=u.avatarUrl}}catch(e){}
+$('#out').onclick=()=>{localStorage.removeItem('mh_discord_profile_v1');localStorage.removeItem('mh_demo_session_v1');location.href='index.html'};
+draw();
+</script></body></html>
