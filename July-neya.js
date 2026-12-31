@@ -2265,7 +2265,8 @@ body #jb-btn{border-color:#fff!important}
 body #jb-btn::before{background:#fff;box-shadow:0 0 6px #fff,0 0 14px #fff}
 body .jn-ava::before{background:conic-gradient(#fff,#000 35%,#fff 50%,#000 85%,#fff);filter:drop-shadow(0 0 6px #fff)}
 @keyframes jn-glow{from{filter:drop-shadow(0 0 2px #fff6)}to{filter:drop-shadow(-3px 0 10px #fff)}}
-body .jn-txt b,body #jb header,body .jn-intro h2{color:#fff;text-shadow:0 0 6px #fff,0 0 14px #fff8}
+body .jn-txt b{color:#fff}
+body #jb header,body .jn-intro h2{color:#fff;text-shadow:0 0 6px #fff,0 0 14px #fff8}
 body .jn-txt small,body .jn-intro p,body #jb header small{color:#ccc}
 body #jb{background:#000!important;border-color:#fff!important;box-shadow:0 0 8px #fff,0 0 30px #fff6!important}
 body #jb .jn-intro>svg path{stroke:#fff}
