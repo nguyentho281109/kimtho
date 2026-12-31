@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phần thưởng — july.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09090b;color:#f6f6f8;font:14px/1.6 'Be Vietnam Pro',sans-serif}
+h1,h2,h3,.logo,.price{font-family:'Bricolage Grotesque',sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid #34363d;border-radius:12px;padding:9px 16px}
+button:disabled{opacity:.35;cursor:default}
+.sel,.solid{background:#f4f5f7!important;color:#111214!important}
+.logo{font-size:22px}.av{width:34px;height:34px;border-radius:50%;padding:0;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+#menu{position:fixed;top:70px;right:max(12px,calc(50% - 250px));width:240px;background:#141519;border:1px solid #34363d;border-radius:18px;padding:10px;z-index:6}
+#menu>*{display:block;width:100%;padding:9px 12px;border:0;text-align:left;border-radius:10px}#menu a:hover{background:#25262c}
+main{max-width:980px;margin:auto;padding:0 16px}section{padding:48px 0}
+h1{font-size:56px;text-align:center}h2{font-size:34px;margin-bottom:18px}
+.toggle{display:flex;gap:4px;width:max-content;margin:14px auto 28px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{background:#141519;border:1px solid #292b31;border-radius:20px;padding:22px}
+.card.hot{background:#f4f5f7;color:#111214}.price{font-size:32px}
+.card button{width:100%;margin:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #8884}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}td,th{padding:11px;border-bottom:1px solid #292b31;text-align:center}td:first-child,th:first-child{text-align:left}
+summary{padding:16px 0;border-bottom:1px solid #292b31;cursor:pointer;font-weight:600}details p{padding:10px 0;color:#a4a8b2}
+dialog{margin:auto;width:min(720px,95vw);background:#0f1013;color:#f6f6f8;border:1px solid #34363d;border-radius:22px;padding:22px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+input{background:#1b1c21;border:1px solid #34363d;border-radius:12px;padding:9px 12px}
+.qr{display:block;width:220px;max-width:100%;margin:12px auto;border-radius:14px}
+
+:root{--e:cubic-bezier(.19,1,.22,1)}
+.wrap{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:center;z-index:5;pointer-events:none;transition:padding-top .65s var(--e)}
+.wrap nav{pointer-events:auto;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 12px);padding:11px 16px 11px 22px;background:#0a0a0c;border:1px solid #23262d;border-top:0;border-radius:0 0 26px 26px;box-shadow:0 10px 28px #0006;transform-origin:top;transition:transform .65s var(--e),border-radius .65s var(--e),box-shadow .65s var(--e);animation:island 1s var(--e) backwards}
+.wrap.scrolled{padding-top:12px}
+.wrap.scrolled nav{transform:scale(.93);border:1px solid #2e323c;border-radius:99px;background:#0c0d10eb;backdrop-filter:blur(16px);box-shadow:0 14px 36px #0009}
+@keyframes island{from{transform:translateY(-100%) scaleX(.5);opacity:0}}
+.links,.toggle{position:relative;display:flex;gap:2px}
+.gl{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:99px;background:#27292f;border:1px solid #3a3d45;transition:left .65s var(--e),width .65s var(--e)}
+.nav-item{position:relative;display:flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;color:#b6bac2;white-space:nowrap;transition:color .3s,transform .45s var(--e)}
+.nav-item:hover,.nav-item.on{color:#fff}.nav-item:hover{transform:translateY(-1px)}.nav-item:active{transform:scale(.95)}
+.nav-item svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding-top:70px}
+.toggle{border:1px solid #34363d;border-radius:99px;padding:4px;margin-top:14px}
+.toggle .gl{top:4px;bottom:4px;background:#f4f5f7}
+.toggle button{position:relative;border:0;border-radius:99px}
+.toggle button.sel{background:none!important}
+button,summary{position:relative;transition:transform .4s var(--e),box-shadow .4s var(--e),border-color .3s,background-color .3s}
+button{overflow:hidden}
+button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px #0007;border-color:#8b8f99}
+button:not(:disabled):active{transform:scale(.94)}
+summary:hover{transform:translateX(6px)}
+.card{transition:transform .5s var(--e)}.plans .card:hover{transform:translateY(-8px)}
+.rip{position:absolute;border-radius:50%;background:#8886;pointer-events:none}
+dialog[open],#menu,details[open] p{animation:pop .45s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+footer{margin-top:60px;background:#ededed;color:#55585f;overflow:hidden}
+.fin{max-width:980px;margin:auto;padding:0 16px}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;padding-bottom:28px;border-bottom:1px solid #ccc}
+.legal{padding-right:4px!important}.cols a,.legal{display:block;margin-top:10px;color:#111214;background:none;border:0;padding:0;text-align:left;box-shadow:none!important}
+.cols a{transition:transform .4s var(--e)}.cols a:hover{transform:translateX(5px)}
+footer .logo{color:#111214;font-size:28px}
+.base{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px 0;font-size:12px}
+.sw{background:#111214;border-radius:99px;padding:3px}.sw button{border:0;border-radius:99px;padding:2px 10px;color:#fff}.sw .sel{color:#111214}
+.big{display:block;width:100%;margin-top:20px;transition:transform .8s var(--e)}.big:hover{transform:translateY(-8px)}
+.wave{display:block;width:100%;height:clamp(240px,30vw,400px);margin-bottom:10px}
+.dip{animation:sway 9s ease-in-out infinite alternate}.s1{animation:sway 7s ease-in-out infinite alternate-reverse}.s2{animation:sway 8s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-35px)}to{transform:translateX(35px)}}
+@media(max-width:600px){.wrap nav{gap:6px;padding:9px 10px}.nav-item{font-size:11px;padding:5px 7px}.nav-item svg{display:none}.cols{grid-template-columns:1fr 1fr}.cols>:first-child{grid-column:1/-1}h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Mời bạn bè: nền đen, lá thư như ảnh mẫu */
+.card.invite{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:radial-gradient(circle at 78% 45%,#3a3b3f,#141519 45%,#0b0b0d);color:#f6f6f8;padding:32px;overflow:hidden}
+.invite>div{flex:1 1 300px}
+.mail{width:340px;max-width:100%;height:auto;margin:auto;filter:drop-shadow(0 18px 18px #000a)}
+.mail .paper{transition:transform .5s var(--e)}.invite:hover .mail .paper{transform:translateY(-12px)}
+/* Bố cục mời bạn bè giống ảnh mẫu */
+.card.invite{min-height:270px;padding:24px 32px 24px 54px;flex-wrap:nowrap;border:0;background:radial-gradient(ellipse 45% 110% at 90% 100%,#45464a,transparent 75%),#111113}
+.invite>div{flex:1 1 0;min-width:0}
+.invite h2{font:700 35px/1.15 'Be Vietnam Pro',sans-serif;letter-spacing:-1px;margin-bottom:14px}
+.invite p{font-size:12.5px;color:#b4b6bc}
+.ref-btn{display:inline-flex;gap:10px;margin-top:20px;padding:6px 13px;border:1px solid #3a3b40;border-radius:9px;background:#1a1b1e;font-size:11px;font-weight:600;transition:border-color .3s,transform .4s var(--e)}
+.ref-btn:hover{border-color:#8b8f99;transform:translateY(-2px)}
+.invite .mail{flex:0 1 350px;width:350px;min-width:0;margin:0 10px 0 0}
+@media(max-width:700px){.card.invite{flex-direction:column;align-items:stretch;padding:28px 22px}.invite>div{flex:none}.invite h2{font-size:27px}.invite .mail{flex:none;width:100%;max-width:320px;margin:auto}}
+/* Bảng giá: các gói liền nhau, có dải sóng */
+.plans{gap:0;border:1px solid #292b31;border-radius:20px;overflow:hidden;background:#111113}
+.plans .card{border:0;border-right:1px solid #292b31;border-radius:0;background:#111113;padding-top:0;overflow:hidden}
+.plans .card.hot{background:#e9e9ee}
+.plans .card:hover{transform:none}
+.wv{display:block;width:calc(100% + 44px);height:110px;margin:0 -22px 8px}
+.badge{float:right;background:#111214;color:#fff;border-radius:99px;padding:1px 8px;font:700 10px/1.7 'Be Vietnam Pro',sans-serif}
+@media(max-width:480px){.wrap nav{gap:4px;padding:8px}.wrap .logo{font-size:17px}.nav-item{font-size:10px;padding:4px 5px}}
+</style></head><body>
+<div class="wrap" id="wrap"><nav><a class="logo" href="index.html">july.</a><div class="links" id="links"><i class="gl"></i>
+<a class="nav-item" href="bang-gia.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9zM7.5 7.5h.01"/></svg>Bảng giá</a>
+<a class="nav-item on" href="phan-thuong.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 2 5 5 8 7M12 7c3-5 7-2 4 0"/></svg>Phần thưởng</a>
+<a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>Điều khiển</a>
+<a class="nav-item" href="https://discord.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discord</a></div><button class="av" id="avBtn" aria-label="Tài khoản"><img id="avImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt=""></button></nav></div>
+<div id="menu" hidden><div><b id="uName">Chưa đăng nhập</b><br><small>basic</small></div><a href="dashboard.html">Vào dashboard</a><a href="dashboard.html">Cài đặt</a>
+<div class="row"><button id="out" style="border:0;color:#f87171;padding:0">Đăng xuất</button><span><button class="lang sel">VI</button> <button class="lang">EN</button></span></div></div>
+<style>
+body{background:#000}h1{text-align:left;font:700 46px/1.2 'Be Vietnam Pro',sans-serif}h2{font:700 20px 'Be Vietnam Pro',sans-serif}
+main small,.mut{color:#9a9da6}.box{background:#0f0f11;border:1px solid #292b31;border-radius:20px;padding:24px;margin-top:24px}
+.card.invite.box{margin:24px 0 32px;min-height:175px;border:1px solid #34363d}.invite.box .mail{flex-basis:240px;width:240px}
+.link{display:flex;gap:8px;margin-top:20px;padding:6px;border:1px solid #292b31;border-radius:14px;background:#050506}.link input{flex:1;min-width:0;border:0;background:none;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}.stats div{padding:0 24px;border-left:1px solid #292b31}.stats div:first-child{border:0;padding-left:0}.stats b{display:block;font-size:26px}.stats span,.stats small{display:block;font-size:12px}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.cols2{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:stretch;margin-bottom:40px}.cols2 .box{margin-top:16px}
+.tabs button{border:0;font-size:12px}.empty{text-align:center;padding:60px 20px}
+@media(max-width:700px){h1{font-size:36px}.stats{grid-template-columns:1fr 1fr;gap:18px}.stats div{padding:0 12px}.cols2{grid-template-columns:1fr}}
+</style>
+<main>
+<section style="padding:40px 0 0"><h1>Phần thưởng</h1><p class="mut">Mời bạn bè để nhận hoa hồng và duy trì gói Freemium miễn phí.</p>
+<div class="card invite box"><div><h2 style="margin:0">Link giới thiệu của bạn</h2><small>Nhận 10% từ đơn đầu tiên của mỗi người bạn mời.</small>
+<div class="link"><input id="ref" readonly value="Đăng nhập để lấy link" aria-label="Link giới thiệu"><button id="copy" class="solid" disabled>Sao chép link</button></div></div>
+<svg class="mail" viewBox="30 30 330 260" role="img" aria-label="Lá thư july">
+<defs><linearGradient id="eb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a3b3f"/><stop offset=".5" stop-color="#18191b"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+<linearGradient id="ep" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfd0d3"/></linearGradient></defs>
+<path d="M48 119Q46 111 54 108L304 58Q312 57 314 65L340 228Q341 237 333 239L72 279Q63 280 61 272Z" fill="#050506" stroke="#4a4c52"/>
+<g class="paper"><path d="M75 80Q74 71 83 70L270 46Q279 45 281 54L298 180L92 215Z" fill="url(#ep)"/>
+<text transform="translate(177 92) rotate(-8)" text-anchor="middle" fill="#0b0b0c" style="font:800 34px 'Be Vietnam Pro',sans-serif;letter-spacing:-1px">july</text></g>
+<path d="M46 115L177 171Q188 176 197 168L312 61L338 229Q339 236 332 237L70 275Q62 276 61 268Z" fill="url(#eb)" stroke="#55575d" stroke-linejoin="round"/>
+<path d="M62 271L177 171M197 168L336 234" stroke="#5c5e64" fill="none"/>
+</svg></div>
+<h2>Hoa hồng</h2><div class="stats">
+<div><span>Đã mời</span><b id="count">0</b><small>0 đã mua gói</small></div><div><span>Tỷ lệ hoa hồng</span><b>10%</b><small>Trên đơn đầu tiên</small></div>
+<div><span>Tổng hoa hồng</span><b>0 đ</b><small>Từ trước đến nay</small></div><div><span>Chờ chi trả</span><b>0 đ</b><small>Đã chi trả: 0 đ</small></div></div>
+<div class="box flex"><div><b>Rút hoa hồng</b><br><small>Tối thiểu 50.000 đ để tạo yêu cầu rút.</small></div><button disabled>Yêu cầu rút tiền</button></div>
+<div class="cols2"><div class="box"><div class="tabs"><button class="sel">Hoa hồng (0)</button><button>Đã mời (<span id="count2">0</span>)</button><button>Rút tiền (0)</button></div>
+<div class="empty"><h2 id="et">Chưa có hoa hồng nào</h2><small id="ep">Chia sẻ link ở trên. Hoa hồng từ đơn đầu tiên của bạn bè sẽ xuất hiện ở đây.</small></div></div>
+<div class="box"><h2>Điểm danh Freemium</h2><small>Tính năng điểm danh đang được cập nhật.</small><hr style="border-color:#292b31;margin:18px 0">
+<b>Boost server Discord</b><p><small>Boost server July để giữ gói Freemium mà không cần điểm danh mỗi 72 giờ.</small></p>
+<p class="flex" style="justify-content:flex-start;margin-top:12px"><a href="https://discord.com/" target="_blank" rel="noopener"><button>Vào server Discord</button></a><button onclick="this.textContent='Đang cập nhật'">Kiểm tra Boost</button></p></div></div>
+</section></main>
+<script>
+const $=s=>document.querySelector(s);
+const links=$('#links');
+const glide=el=>{const g=links.querySelector('.gl');g.style.left=el.offsetLeft+'px';g.style.width=el.offsetWidth+'px'};
+const home=()=>glide(links.querySelector('.on'));
+links.querySelectorAll('.nav-item').forEach(a=>a.onmouseenter=a.onfocus=()=>glide(a));
+links.onmouseleave=home;home();document.fonts.ready.then(home);addEventListener('resize',home);
+addEventListener('scroll',()=>$('#wrap').classList.toggle('scrolled',scrollY>30),{passive:true});
+$('#avBtn').onclick=e=>{e.stopPropagation();$('#menu').hidden=!$('#menu').hidden};
+document.onclick=e=>{if(!e.target.closest('#menu'))$('#menu').hidden=true};
+$('#out').onclick=()=>location.href='index.html';
+const tabs=document.querySelectorAll('.tabs button');
+tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('sel',x===t));$('#et').textContent=['Chưa có hoa hồng nào','Danh sách người đã mời','Chưa có yêu cầu rút tiền'][i];$('#ep').textContent=['Hoa hồng từ đơn đầu tiên của bạn bè sẽ xuất hiện ở đây.','Số người đã đăng ký qua link của bạn hiện ở mục Đã mời.','Các yêu cầu rút tiền sẽ xuất hiện ở đây.'][i]});
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#ref').value);$('#copy').textContent='Đã chép ✓'}catch(e){$('#ref').select()}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+// LIÊN KẾT TÀI KHOẢN SUPABASE (dùng chung phiên đăng nhập với index.html)
+(async()=>{
+  const sb=window.sb, out=$('#out'), img=$('#avImg'), name=$('#uName');
+  const login=document.createElement('a');
+  login.href='index.html#account';login.textContent='Đăng nhập / Đăng ký';
+  $('#menu').insertBefore(login,$('#menu').children[1]);
+  if(!sb){console.warn('Chưa nạp được Supabase, kiểm tra supabase-config.js');return}
+
+  async function show(user){
+    login.hidden=!!user;
+    if(!user)return;
+    const meta=user.user_metadata||{};
+    const {data:prof}=await sb.from('user_profiles').select('*').eq('user_id',user.id).maybeSingle();
+    name.textContent=prof?.display_name||meta.display_name||meta.username||(user.email||'').split('@')[0];
+    let av=prof?.avatar_url||'';
+    if(av&&!/^(https?:|data:)/i.test(av)){
+      const {data}=await sb.storage.from('user-assets').createSignedUrl(av,3600);
+      av=data?.signedUrl||'';
+    }
+    img.src=av||'https://cdn.discordapp.com/embed/avatars/0.png';
+  }
+
+  out.onclick=async()=>{
+    await sb.auth.signOut();
+    localStorage.removeItem('mh_discord_profile_v1');
+    localStorage.removeItem('mh_demo_session_v1');
+    location.href='index.html';
+  };
+  sb.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT'){name.textContent='Chưa đăng nhập';img.src='https://cdn.discordapp.com/embed/avatars/0.png';login.hidden=false}
+    else setTimeout(()=>show(session?.user),0);
+  });
+})();
+</script>
+<script>
+// LINK GIỚI THIỆU + SỐ NGƯỜI ĐÃ MỜI
+window.sb?.auth.onAuthStateChange((ev,session)=>setTimeout(async()=>{
+  const u=session?.user;
+  $('#ref').value=u?new URL('index.html?ref='+u.id.slice(0,8)+'#account',location.href).href:'Đăng nhập để lấy link';
+  $('#copy').disabled=!u;
+  let n=0;
+  if(u){const {data,error}=await window.sb.rpc('ref_count');if(!error)n=data||0}
+  $('#count').textContent=$('#count2').textContent=n;
+},0));
+</script>
+</body></html>
