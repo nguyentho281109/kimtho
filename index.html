@@ -7,6 +7,7 @@
 <title>Minh Hiếu & July</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script>{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('july_ref',r.slice(0,8))}</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
 :root{
@@ -1937,7 +1938,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
     if (password.length < 6) { note.textContent = 'Mật khẩu cần ít nhất 6 ký tự.'; return; }
     btn.disabled = true; note.textContent = 'Đang tạo tài khoản...';
     try {
-      const { data, error } = await window.sb.auth.signUp({ email, password, options: { data: { username: handle, display_name: handle } } });
+      const { data, error } = await window.sb.auth.signUp({ email, password, options: { data: { ref: localStorage.getItem('july_ref') || '', username: handle, display_name: handle } } });
       if (error) throw error;
       const users = getSavedUsers();
       users[handle] = { email };
@@ -2100,8 +2101,8 @@ html.gate-open,html.gate-open body{overflow:hidden}
    <div class="project-image"><img src="https://cdn.phototourl.com/anon/2026-11-21-794e4db0-d11d-42f6-9588-2b87ffe96111.jpg" alt=""></div>
    <div class="project-bottom">Bảng giá July</div>
   </a>
-  <a class="project reveal" style="transition-delay:0.14s" href="bang-gia.html">
-   <div class="project-top"><div><div class="project-title sweep-text">Cùng mời bạn bè đồng hành cùng July&amp; </div><div class="project-desc"></div></div><span class="project-arrow" style="width:auto;padding:0 16px;border-radius:99px;white-space:nowrap;font-size:13px">Bảng giá ↗</span></div>
+  <a class="project reveal" style="transition-delay:0.14s" href="phan-thuong.html">
+   <div class="project-top"><div><div class="project-title sweep-text">Cùng mời bạn bè đồng hành cùng July&amp; </div><div class="project-desc"></div></div><span class="project-arrow" style="width:auto;padding:0 16px;border-radius:99px;white-space:nowrap;font-size:13px">Phần thưởng ↗</span></div>
    <div class="project-image"><img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1400&q=85" alt=""></div>
    <div class="project-bottom">Hãy Mời Bạn Bè Để Có Hoa Hồng</div>
   </a>
@@ -2945,7 +2946,7 @@ document.getElementById('accCreateBtn').addEventListener('click', async () => {
     email,
     password,
     options: {
-      data: { username: handle, display_name: handle }
+      data: { ref: localStorage.getItem('july_ref') || '', username: handle, display_name: handle }
     }
   });
 
