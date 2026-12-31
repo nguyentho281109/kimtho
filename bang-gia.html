@@ -89,9 +89,11 @@ footer .logo{color:#111214;font-size:28px}
 .plans .card:hover{transform:none}
 .wv{display:block;width:calc(100% + 44px);height:110px;margin:0 -22px 8px}
 .badge{float:right;background:#111214;color:#fff;border-radius:99px;padding:1px 8px;font:700 10px/1.7 'Be Vietnam Pro',sans-serif}
+@media(max-width:480px){.wrap nav{gap:4px;padding:8px}.wrap .logo{font-size:17px}.nav-item{font-size:10px;padding:4px 5px}}
 </style></head><body>
 <div class="wrap" id="wrap"><nav><a class="logo" href="index.html">july.</a><div class="links" id="links"><i class="gl"></i>
 <a class="nav-item on" href="bang-gia.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9zM7.5 7.5h.01"/></svg>Bảng giá</a>
+<a class="nav-item" href="phan-thuong.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 2 5 5 8 7M12 7c3-5 7-2 4 0"/></svg>Phần thưởng</a>
 <a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>Điều khiển</a>
 <a class="nav-item" href="https://discord.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Discord</a></div><button class="av" id="avBtn" aria-label="Tài khoản"><img id="avImg" src="https://cdn.discordapp.com/embed/avatars/0.png" alt=""></button></nav></div>
 <div id="menu" hidden><div><b id="uName">Chưa đăng nhập</b><br><small>basic</small></div><a href="dashboard.html">Vào dashboard</a><a href="dashboard.html">Cài đặt</a>
@@ -101,7 +103,7 @@ footer .logo{color:#111214;font-size:28px}
 <section><h2>Bắt đầu miễn phí</h2><p>1 tài khoản Discord, 1 server Voice, 1 Auto Quest, 1 hồ sơ, 20 MB lưu trữ. Không cần thẻ thanh toán.</p><p style="margin-top:14px"><a href="dashboard.html"><button>Mở july.</button></a></p></section>
 <section><h2>Add-on</h2><div id="addList"></div></section>
 <section><h2>So sánh các gói</h2><div class="scroll"><table id="tb"></table></div></section>
-<section class="card invite"><div><h2>Mời bạn bè, nhận<br>10% từ đơn đầu tiên</h2><p>Lấy link giới thiệu và theo dõi hoa hồng trong mục Phần thưởng.</p><a class="ref-btn" href="dashboard.html">Mở trang Phần thưởng <span>→</span></a></div>
+<section class="card invite"><div><h2>Mời bạn bè, nhận<br>10% từ đơn đầu tiên</h2><p>Lấy link giới thiệu và theo dõi hoa hồng trong mục Phần thưởng.</p><a class="ref-btn" href="phan-thuong.html">Mở trang Phần thưởng <span>→</span></a></div>
 <svg class="mail" viewBox="30 30 330 260" role="img" aria-label="Lá thư july">
 <defs><linearGradient id="eb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a3b3f"/><stop offset=".5" stop-color="#18191b"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
 <linearGradient id="ep" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfd0d3"/></linearGradient></defs>
@@ -184,7 +186,6 @@ addEventListener('resize',()=>{home();draw()});
   const sb=window.sb, out=$('#out'), img=$('#avImg'), name=$('#uName');
   const login=document.createElement('a');
   login.href='index.html#account';login.textContent='Đăng nhập / Đăng ký';
-  $('#menu').insertBefore(login,$('#menu').children[1]);
   if(!sb){console.warn('Chưa nạp được Supabase, kiểm tra supabase-config.js');return}
 
   async function show(user){
