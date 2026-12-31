@@ -274,17 +274,8 @@ button{font:inherit}
   white-space:nowrap;
   transition:background-color 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth), transform 0.45s var(--ease-smooth);
 }
-.top-nav .nav-item span{
-  display:inline-block;
-  background: linear-gradient(90deg, #989ca4 0%, #989ca4 38%, #ffffff 50%, #989ca4 62%, #989ca4 100%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  animation: leftToRightSweep 5.5s linear infinite;
-}
+.top-nav .nav-item span{display:inline-block;color:#b6bac2}
+.top-nav .nav-item.active span,.top-nav .nav-item:hover span{color:#fff}
 .top-nav .nav-item:hover{
   background:rgba(255,255,255,.06);
   border-color:rgba(255,255,255,.09);
@@ -310,15 +301,7 @@ button{font:inherit}
   box-shadow:0 0 12px rgba(244,243,239,.16);
   transition:background-color 0.4s var(--ease-smooth), transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
 }
-.top-nav .nav-cta span{
-  background: linear-gradient(90deg, #444444 0%, #444444 35%, #000000 50%, #444444 65%, #444444 100%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: leftToRightSweep 3.5s linear infinite;
-}
+.top-nav .nav-cta span{color:#111214}
 .top-nav .nav-cta:hover{background:#e2dfd7;transform:scale(1.03);box-shadow:0 4px 18px rgba(244,243,239,.24)}
 .top-nav .nav-cta:active{transform:scale(0.96)}
 
