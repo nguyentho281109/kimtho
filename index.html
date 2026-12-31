@@ -1809,6 +1809,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
   <form id="gLogin" hidden>
     <svg viewBox="0 0 62 34" fill="none" stroke="#fff" aria-hidden="true"><path d="M2 30C14 0 24 6 30 20S40 20 46 4"/><path d="M5 30C17 0 27 6 33 20S43 20 49 4"/><path d="M8 30C20 0 30 6 36 20S46 20 52 4"/><path d="M11 30C23 0 33 6 39 20S49 20 55 4"/><path d="M14 30C26 0 36 6 42 20S52 20 58 4"/></svg>
     <h2>Đăng nhập July</h2>
+    <button type="button" data-a="continue" hidden></button>
     <input name="user" autocomplete="username" placeholder="Tên đăng nhập hoặc email" aria-label="Tên đăng nhập hoặc email" required>
     <input name="pass" type="password" autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu" required>
     <button type="submit">Đăng nhập</button>
@@ -1886,6 +1887,8 @@ html.gate-open,html.gate-open body{overflow:hidden}
       : ['Sign in to July', 'Username or email', 'Password', 'Sign in', 'Sign in with Discord', 'No account? Sign up'];
     const f = gate.querySelector('#gLogin'), q = x => f.querySelector(x);
     q('h2').textContent = L[0];
+    const keep = q('[data-a=continue]');
+    keep.textContent = (lang === 'vi' ? 'Tiếp tục với ' : 'Continue as ') + (keep.dataset.name || '');
     ['user', 'pass'].forEach((n, i) => { f[n].placeholder = L[i + 1]; f[n].setAttribute('aria-label', L[i + 1]); });
     ['[type=submit]', '[data-a=discord] span', '[data-a=register]'].forEach((x, i) => q(x).textContent = L[i + 3]);
     gate.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
@@ -1921,7 +1924,11 @@ html.gate-open,html.gate-open body{overflow:hidden}
   const login = gate.querySelector('#gLogin'), note = login.querySelector('p');
   async function showLogin() {
     const res = await window.sb?.auth.getSession().catch(() => null);
-    if (res?.data?.session) return enter();
+    const user = res?.data?.session?.user;
+    const keep = login.querySelector('[data-a=continue]');
+    keep.hidden = !user;
+    if (user) keep.dataset.name = user.user_metadata?.username || user.email.split('@')[0];
+    render();
     gate.classList.add('pass');
     login.hidden = false;
     setTimeout(() => login.user.focus({ preventScroll: true }), 900);
@@ -1951,6 +1958,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
   });
   login.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
     const a = b.dataset.a;
+    if (a === 'continue') enter();
     if (a === 'register') { unlock(); showAccountView('register'); }
     if (a === 'discord') { sessionStorage.setItem('jIntro', '1'); startDiscordLogin(); }
   }));
