@@ -58,6 +58,20 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
 <style>.fi{width:20px;text-align:center;flex:none;font-size:15px}.fi.t{color:#23a55a}</style>
 </head>
     <body>
+<div id="jIntro" aria-hidden="true"><svg viewBox="0 0 500 260"><text x="250" y="170">july</text></svg><i></i></div>
+<style>
+#jIntro{position:fixed;inset:0;z-index:2147483647;background:#000;display:grid;place-items:center;animation:ji-out .6s 5s forwards;pointer-events:auto}
+
+#jIntro svg{width:min(560px,86vw);overflow:visible}
+#jIntro text{font:800 170px 'Be Vietnam Pro',sans-serif;text-anchor:middle;stroke:#fff;stroke-width:2;fill:#fff;fill-opacity:0;stroke-dasharray:900;stroke-dashoffset:900;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px #fff);animation:ji-draw 2.4s .4s cubic-bezier(.6,0,.3,1) forwards,ji-fill 1s 2.6s forwards,ji-glow 1.4s 3.4s ease-in-out}
+#jIntro i{position:absolute;left:0;right:0;top:66%;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 18px 3px #fff8;animation:ji-beam 2.2s 2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ji-out{to{opacity:0;visibility:hidden}}
+@keyframes ji-draw{to{stroke-dashoffset:0}}
+@keyframes ji-fill{to{fill-opacity:1}}
+@keyframes ji-glow{50%{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 44px #fff)}}
+@keyframes ji-beam{from{transform:scaleX(0);opacity:0}40%{opacity:1}to{transform:scaleX(1);opacity:.25}}
+@media(prefers-reduced-motion:reduce){#jIntro i{animation:none}#jIntro text{animation:none;fill-opacity:1;stroke-dashoffset:0}}
+</style>
         <aside>
             <b>july</b>
             <nav aria-label="Điều khiển"><span id="pill"></span>
