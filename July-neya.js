@@ -130,4 +130,47 @@ body:has(#jb:not([hidden])) #jb-btn{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#jb,#jb.out{animation:none!important}#jb-btn{transition:none}}`;
 document.head.append(isl);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) btn.click(); });
+/* ===== HIỆU ỨNG MỚI (thêm, ghi đè phần cũ) ===== */
+const ava = document.createElement('span'); ava.className = 'jn-ava'; ava.append(btn.querySelector('img'));
+const txt = document.createElement('span'); txt.className = 'jn-txt'; txt.innerHTML = '<b>July Intelligence</b><small>Bấm để trò chuyện</small>';
+[...btn.childNodes].filter(n => n.nodeType === 3).forEach(n => n.remove());
+btn.append(ava, txt);
+const fx = document.createElement('style');
+fx.textContent = `
+#jb-btn{width:22px!important;height:84px!important;gap:12px;border-radius:40px 0 0 40px!important;transition:width .6s cubic-bezier(.3,1.7,.4,1),height .5s cubic-bezier(.3,1.7,.4,1),opacity .25s;animation:jn-glow 2.2s ease-in-out infinite alternate!important}
+#jb-btn{justify-content:flex-start!important;color:#fff!important}
+body #jb-btn::after{content:none}
+body #jb-btn::before{position:static;inset:auto;z-index:auto;animation:none;border-radius:4px;background:linear-gradient(#a78bfa,#38bdf8);margin-left:2px;height:40px;transition:.3s}
+#jb-btn:hover,#jb-btn:focus-visible{width:246px!important;height:72px!important}
+#jb-btn:hover::before,#jb-btn:focus-visible::before{width:0;margin:0 -6px}
+.jn-ava{position:relative;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;opacity:0;transform:scale(.2) rotate(-120deg);transition:.55s cubic-bezier(.3,1.7,.4,1)}
+.jn-ava::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#a78bfa,#38bdf8,#f472b6,#a78bfa);animation:jn-spin 2.5s linear infinite}
+#jb-btn .jn-ava img{position:relative;width:50px!important;height:50px!important;border:2px solid #000;background:#000}
+.jn-txt{display:flex;flex-direction:column;text-align:left;line-height:1.4;opacity:0;transform:translateX(24px);transition:.4s}
+.jn-txt b{font-size:14px}.jn-txt small{color:#a1a1aa;font-weight:400;font-size:12px}
+#jb-btn:hover .jn-ava,#jb-btn:focus-visible .jn-ava{opacity:1;transform:none}
+#jb-btn:hover .jn-txt,#jb-btn:focus-visible .jn-txt{opacity:1;transform:none;transition-delay:.12s}
+#jb{transform-origin:right center;animation:jn-bloom .7s cubic-bezier(.22,1.2,.36,1)!important}
+#jb.out{animation:jn-close .22s ease-in forwards!important}
+.jn-veil{animation:jn-fade .5s}
+#jb:not(.out) .jn-intro>*{animation:jn-up .6s cubic-bezier(.2,1,.3,1) both}
+${[2,3,4,5,6].map(n => `#jb .jn-intro>:nth-child(${n}){animation-delay:${n*.09}s!important}`).join('')}
+#jb .jn-intro>svg{width:96px;height:54px;overflow:visible;flex:none}
+.jn-intro>svg path{stroke-width:1.4;stroke-dasharray:46 8;transform-box:fill-box;transform-origin:center;animation:jn-wave 1.4s ease-in-out infinite alternate,jn-flow 2s linear infinite}
+${['#a78bfa','#8b9cfb','#60a5fa','#38bdf8','#f472b6'].map((c,i) => `.jn-intro>svg path:nth-child(${i+1}){stroke:${c};animation-delay:-${i*.28}s}`).join('')}
+#jb form input{outline:none!important;box-shadow:none!important}
+#jb form:focus-within{border-color:#8b7cf6!important}
+@keyframes jn-glow{from{filter:drop-shadow(0 0 2px #a78bfa55)}to{filter:drop-shadow(-4px 0 12px #8b7cf6)}}
+@keyframes jn-spin{to{transform:rotate(360deg)}}
+@keyframes jn-bloom{from{opacity:.4;transform:translateX(70px) scale(.92);clip-path:inset(43% 0 43% 78% round 48px)}to{opacity:1;transform:none;clip-path:inset(0 round 28px)}}
+@keyframes jn-close{to{opacity:0;transform:translateX(70px) scale(.9);clip-path:inset(43% 0 43% 78% round 48px)}}
+@keyframes jn-fade{from{opacity:0}}
+@keyframes jn-up{from{opacity:0;transform:translateY(22px)}}
+@keyframes jn-wave{from{transform:translateY(-5px) scaleY(.65)}to{transform:translateY(5px) scaleY(1.2)}}
+@keyframes jn-flow{to{stroke-dashoffset:-108}}
+@media(prefers-reduced-motion:reduce){#jb-btn,.jn-ava,.jn-ava::before,.jn-txt,.jn-veil,#jb .jn-intro>*,.jn-intro>svg path{animation:none!important;transition:none!important}}`;
+document.head.append(fx);
+/* avatar sáng thay cho ảnh bị lỗi trong July-bot.js; muốn dùng ảnh riêng thì đổi FACE thành link ảnh */
+const FACE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><path d="M37 17v22c0 12-15 12-17 3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M48 10l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/></svg>');
+fx.textContent += `#jb-btn .jn-ava img,#jb-log .row2:not(.mine) img{content:url("${FACE}")}`;
 })();
