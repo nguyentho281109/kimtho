@@ -82,6 +82,13 @@ footer .logo{color:#111214;font-size:28px}
 .ref-btn:hover{border-color:#8b8f99;transform:translateY(-2px)}
 .invite .mail{flex:0 1 350px;width:350px;min-width:0;margin:0 10px 0 0}
 @media(max-width:700px){.card.invite{flex-direction:column;align-items:stretch;padding:28px 22px}.invite>div{flex:none}.invite h2{font-size:27px}.invite .mail{flex:none;width:100%;max-width:320px;margin:auto}}
+/* Bảng giá: các gói liền nhau, có dải sóng */
+.plans{gap:0;border:1px solid #292b31;border-radius:20px;overflow:hidden;background:#111113}
+.plans .card{border:0;border-right:1px solid #292b31;border-radius:0;background:#111113;padding-top:0;overflow:hidden}
+.plans .card.hot{background:#e9e9ee}
+.plans .card:hover{transform:none}
+.wv{display:block;width:calc(100% + 44px);height:110px;margin:0 -22px 8px}
+.badge{float:right;background:#111214;color:#fff;border-radius:99px;padding:1px 8px;font:700 10px/1.7 'Be Vietnam Pro',sans-serif}
 </style></head><body>
 <div class="wrap" id="wrap"><nav><a class="logo" href="index.html">july.</a><div class="links" id="links"><i class="gl"></i>
 <a class="nav-item on" href="bang-gia.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9zM7.5 7.5h.01"/></svg>Bảng giá</a>
@@ -204,6 +211,52 @@ addEventListener('resize',()=>{home();draw()});
     if(event==='SIGNED_OUT'){name.textContent='Chưa đăng nhập';img.src='https://cdn.discordapp.com/embed/avatars/0.png';login.hidden=false}
     else setTimeout(()=>show(session?.user),0);
   });
+})();
+</script>
+<script>
+// ANIMATION DẢI SÓNG CHO CÁC GÓI
+(()=>{
+  const box=document.getElementById('plans'), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // mỗi dải: [vị trí giữa, độ cao sóng, độ dày, pha]
+  const R=[[[.55,.22,9,0]],[[.5,.2,9,0],[.5,.2,8,3.1]],[[.5,.2,34,0],[.5,.18,26,2.8]],[[.45,.22,16,0],[.5,.22,14,2.1],[.55,.2,13,4.2]]];
+  function decorate(){
+    box.querySelectorAll('.card').forEach((card,i)=>{
+      if(card.querySelector('.wv'))return;
+      const h=card.querySelector('h3');
+      if(h.textContent.includes(' · Khuyên dùng'))h.innerHTML=h.textContent.replace(' · Khuyên dùng','')+'<span class="badge">Khuyên dùng</span>';
+      const c=document.createElement('canvas');c.className='wv';c.dataset.i=i;c.setAttribute('aria-hidden','true');card.prepend(c);
+    });
+  }
+  function paint(c,t){
+    const w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+    if(!w)return;
+    if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+    const x=c.getContext('2d'),hot=c.parentNode.classList.contains('hot');
+    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+    R[c.dataset.i%4].forEach(([mid,amp,thick,ph])=>{
+      const g=x.createLinearGradient(0,0,w,0),light=hot?'#fff':'#f4f5f7',dark=hot?'#141518':'#3a3b40',m=.5+.3*Math.sin(t*.7+ph);
+      g.addColorStop(0,dark);g.addColorStop(m,light);g.addColorStop(1,dark);
+      x.strokeStyle=g;x.lineWidth=.8;
+      // nhiều sợi mảnh xếp lại tạo dải lụa xoắn
+      for(let k=0;k<22;k++){
+        const u=k/21-.5;
+        x.globalAlpha=.25+.6*Math.abs(u);x.beginPath();
+        for(let px=0;px<=w+4;px+=4){
+          const a=px/w*5.2+ph+t;
+          const y=h*mid+Math.sin(a)*h*amp+u*thick*Math.cos(a*.8-t*.4);
+          px?x.lineTo(px,y):x.moveTo(px,y);
+        }
+        x.stroke();
+      }
+    });
+    x.globalAlpha=1;
+  }
+  function loop(ms){
+    box.querySelectorAll('.wv').forEach(c=>paint(c,still?1:ms/1100));
+    if(!still)requestAnimationFrame(loop);
+  }
+  new MutationObserver(()=>{decorate();if(still)requestAnimationFrame(loop)}).observe(box,{childList:true});
+  decorate();requestAnimationFrame(loop);
 })();
 </script>
 </body></html>
