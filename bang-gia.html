@@ -73,6 +73,15 @@ footer .logo{color:#111214;font-size:28px}
 .invite>div{flex:1 1 300px}
 .mail{width:340px;max-width:100%;height:auto;margin:auto;filter:drop-shadow(0 18px 18px #000a)}
 .mail .paper{transition:transform .5s var(--e)}.invite:hover .mail .paper{transform:translateY(-12px)}
+/* Bố cục mời bạn bè giống ảnh mẫu */
+.card.invite{min-height:270px;padding:24px 32px 24px 54px;flex-wrap:nowrap;border:0;background:radial-gradient(ellipse 45% 110% at 90% 100%,#45464a,transparent 75%),#111113}
+.invite>div{flex:1 1 0;min-width:0}
+.invite h2{font:700 35px/1.15 'Be Vietnam Pro',sans-serif;letter-spacing:-1px;margin-bottom:14px}
+.invite p{font-size:12.5px;color:#b4b6bc}
+.ref-btn{display:inline-flex;gap:10px;margin-top:20px;padding:6px 13px;border:1px solid #3a3b40;border-radius:9px;background:#1a1b1e;font-size:11px;font-weight:600;transition:border-color .3s,transform .4s var(--e)}
+.ref-btn:hover{border-color:#8b8f99;transform:translateY(-2px)}
+.invite .mail{flex:0 1 350px;width:350px;min-width:0;margin:0 10px 0 0}
+@media(max-width:700px){.card.invite{flex-direction:column;align-items:stretch;padding:28px 22px}.invite>div{flex:none}.invite h2{font-size:27px}.invite .mail{flex:none;width:100%;max-width:320px;margin:auto}}
 </style></head><body>
 <div class="wrap" id="wrap"><nav><a class="logo" href="index.html">july.</a><div class="links" id="links"><i class="gl"></i>
 <a class="nav-item on" href="bang-gia.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9zM7.5 7.5h.01"/></svg>Bảng giá</a>
@@ -85,7 +94,7 @@ footer .logo{color:#111214;font-size:28px}
 <section><h2>Bắt đầu miễn phí</h2><p>1 tài khoản Discord, 1 server Voice, 1 Auto Quest, 1 hồ sơ, 20 MB lưu trữ. Không cần thẻ thanh toán.</p><p style="margin-top:14px"><a href="dashboard.html"><button>Mở july.</button></a></p></section>
 <section><h2>Add-on</h2><div id="addList"></div></section>
 <section><h2>So sánh các gói</h2><div class="scroll"><table id="tb"></table></div></section>
-<section class="card invite"><div><h2>Mời bạn bè, nhận 10% từ đơn đầu tiên</h2><p>Lấy link giới thiệu trong dashboard.</p></div>
+<section class="card invite"><div><h2>Mời bạn bè, nhận<br>10% từ đơn đầu tiên</h2><p>Lấy link giới thiệu và theo dõi hoa hồng trong mục Phần thưởng.</p><a class="ref-btn" href="dashboard.html">Mở trang Phần thưởng <span>→</span></a></div>
 <svg class="mail" viewBox="30 30 330 260" role="img" aria-label="Lá thư july">
 <defs><linearGradient id="eb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a3b3f"/><stop offset=".5" stop-color="#18191b"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
 <linearGradient id="ep" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfd0d3"/></linearGradient></defs>
