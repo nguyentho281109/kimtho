@@ -165,8 +165,16 @@ const THEMES = [
   ['#fff4c2', '#e8d26a', '#fffbe6', '#7a6000']
 ];
 let theme = 0;
+let noirUntil = 0, noirTimer;
+// Hết 30 giây (hoặc sang ván khác) thì trả lại màu thường
+function endNoir() {
+  clearTimeout(noirTimer);
+  noirUntil = 0;
+  setTheme(theme);
+}
 function setTheme(i) {
   theme = i % THEMES.length;
+  if (Date.now() < noirUntil) return; // đang tối thì chưa đổi màu
   dlg.classList.remove('jb-noir');
   document.documentElement.style.removeProperty('--ink');
   ['--bg', '--board', '--cell', '--accent'].forEach((name, k) => document.documentElement.style.setProperty(name, THEMES[theme][k]));
@@ -229,10 +237,13 @@ function explode() {
   draw();
   setTimeout(() => {
     if (g !== game) return;
+    noirUntil = Date.now() + 30000;
+    clearTimeout(noirTimer);
+    noirTimer = setTimeout(endNoir, 30000);
     dlg.classList.add('jb-noir');
     ['--bg', '--board', '--cell', '--accent', '--ink'].forEach((v, k) => document.documentElement.style.setProperty(v, ['#050505', '#1c1c1c', '#363636', '#777777', '#f4f4f4'][k]));
   }, 700);
-  word('1000!', 'Bùng nổ');
+  word(`${g.next - 1500}!`, 'Bùng nổ');
   [880, 660, 440, 220, 110].forEach((f, i) => tone(f, i * .12, .6, 'sawtooth', .12, f / 2));
   if (calm.matches) return;
   rainbow();
@@ -264,7 +275,10 @@ function glitch() {
   }
 }
 function milestone() {
-  if (g.noted || g.score < 1000) return;
+  // Các mốc: 1000, 2500, 4000, 5500...
+  if (g.noted && !g.next) for (g.next = 2500; g.next <= g.score;) g.next += 1500;
+  if (g.score < (g.next || 1000)) return;
+  for (g.next ||= 1000; g.next <= g.score;) g.next += 1500;
   g.noted = true;
   explode();
   if (calm.matches) return;
@@ -513,6 +527,7 @@ function deal(board, level = duel?.on ? duel.level : 'normal') {
 }
 
 function newGame() {
+  endNoir();
   g = { id: crypto.randomUUID(), board: Array(64).fill(null), pieces: deal(Array(64).fill(null)), score: 0, lines: 0, combo: 0, best: 0, start: Date.now() };
   q('.sub').textContent = '';
   setTheme(0);
@@ -1028,6 +1043,7 @@ function endDuel() {
   resetLobby();
   veil?.remove(); veil = null;
   dlg.classList.remove('duel');
+  endNoir();
   let old = null;
   try { old = JSON.parse(localStorage.getItem(key())); } catch (e) {}
   if (old?.board) { g = old; setTheme(0); draw(); } else newGame();
