@@ -69,6 +69,7 @@ button:focus-visible{outline:3px solid var(--ink)}
 #jb .jb-quiz button.pick{background:#b45f06;border-color:#ffd35c}
 #jb .jb-quiz button.ok{background:#15803d;border-color:#86efac;animation:jbPulse .35s 4 alternate}
 #jb .jb-quiz button.no{background:#b91c1c;border-color:#fca5a5}
+.jb-clock{width:70px;height:70px;margin:0 auto;display:grid;place-items:center;border-radius:50%;font-size:26px;font-weight:800}
 .jb-quiz b{display:block;min-height:28px;margin-top:16px;font-size:18px}
 .jb-curtain{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:#ffd6e5}
 .jb-curtain div{display:flex;gap:8px}
@@ -545,6 +546,66 @@ Dòng sông nào chảy qua thành phố Huế?|Sông Hương|Sông Hàn|Sông H
 Trường được xem là đại học đầu tiên của Việt Nam?|Quốc Tử Giám|Quốc học Huế|Đại học Đông Dương|Trường Bưởi
 Đơn vị tiền tệ của Việt Nam là?|Đồng|Xu|Quan|Lượng`.split('\n').map(line => line.split('|'));
 
+// ---- Câu hỏi thêm: thế giới và đố mẹo ----
+const WORLD = `Nước có diện tích lớn nhất thế giới?|Nga|Canada|Trung Quốc|Hoa Kỳ
+Nước có diện tích nhỏ nhất thế giới?|Vatican|Monaco|San Marino|Liechtenstein
+Nước nào được gọi là xứ sở hoa anh đào?|Nhật Bản|Hàn Quốc|Trung Quốc|Hà Lan
+Nước nào được gọi là xứ sở kim chi?|Hàn Quốc|Nhật Bản|Mông Cổ|Thái Lan
+Đất nước nào được gọi là xứ sở chùa Vàng?|Thái Lan|Nhật Bản|Ấn Độ|Nepal
+Tháp Eiffel nằm ở nước nào?|Pháp|Ý|Anh|Đức
+Kim tự tháp Giza nằm ở nước nào?|Ai Cập|Mexico|Iraq|Maroc
+Đền Taj Mahal nằm ở nước nào?|Ấn Độ|Pakistan|Iran|Thổ Nhĩ Kỳ
+Đền Angkor Wat nằm ở nước nào?|Campuchia|Lào|Thái Lan|Myanmar
+Vạn Lý Trường Thành nằm ở nước nào?|Trung Quốc|Mông Cổ|Hàn Quốc|Nhật Bản
+Nước nào tặng Mỹ tượng Nữ thần Tự do?|Pháp|Anh|Tây Ban Nha|Ý
+Chuột túi là biểu tượng của nước nào?|Úc|New Zealand|Nam Phi|Brazil
+Nước nào có bản đồ hình chiếc ủng?|Ý|Hy Lạp|Chile|Bồ Đào Nha
+Đại dương lớn nhất thế giới?|Thái Bình Dương|Đại Tây Dương|Ấn Độ Dương|Bắc Băng Dương
+Châu lục lớn nhất thế giới?|Châu Á|Châu Phi|Châu Mỹ|Châu Âu
+Đỉnh núi cao nhất thế giới?|Everest|K2|Kilimanjaro|Phú Sĩ
+Hành tinh gần Mặt Trời nhất?|Sao Thủy|Sao Kim|Trái Đất|Sao Hỏa
+Hành tinh lớn nhất trong Hệ Mặt Trời?|Sao Mộc|Sao Thổ|Sao Hải Vương|Trái Đất
+Hành tinh nào được gọi là hành tinh đỏ?|Sao Hỏa|Sao Kim|Sao Mộc|Sao Thủy
+Công thức hóa học của nước là?|H₂O|CO₂|O₂|NaCl
+Động vật lớn nhất hành tinh?|Cá voi xanh|Voi châu Phi|Cá mập voi|Hươu cao cổ
+Động vật chạy nhanh nhất trên cạn?|Báo săn|Sư tử|Ngựa|Linh dương
+Người trưởng thành có khoảng bao nhiêu xương?|206|106|306|186
+Năm nhuận có bao nhiêu ngày?|366|365|364|360
+Số nguyên tố chẵn duy nhất là?|2|4|6|0
+Tổng ba góc của một tam giác phẳng là?|180°|90°|270°|360°
+Cái gì càng lấy đi càng to ra?|Cái hố|Cái bánh|Túi tiền|Quả bóng
+Con gì sáng đi bốn chân, trưa hai chân, tối ba chân?|Con người|Con khỉ|Con mèo|Con chim
+Tháng nào có ngày thứ 28?|Tất cả các tháng|Chỉ tháng 2|Chỉ tháng 1|Không tháng nào
+Cái gì của bạn nhưng người khác dùng nhiều hơn bạn?|Tên của bạn|Tiền của bạn|Điện thoại|Xe của bạn
+Cái gì có cổ mà không có đầu?|Cái áo|Cái bàn|Cái ghế|Con cá
+Cái gì sắp đến mà không bao giờ đến?|Ngày mai|Cơn mưa|Mùa hè|Sinh nhật
+Chạy đua vượt người thứ hai, bạn đứng thứ mấy?|Thứ hai|Thứ nhất|Thứ ba|Cuối cùng`.split('\n').map(line => line.split('|'));
+
+const CAPITALS = 'Nhật Bản:Tokyo;Hàn Quốc:Seoul;Trung Quốc:Bắc Kinh;Thái Lan:Bangkok;Lào:Viêng Chăn;Campuchia:Phnom Penh;Malaysia:Kuala Lumpur;Philippines:Manila;Myanmar:Naypyidaw;Brunei:Bandar Seri Begawan;Ấn Độ:New Delhi;Pakistan:Islamabad;Bangladesh:Dhaka;Nepal:Kathmandu;Mông Cổ:Ulaanbaatar;Iran:Tehran;Iraq:Baghdad;Ả Rập Xê Út:Riyadh;UAE:Abu Dhabi;Qatar:Doha;Thổ Nhĩ Kỳ:Ankara;Nga:Moskva;Pháp:Paris;Anh:London;Đức:Berlin;Ý:Rome;Tây Ban Nha:Madrid;Bồ Đào Nha:Lisbon;Hà Lan:Amsterdam;Bỉ:Brussels;Thụy Sĩ:Bern;Áo:Vienna;Ba Lan:Warsaw;Séc:Praha;Hungary:Budapest;Hy Lạp:Athens;Thụy Điển:Stockholm;Na Uy:Oslo;Phần Lan:Helsinki;Đan Mạch:Copenhagen;Ireland:Dublin;Ukraina:Kyiv;Romania:Bucharest;Hoa Kỳ:Washington, D.C.;Canada:Ottawa;Mexico:Mexico City;Cuba:La Habana;Brazil:Brasília;Argentina:Buenos Aires;Chile:Santiago;Peru:Lima;Colombia:Bogotá;Venezuela:Caracas;Ai Cập:Cairo;Kenya:Nairobi;Ethiopia:Addis Ababa;Maroc:Rabat;Úc:Canberra;New Zealand:Wellington'
+  .split(';').map(x => x.split(':'));
+
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function makeMath() {
+  const a = R(3, 12), b = R(3, 12), c = R(11, 99), d = R(11, 99), p = [10, 20, 25, 50][R(0, 3)], n = R(2, 20) * 20;
+  const kinds = [[`${c} + ${d}`, c + d], [`${c + d} - ${c}`, d], [`${a} × ${b}`, a * b], [`${a * b} : ${a}`, b],
+    [`${c} + ${a} × ${b}`, c + a * b], [`${p}% của ${n}`, n * p / 100], [`${a}² + ${b}`, a * a + b]];
+  const [sum, value] = kinds[R(0, kinds.length - 1)];
+  const wrong = new Set();
+  while (wrong.size < 3) { const w = value + [-10, -2, -1, 1, 2, 10][R(0, 5)]; if (w >= 0) wrong.add(w); }
+  return [`${sum} = ?`, ...[value, ...wrong].map(String)];
+}
+const uniqueMath = count => {
+  const made = new Map(); // không lặp phép tính trong một lượt
+  while (made.size < count) { const m = makeMath(); made.set(m[0], m); }
+  return [...made.values()];
+};
+const allQuestions = () => [
+  ...QUIZ, ...WORLD,
+  ...CAPITALS.map(([country, city]) => [`Thủ đô của ${country} là?`, city,
+    ...mix(CAPITALS.map(x => x[1]).filter(x => x !== city)).slice(0, 3)]),
+  ...uniqueMath(45)
+];
+
 const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const nextWait = () => 60 + Math.random() * 61 | 0; // 1 đến 2 phút
 let deck = [], wait = nextWait();
@@ -554,43 +615,62 @@ setInterval(() => { // chỉ đếm khi đang thật sự chơi
 }, 1000);
 
 function ask() {
-  if (!deck.length) deck = mix([...QUIZ]);
+  if (!deck.length) deck = mix(allQuestions());
   const [text, right, ...wrong] = deck.pop();
   const box = dlg.appendChild(document.createElement('div'));
   box.className = 'jb-quiz';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Câu hỏi đố vui');
-  box.innerHTML = '<div><h2>Đố vui Việt Nam: đúng được 100 điểm</h2><p></p><div class="opts"></div><b role="status"></b></div>';
+  box.innerHTML = '<div><h2>Đố vui</h2><div>Đúng trong 10 giây: +120, đúng sau đó: +100, sai hoặc hết giờ: -50</div><div class="jb-clock" role="timer"></div><p></p><div class="opts"></div><b role="status"></b></div>';
   box.querySelector('p').textContent = text;
   const buttons = mix([right, ...wrong]).map((answer, i) => {
     const b = Object.assign(document.createElement('button'), { textContent: `${'ABCD'[i]}. ${answer}` });
-    b.onclick = () => {
-      buttons.forEach(x => x.disabled = true);
-      b.classList.add('pick');
-      tone(440, 0, .3);
-      setTimeout(() => {
-        const good = answer === right;
-        buttons.find(x => x.textContent.slice(3) === right).classList.add('ok');
-        if (good) {
-          g.score += 100;
-          q('.score').textContent = g.score;
-          setTheme(theme + 1);
-          try { localStorage.setItem(key(), JSON.stringify(g)); } catch (e) {}
-          clearTimeout(timer);
-          timer = setTimeout(save, 500);
-          sfx.clear(4);
-        } else { b.classList.add('no'); sfx.over(); }
-        box.querySelector('b').textContent = good ? 'Chính xác! +100 điểm' : `Chưa đúng. Đáp án là ${right}.`;
-        setTimeout(async () => {
-          await box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished;
-          box.remove();
-          wait = nextWait();
-        }, 2000);
-      }, 1100);
-    };
+    b.onclick = () => finish(b);
     return b;
   });
   box.querySelector('.opts').append(...buttons);
+
+  const began = Date.now(), clock = box.querySelector('.jb-clock');
+  let done = false, shown = 30;
+  const paint = left => {
+    clock.textContent = Math.ceil(left);
+    clock.style.background = `radial-gradient(closest-side,#0b1240 78%,transparent 80%),conic-gradient(${left > 5 ? '#ffd35c' : '#f87171'} ${left * 12}deg,#ffffff2e 0)`;
+  };
+  paint(30);
+  const tick = setInterval(() => {
+    const left = Math.max(0, 30 - (Date.now() - began) / 1000), n = Math.ceil(left);
+    paint(left);
+    if (n !== shown) { shown = n; if (n && n <= 5) tone(880, 0, .08); }
+    if (!left) finish(null);
+  }, 200);
+
+  function finish(b) { // b = null nghĩa là hết giờ
+    if (done) return;
+    done = true;
+    clearInterval(tick);
+    const time = Date.now() - began;
+    buttons.forEach(x => x.disabled = true);
+    if (b) { b.classList.add('pick'); tone(440, 0, .3); }
+    setTimeout(() => {
+      const good = time < 30000 && b?.textContent.slice(3) === right;
+      const points = good ? (time <= 10000 ? 120 : 100) : -50;
+      buttons.find(x => x.textContent.slice(3) === right).classList.add('ok');
+      g.score = Math.max(0, g.score + points); // điểm không xuống dưới 0
+      q('.score').textContent = g.score;
+      try { localStorage.setItem(key(), JSON.stringify(g)); } catch (e) {}
+      clearTimeout(timer);
+      timer = setTimeout(save, 500);
+      if (good) { setTheme(theme + 1); sfx.clear(4); }
+      else { b?.classList.add('no'); sfx.over(); }
+      box.querySelector('b').textContent = good ? `Chính xác! +${points} điểm`
+        : `${b ? 'Chưa đúng' : 'Hết giờ'}, -50 điểm. Đáp án là ${right}.`;
+      setTimeout(async () => {
+        await box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished;
+        box.remove();
+        wait = nextWait();
+      }, 2200);
+    }, b ? 1100 : 0);
+  }
   tone(262, 0, .25); tone(392, .18, .35);
   if (calm.matches) return;
   const move = (el, from, delay) => el.animate([{ opacity: 0, translate: from }, { opacity: 1, translate: '0 0' }],
