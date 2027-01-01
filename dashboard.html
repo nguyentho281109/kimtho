@@ -84,7 +84,9 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>.fi{width:20px;text-align:center;flex:none;font-size:15px}.fi.t{color:#23a55a}</style>
 <style>
-.jb-open{flex:none;white-space:nowrap;background:#3fa7ff;color:#000;font-weight:700;font-size:13px;text-decoration:none;border-radius:99px;padding:7px 14px}
+.jb-open{flex:none;white-space:nowrap;background:linear-gradient(90deg,#ff3b3b,#ff9500,#ffd60a,#34c759,#0a84ff,#af52de,#ff3b3b) 0 0/200% 100%;animation:jbRainbow 3s linear infinite;color:#fff;text-shadow:0 1px 3px #000c;transition:scale .25s;font-weight:700;font-size:13px;text-decoration:none;border-radius:99px;padding:7px 14px}
+@keyframes jbRainbow{to{background-position:-200% 0}}
+.jb-open:hover{scale:1.08}.jb-open:active{scale:.92}
 @media(max-width:700px){.jb-open{font-size:11px;padding:6px 9px}}
 </style>
 </head>
@@ -101,7 +103,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
                 <a href="#reply">Trả lời tự động</a>
                 <a href="#shortcuts">Shortcuts</a>
             </nav>
-            <a class="jb-open" href="july-block.html" onclick="try{localStorage.setItem('july_name',this.closest('aside').querySelector('.an').textContent)}catch(e){}">July Block</a>
+            <a class="jb-open" href="july-block.html">July Block</a>
             <a class="back" data-ic="back" href="index.html#back" aria-label="Về trang chính">Trang chính</a>
         <button id="acb">Quản lý tài khoản</button><div class="me"><img id="me" alt=""><b class="an" style="margin-right:auto"></b><button id="dots" aria-label="Cài đặt">⋮</button></div>
 </aside>
@@ -1174,5 +1176,39 @@ $('#cfg').addEventListener('close', () => { const ui = saved && JSON.parse(saved
 </style>
 <script src="July-bot.js?v=3" charset="utf-8"></script>
 <script src="July-neya.js?v=4" charset="utf-8"></script>
+<script>
+(() => {
+  const b = document.querySelector('.jb-open');
+  if (!b) return;
+  const colors = ['#ff3b3b', '#ff9500', '#ffd60a', '#34c759', '#0a84ff', '#af52de'];
+  let busy = false;
+  addEventListener('pageshow', () => busy = false);
+  const spark = (css, frames, duration) => {
+    const p = document.body.appendChild(document.createElement('i'));
+    p.style.cssText = 'position:fixed;pointer-events:none;z-index:20;' + css;
+    p.animate(frames, { duration, easing: 'cubic-bezier(.19,1,.22,1)', fill: 'forwards' }).onfinish = () => p.remove();
+  };
+  b.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    b.animate([{ transform: 'scale(1)' }, { transform: 'scale(.8)' }, { transform: 'scale(1.25) rotate(-6deg)' },
+      { transform: 'scale(.95) rotate(4deg)' }, { transform: 'scale(1)' }], { duration: 550 });
+    // Vòng sáng lan ra
+    spark(`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border:3px solid #fff;border-radius:99px`,
+      [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(2.4)', opacity: 0 }], 550);
+    // Mảnh cầu vồng bắn tung toé
+    for (let k = 0; k < 36; k++) {
+      const a = k / 36 * Math.PI * 2, far = 50 + Math.random() * 80;
+      spark(`left:${x}px;top:${y}px;width:9px;height:9px;border-radius:3px;background:${colors[k % 6]}`,
+        [{ transform: 'translate(0,0) rotate(0)', opacity: 1 },
+         { transform: `translate(${Math.cos(a) * far}px,${Math.sin(a) * far + 25}px) rotate(320deg) scale(.3)`, opacity: 0 }], 650);
+    }
+    setTimeout(() => location.href = b.href, 550);
+  });
+})();
+</script>
 </body>
 </html>
