@@ -71,6 +71,19 @@ button:focus-visible{outline:3px solid var(--ink)}
 #jb .jb-quiz button.no{background:#b91c1c;border-color:#fca5a5}
 .jb-clock{width:70px;height:70px;margin:0 auto;display:grid;place-items:center;border-radius:50%;font-size:26px;font-weight:800}
 .jb-quiz b{display:block;min-height:28px;margin-top:16px;font-size:18px}
+#jb .lobby{margin-bottom:14px}
+#jb .invite{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#jb .invite img,#jb .foepic{width:36px;height:36px;border-radius:50%;object-fit:cover}
+#jb .invite span{flex:1}
+#jb .vs{display:none;text-align:center}#jb.duel .vs{display:block}#jb.duel .top>:not(.vs){display:none}
+#jb .vsbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+#jb .vsbar div{display:grid;overflow:hidden}#jb .vsbar div b{font-size:32px}
+#jb .clock{font-size:26px;color:var(--accent)}
+#jb .foe{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:5px;background:var(--board);border-radius:12px;margin:10px auto}
+#jb .foe i{aspect-ratio:1;border-radius:4px;background:var(--cell)}
+.jb-vs{position:fixed;inset:0;z-index:11;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.jb-vs b{font-size:52px;color:var(--accent)}
+@media(max-width:860px){#jb.duel .top{order:-1}#jb .foe{max-width:140px}}
 .jb-curtain{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:#ffd6e5}
 .jb-curtain div{display:flex;gap:8px}
 .jb-curtain i{width:34px;height:34px;border-radius:8px;box-shadow:inset 0 -5px #0004,inset 0 4px #fff5}
@@ -84,7 +97,7 @@ dlg.innerHTML = `<div class="wrap"><div class="play">
 <div class="bar"><button data-a="close">Thoát</button><b class="who"></b><button data-a="mute">Tắt nhạc</button></div>
 <p class="score">0</p><div class="sub" role="status"></div><div class="grid8"></div><div class="tray"></div>
 <div class="over" hidden><b>Hết chỗ đặt rồi!</b><button data-a="new">Chơi ván mới</button><div class="time"><i></i></div><button data-a="close">Thoát</button></div></div>
-<div class="top"><div class="yt"><div id="ytp"></div></div><p><button data-a="next">Đổi bài ngẫu nhiên</button></p><h2>Bảng xếp hạng</h2><div class="state"></div><ol></ol></div></div>`;
+<div class="top"><div class="lobby"><button data-a="invite">Tạo lời mời thách đấu</button><p class="msg" role="status"></p><h2>Phòng đang chờ</h2><div class="invites">Chưa có ai mời. Bấm nút trên để tạo phòng.</div></div><div class="vs"><div class="vsbar"><div><span>Bạn</span><b class="mine">0</b></div><b class="clock">5:00</b><div><span class="foename"></span><b class="theirs">0</b></div></div><img class="foepic" alt=""><div class="foe"></div><button data-a="give">Đầu hàng</button></div><div class="yt"><div id="ytp"></div></div><p><button data-a="next">Đổi bài ngẫu nhiên</button></p><h2>Bảng xếp hạng</h2><div class="state"></div><ol></ol></div></div>`;
 document.body.append(dlg);
 const q = s => dlg.querySelector(s);
 const grid = q('.grid8'), tray = q('.tray');
@@ -267,7 +280,7 @@ function showOver(show) {
 }
 
 // ---- Trạng thái ván chơi ----
-let g, user = null, timer, queue = Promise.resolve();
+let g, user = null, timer, queue = Promise.resolve(), duel = null;
 const key = () => 'july_block4_' + (user?.id || 'guest');
 const rnd = n => Math.random() * n | 0;
 const fits = (s, r, c) => SHAPES[s].every((row, y) => [...row].every((v, x) =>
@@ -324,7 +337,8 @@ function draw() {
     }
     return slot;
   }));
-  showOver(isOver());
+  showOver(!duel?.on && isOver());
+  if (duel?.on) q('.mine').textContent = g.score;
 }
 
 function shape(p, cls, size) {
@@ -343,7 +357,8 @@ function shape(p, cls, size) {
 // ---- Kéo thả ----
 function drag(e, i, slot) {
   e.preventDefault();
-  const p = g.pieces[i], size = cells[0].getBoundingClientRect().width, step = size + 2;
+  if (duel?.on && (duel.wait > 0 || duel.over)) return;
+  const game = g, p = g.pieces[i], size = cells[0].getBoundingClientRect().width, step = size + 2;
   const ghost = dlg.appendChild(shape(p, 'jb-drag', size));
   const w = SHAPES[p.s][0].length * step, h = SHAPES[p.s].length * step;
   const lift = e.pointerType === 'touch' ? 60 : 0;
@@ -368,7 +383,7 @@ function drag(e, i, slot) {
     removeEventListener('pointerup', end);
     removeEventListener('pointercancel', end);
     ghost.remove();
-    if (spot && ev.type === 'pointerup') place(i, ...spot); else draw();
+    if (spot && ev.type === 'pointerup' && g === game && !duel?.over) place(i, ...spot); else draw();
   };
   addEventListener('pointermove', move);
   addEventListener('pointerup', end);
@@ -403,7 +418,8 @@ function place(i, r, c) {
   if (n) setTheme(theme + 1); // ghi điểm thưởng hoặc dọn sạch thì đổi màu
   if (n) sfx.clear(n, clean);
   if (isOver()) sfx.over();
-  try { isOver() ? localStorage.removeItem(key()) : localStorage.setItem(key(), JSON.stringify(g)); } catch (e) {}
+  push();
+  if (!duel?.on) try { isOver() ? localStorage.removeItem(key()) : localStorage.setItem(key(), JSON.stringify(g)); } catch (e) {}
   clearTimeout(timer);
   timer = setTimeout(save, isOver() ? 0 : 1500);
 }
@@ -513,7 +529,7 @@ async function start() {
   showMe();
 }
 // Nếu trình duyệt chặn tự phát, lần chạm đầu tiên sẽ bật nhạc
-addEventListener('pointerdown', () => { if (ready) yt.playVideo(); }, { once: true });
+addEventListener('pointerdown', () => { if (ready && !duel?.on) yt.playVideo(); }, { once: true });
 let resume = false;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
@@ -610,7 +626,7 @@ const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.rando
 const nextWait = () => 60 + Math.random() * 61 | 0; // 1 đến 2 phút
 let deck = [], wait = nextWait();
 setInterval(() => { // chỉ đếm khi đang thật sự chơi
-  if (document.hidden || !g || isOver() || document.querySelector('.jb-quiz,.jb-curtain,.jb-drag')) return;
+  if (document.hidden || !g || duel?.on || isOver() || document.querySelector('.jb-quiz,.jb-curtain,.jb-drag')) return;
   if (--wait <= 0) ask();
 }, 1000);
 
@@ -638,6 +654,7 @@ function ask() {
   };
   paint(30);
   const tick = setInterval(() => {
+    if (!box.isConnected) return clearInterval(tick);
     const left = Math.max(0, 30 - (Date.now() - began) / 1000), n = Math.ceil(left);
     paint(left);
     if (n !== shown) { shown = n; if (n && n <= 5) tone(880, 0, .08); }
@@ -652,6 +669,7 @@ function ask() {
     buttons.forEach(x => x.disabled = true);
     if (b) { b.classList.add('pick'); tone(440, 0, .3); }
     setTimeout(() => {
+      if (!box.isConnected) return;
       const good = time < 30000 && b?.textContent.slice(3) === right;
       const points = good ? (time <= 10000 ? 120 : 100) : -50;
       buttons.find(x => x.textContent.slice(3) === right).classList.add('ok');
@@ -681,9 +699,144 @@ function ask() {
   buttons.forEach((b, i) => move(b, i % 2 ? '80px 0' : '-80px 0', 650 + i * 160));
 }
 
+// ---- Thách đấu 2 người ----
+const list = q('.invites'), note = q('.msg'), inviteBtn = q('[data-a=invite]'), foe = q('.foe');
+const foeCells = Array.from({ length: 64 }, () => foe.appendChild(document.createElement('i')));
+let veil = null, polling = false, ticks = 0;
+async function call(action, info = {}, id = duel?.id) {
+  const { data, error } = await window.sb.rpc('jb_duel', { action, duel: id || null, info });
+  if (error) throw error;
+  return data;
+}
+const who = () => ({ name: playerName(), avatar: myPic || null });
+const explain = e => /jb_duel/.test(e.message) ? 'Chưa chạy file july-block-duel.sql trong Supabase.' : e.message;
+const face = (img, name, src) => {
+  img.onerror = () => { img.onerror = null; img.src = letter(name); };
+  const url = src || letter(name);
+  if (img.getAttribute('src') !== url) img.src = url;
+};
+
+async function poll() {
+  if (polling || duel?.over || !user || !window.sb || !g) return;
+  polling = true;
+  try {
+    if (duel) {
+      const state = await call('sync', duel.on ? { score: g.score, board: g.board, dead: isOver() } : {});
+      if (duel && state?.id === duel.id) render(state);
+    } else if (ticks++ % 3 === 0) {
+      const items = await call('list');
+      if (!duel) showInvites(items);
+    }
+  } catch (e) { note.textContent = explain(e); }
+  polling = false;
+}
+function push() { if (duel?.on) poll(); }
+setInterval(poll, 1000);
+
+function showInvites(items) {
+  note.textContent = '';
+  const sign = items.map(x => x.id).join();
+  if (list.dataset.sign === sign) return; // không vẽ lại khi danh sách không đổi, tránh bấm hụt
+  list.dataset.sign = sign;
+  if (!items.length) return list.replaceChildren('Chưa có ai mời. Bấm nút trên để tạo phòng.');
+  list.replaceChildren(...items.map(x => {
+    const row = Object.assign(document.createElement('div'), { className: 'invite' });
+    const img = Object.assign(document.createElement('img'), { alt: '' });
+    face(img, x.name, x.avatar);
+    const join = Object.assign(document.createElement('button'), { textContent: 'Tham gia' });
+    join.dataset.a = 'join';
+    join.dataset.id = x.id;
+    row.append(img, Object.assign(document.createElement('span'), { textContent: x.name }), join);
+    return row;
+  }));
+}
+
+function showVeil(title, detail, done) {
+  veil ||= dlg.appendChild(Object.assign(document.createElement('div'), { className: 'jb-vs' }));
+  veil.replaceChildren(Object.assign(document.createElement('b'), { textContent: title }),
+    Object.assign(document.createElement('span'), { textContent: detail }));
+  if (done) {
+    const back = Object.assign(document.createElement('button'), { textContent: 'Về chơi thường' });
+    back.dataset.a = 'back';
+    veil.append(back);
+  }
+}
+
+function startDuel() {
+  save(); // lưu ván đang chơi dở
+  duel.on = true;
+  dlg.classList.add('duel');
+  q('.jb-quiz')?.remove();
+  if (ready) yt.pauseVideo();
+  newGame();
+}
+
+function render(st) {
+  if (!st.on) return;
+  if (!duel.on) startDuel();
+  duel.wait = st.wait;
+  duel.over = !!st.result;
+  const them = st.them || {}, me = st.me || {}, left = Math.ceil(st.left);
+  q('.clock').textContent = `${left / 60 | 0}:${String(left % 60).padStart(2, '0')}`;
+  q('.theirs').textContent = them.score || 0;
+  q('.foename').textContent = them.name || 'Đối thủ';
+  face(q('.foepic'), them.name || '?', them.avatar);
+  foeCells.forEach((el, i) => { const v = them.board?.[i]; el.style.background = v == null ? '' : COLORS[v]; });
+  if (st.result) {
+    const why = me.dead ? 'Bạn hết chỗ đặt trước. ' : them.dead ? 'Đối thủ hết chỗ đặt trước. ' : '';
+    showVeil({ win: 'Bạn thắng!', lose: 'Bạn thua', draw: 'Hoà' }[st.result], `${why}Điểm: ${me.score || 0} - ${them.score || 0}`, true);
+    st.result === 'lose' ? sfx.over() : sfx.clear(4);
+  } else if (st.wait > 0) showVeil(Math.ceil(st.wait), 'Trận đấu sắp bắt đầu');
+  else { veil?.remove(); veil = null; }
+}
+
+function resetLobby() {
+  duel = null;
+  inviteBtn.textContent = 'Tạo lời mời thách đấu';
+  note.textContent = '';
+  list.replaceChildren();
+  delete list.dataset.sign;
+}
+function endDuel() {
+  save();
+  resetLobby();
+  veil?.remove(); veil = null;
+  dlg.classList.remove('duel');
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem(key())); } catch (e) {}
+  if (old?.board) { g = old; setTheme(0); draw(); } else newGame();
+  board();
+  if (ready) yt.playVideo();
+}
+
+async function duelClick(a, el) {
+  if (a === 'back') return endDuel();
+  if (!['invite', 'join', 'give'].includes(a)) return;
+  if (!user) { note.textContent = 'Đăng nhập ở Trang chính để thách đấu.'; return; }
+  try {
+    if (a === 'invite') {
+      if (duel) { await call('leave'); resetLobby(); return; }
+      const st = await call('create', who());
+      duel = { id: st.id };
+      inviteBtn.textContent = 'Huỷ lời mời';
+      note.textContent = 'Đang chờ người khác bấm Tham gia…';
+      list.replaceChildren();
+      delete list.dataset.sign;
+    } else if (a === 'join') {
+      const id = el.dataset.id;
+      if (duel) { await call('leave'); resetLobby(); }
+      const st = await call('join', who(), id);
+      duel = { id: st.id };
+      render(st);
+    } else if (duel) render(await call('leave'));
+  } catch (e) { note.textContent = explain(e); }
+}
+
 dlg.onclick = async e => {
   const a = e.target.dataset.a;
+  duelClick(a, e.target);
   if (a === 'close') {
+    if (duel) await Promise.race([call('leave'), new Promise(r => setTimeout(r, 2000))]).catch(() => {}); // thoát giữa trận là thua
     await Promise.race([save(), new Promise(r => setTimeout(r, 2000))]);
     if (!calm.matches) await curtain().animate([circle(0), circle(150)], { duration: 550, easing: smooth, fill: 'forwards' }).finished;
     location.href = 'dashboard.html';
