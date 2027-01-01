@@ -247,16 +247,16 @@ function explode() {
   [880, 660, 440, 220, 110].forEach((f, i) => tone(f, i * .12, .6, 'sawtooth', .12, f / 2));
   if (calm.matches) return;
   rainbow();
-  from.forEach(({ r, c }, i) => {
+  from.filter((_, i) => i % 2 === 0).forEach(({ r, c }, i) => { // nhẹ máy: còn 32 mảnh
     const color = c === null ? `hsl(${i * 23 % 360} 100% 60%)` : COLORS[c];
     const x = Math.random() * innerWidth - r.left, y = Math.random() * innerHeight - r.top;
     const piece = bit(r.left, r.top, r.width, color);
-    piece.style.boxShadow = `0 0 18px ${color}`;
+    
     play(piece, [
-      { translate: '0 0', scale: 1, opacity: 1, filter: 'hue-rotate(0deg)' },
-      { translate: `${x}px ${y}px`, rotate: `${Math.random() * 720 - 360}deg`, scale: 1.3, opacity: 1, filter: 'hue-rotate(240deg)', offset: .6 },
-      { translate: `${x * 1.1}px ${y + 180}px`, rotate: '540deg', scale: 0, opacity: 0, filter: 'hue-rotate(360deg)' }
-    ], { duration: 2200, delay: i % 8 * 25, easing: 'cubic-bezier(.16,.8,.3,1)' });
+      { translate: '0 0', scale: 1, opacity: 1 },
+      { translate: `${x}px ${y}px`, rotate: `${Math.random() * 720 - 360}deg`, scale: 1.3, opacity: 1, offset: .6 },
+      { translate: `${x * 1.1}px ${y + 180}px`, rotate: '540deg', scale: 0, opacity: 0 }
+    ], { duration: 1500, delay: 0, easing: 'cubic-bezier(.16,.8,.3,1)' });
   });
 }
 // Khối neon: nhiễu glitch khắp màn hình
@@ -283,7 +283,7 @@ function milestone() {
   explode();
   if (calm.matches) return;
   const r = tray.getBoundingClientRect(), colors = ['#ff3b3b', '#ff9500', '#e6a800', '#34c759', '#0a84ff', '#af52de'];
-  for (let i = 0; i < 28; i++) {
+  for (let i = 0; i < 8; i++) {
     const note = dlg.appendChild(document.createElement('span'));
     note.textContent = '♪♫♩♬'[i % 4];
     note.setAttribute('aria-hidden', 'true');
