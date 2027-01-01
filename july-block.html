@@ -12,7 +12,7 @@
 <script>
 (() => {
 // NHẠC: mã video YouTube (phần sau youtu.be/)
-const TRACKS = ['Jr275pPo5uI', '1k6kScG-kcI', 'qXFCaQgb28k'];
+const TRACKS = ['Jr275pPo5uI', '1k6kScG-kcI', 'qXFCaQgb28k', 'gJAbDSse5WM', '9UcQ7ddVjoc', 'LIKOvbJ-DZg', 'INJuqE_34eQ', 'vLa5jvCJMGk', '4jjOH2FR6-E', 'cthtCRmTcgA', 'XoFALjTUXhw', 'U8VQmgHMngk', 'UsFJPMMu-V0', 'bIyMrhZL2Qk', 'RuiwVCkePUM', 'fpZ6x1bERnY', 'ox-2HnPO1ng', 'Vm5AhyHJCPU'];
 const N = 8, COLORS = ['#ff5d73', '#ffb020', '#31c48d', '#3fa7ff', '#a77bff'];
 const SHAPES = ['1', '11', '111', '1111', '11111', '1|1', '1|1|1', '1|1|1|1', '1|1|1|1|1', '11|11', '111|111', '11|11|11', '111|111|111',
   '10|11', '01|11', '11|10', '11|01', '100|100|111', '001|001|111', '111|100|100', '111|001|001', '111|010', '010|111', '10|11|10', '01|11|01',
@@ -40,6 +40,8 @@ button:focus-visible{outline:3px solid var(--ink)}
 #jb .mini i{width:14px;height:14px;border-radius:4px}
 .jb-drag{position:fixed;pointer-events:none;z-index:9}.jb-drag i{border-radius:5px}
 #jb .top{width:min(340px,100%)}
+#jb .who{display:flex;align-items:center;gap:8px}
+#jb .who img{width:32px;height:32px;border-radius:50%;object-fit:cover}
 #jb li img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
 #jb li{align-items:center;display:flex;gap:10px;padding:8px 10px;border-radius:8px}
 #jb li.me{background:#ffffffb3}#jb li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -56,7 +58,11 @@ button:focus-visible{outline:3px solid var(--ink)}
 #jb .yt{height:200px;border-radius:12px;overflow:hidden;background:#000}#jb [hidden]{display:none}
 .jb-fx{position:fixed;pointer-events:none;z-index:8;border-radius:5px}
 .jb-word{position:fixed;pointer-events:none;z-index:10;translate:-50% -50%;text-align:center;white-space:nowrap;font-weight:800;font-size:clamp(34px,11vw,56px);color:#ffd35c;paint-order:stroke fill;-webkit-text-stroke:6px #7a2d00;text-shadow:0 6px 0 #7a2d00,0 0 26px #ffb020}
-.jb-word small{display:block;font-size:.5em;color:#fff}`;
+.jb-word small{display:block;font-size:.5em;color:#fff}
+.jb-curtain{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:#ffd6e5}
+.jb-curtain div{display:flex;gap:8px}
+.jb-curtain i{width:34px;height:34px;border-radius:8px;box-shadow:inset 0 -5px #0004,inset 0 4px #fff5}
+.jb-curtain b{font-size:40px;font-weight:800;color:#c2185b}`;
 document.head.append(css);
 
 const dlg = document.createElement('main');
@@ -153,6 +159,39 @@ function effects(placed, gone, lines, bonus, clean) {
     const r = grid.getBoundingClientRect();
     COLORS.forEach((c, i) => burst(r.left + r.width / 2, r.top + r.height / 2, c, 16, r.width / 2, i * 90));
   }
+}
+
+// ---- Chuyển trang ----
+const smooth = 'cubic-bezier(.19,1,.22,1)';
+function curtain() {
+  const d = document.body.appendChild(document.createElement('div'));
+  d.className = 'jb-curtain';
+  d.setAttribute('aria-hidden', 'true');
+  const row = d.appendChild(document.createElement('div'));
+  COLORS.forEach(c => row.appendChild(document.createElement('i')).style.background = c);
+  d.append(Object.assign(document.createElement('b'), { textContent: 'July Block' }));
+  return d;
+}
+const circle = size => ({ clipPath: `circle(${size}% at 50% 50%)` });
+function intro() {
+  if (calm.matches) return;
+  const d = curtain();
+  d.querySelectorAll('i').forEach((el, k) => el.animate([
+    { translate: '0 -70px', rotate: '-90deg', opacity: 0 }, { translate: '0 10px', opacity: 1, offset: .7 }, { translate: '0 0', rotate: '0deg', opacity: 1 }
+  ], { duration: 500, delay: k * 90, fill: 'backwards' }));
+  d.animate([circle(150), circle(0)], { duration: 750, delay: 1000, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' })
+    .onfinish = () => d.remove();
+  const rise = (el, delay) => el.animate([{ opacity: 0, translate: '0 34px' }, { opacity: 1, translate: '0 0' }],
+    { duration: 700, delay, easing: smooth, fill: 'backwards' });
+  rise(q('.bar'), 1250);
+  rise(q('.score'), 1350);
+  rise(grid, 1400);
+  // Các ô hiện dần theo đường chéo
+  cells.forEach((el, i) => el.animate([
+    { scale: 0, rotate: '-45deg', opacity: 0 }, { scale: 1.18, opacity: 1, offset: .7 }, { scale: 1, rotate: '0deg', opacity: 1 }
+  ], { duration: 500, delay: 1550 + (i % N + (i / N | 0)) * 70, fill: 'backwards' }));
+  rise(tray, 2600);
+  rise(q('.top'), 2800);
 }
 
 // ---- Nhạc YouTube ----
@@ -359,10 +398,45 @@ function place(i, r, c) {
 
 // ---- Supabase ----
 let profileName = '', profileAvatar = '';
-const avatar = () => {
+let myPic = '';
+const thumb = src => new Promise((ok, fail) => {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 96;
+    const k = Math.max(96 / img.width, 96 / img.height), w = img.width * k, h = img.height * k;
+    c.getContext('2d').drawImage(img, (96 - w) / 2, (96 - h) / 2, w, h);
+    try { ok(c.toDataURL('image/jpeg', .82)); } catch (e) { fail(e); }
+  };
+  img.onerror = fail;
+  img.src = src;
+});
+async function loadAvatar() {
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const dc = read('mh_discord_profile_v1');
+  const isDc = read('mh_demo_session_v1')?.method === 'Discord' && dc;
+  const custom = isDc ? (read('mh_discord_custom_v1') || {})[dc.id] || {} : {};
   const m = user?.user_metadata || {};
-  return profileAvatar || m.avatar_url || m.picture || '';
-};
+  let src = isDc ? custom.avatar || dc.avatarUrl : profileAvatar || m.avatar_url || m.picture;
+  if (!src) return '';
+  if (!/^(https?:|data:)/i.test(src)) {
+    const res = await window.sb?.storage.from('user-assets').createSignedUrl(src, 3600);
+    src = res?.data?.signedUrl;
+    if (!src) return '';
+  }
+  return thumb(src).catch(() => src);
+}
+async function showMe() {
+  try { myPic = await loadAvatar(); } catch (e) {}
+  const img = Object.assign(document.createElement('img'), { alt: '', src: myPic || letter(playerName()) });
+  img.onerror = () => { img.onerror = null; img.src = letter(playerName()); };
+  q('.who').replaceChildren(img, playerName());
+  if (user && myPic.startsWith('data:')) {
+    await window.sb.from('july_block_games').update({ avatar: myPic }).eq('user_id', user.id);
+    await board();
+  }
+}
 const letter = name => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#8a4a68"/><text x="32" y="43" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">${([...name][0] || '?').toUpperCase().replace(/[<>&]/, '?')}</text></svg>`);
 const playerName = () => {
   if (!user) return 'Khách';
@@ -373,10 +447,14 @@ const playerName = () => {
 function save() {
   clearTimeout(timer);
   if (!window.sb || !user || !g?.score) return queue;
-  const row = { id: g.id, user_id: user.id, name: playerName(), avatar: /^https?:/.test(avatar()) ? avatar() : null, score: g.score, lines: g.lines, max_combo: g.best,
+  const row = { id: g.id, user_id: user.id, name: playerName(), avatar: myPic || null, score: g.score, lines: g.lines, max_combo: g.best,
     seconds: Math.round((Date.now() - g.start) / 1000), finished: isOver(), updated_at: new Date().toISOString() };
   return queue = queue.then(async () => {
-    const { error } = await window.sb.from('july_block_games').upsert(row);
+    let { error } = await window.sb.from('july_block_games').upsert(row);
+    if (error && /avatar/.test(error.message)) { // chưa chạy SQL mới: vẫn lưu điểm
+      const { avatar, ...rest } = row;
+      ({ error } = await window.sb.from('july_block_games').upsert(rest));
+    }
     if (error) q('.state').textContent = 'Chưa lưu được điểm: ' + error.message;
     else await board();
   }).catch(() => { q('.state').textContent = 'Mất mạng, chưa lưu được điểm.'; });
@@ -384,14 +462,21 @@ function save() {
 
 async function board() {
   if (!window.sb || !user) { q('.state').textContent = 'Đăng nhập ở Trang chính để lưu điểm và đua top.'; q('ol').replaceChildren(); return; }
-  const { data, error } = await window.sb.from('july_block_leaderboard').select('*').order('best', { ascending: false }).limit(20);
+  const { data, error } = await window.sb.from('july_block_leaderboard').select('*').order('best', { ascending: false }).limit(10);
   q('.state').textContent = error ? 'Không tải được bảng xếp hạng: ' + error.message : data.length ? '' : 'Chưa ai có điểm. Bạn mở hàng nhé!';
-  q('ol').replaceChildren(...(data || []).map((x, i) => {
+  // Ảnh là đường dẫn trong kho user-assets thì đổi thành link xem được
+  const rows = await Promise.all((data || []).map(async x => {
+    let pic = (x.is_me && myPic) || x.avatar;
+    if (pic && !/^(https?:|data:)/i.test(pic))
+      pic = (await window.sb.storage.from('user-assets').createSignedUrl(pic, 3600)).data?.signedUrl;
+    return { ...x, pic };
+  }));
+  q('ol').replaceChildren(...rows.map((x, i) => {
     const li = document.createElement('li');
     if (x.is_me) li.className = 'me';
     const img = Object.assign(document.createElement('img'), { alt: '', referrerPolicy: 'no-referrer' });
     img.onerror = () => { img.onerror = null; img.src = letter(x.name); };
-    img.src = x.avatar || letter(x.name);
+    img.src = x.pic || letter(x.name);
     li.append(Object.assign(document.createElement('b'), { textContent: i + 1 }), img,
       Object.assign(document.createElement('span'), { textContent: x.name }),
       Object.assign(document.createElement('b'), { textContent: x.best }));
@@ -413,6 +498,7 @@ async function start() {
   try { old = JSON.parse(localStorage.getItem(key())); } catch (e) {}
   if (old?.board) { g = old; draw(); save(); } else newGame();
   board();
+  showMe();
 }
 // Nếu trình duyệt chặn tự phát, lần chạm đầu tiên sẽ bật nhạc
 addEventListener('pointerdown', () => { if (ready) yt.playVideo(); }, { once: true });
@@ -428,12 +514,16 @@ dlg.onclick = async e => {
   const a = e.target.dataset.a;
   if (a === 'close') {
     await Promise.race([save(), new Promise(r => setTimeout(r, 2000))]);
+    if (!calm.matches) await curtain().animate([circle(0), circle(150)], { duration: 550, easing: smooth, fill: 'forwards' }).finished;
     location.href = 'dashboard.html';
   }
   if (a === 'new') { save(); newGame(); }
   if (a === 'next') music();
   if (a === 'mute') { muted = !muted; if (ready) muted ? yt.mute() : yt.unMute(); e.target.textContent = muted ? 'Bật nhạc' : 'Tắt nhạc'; }
 };
+// Bấm nút Back quay lại thì bỏ tấm che của lần thoát trước
+addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.jb-curtain').forEach(d => d.remove()); });
+intro();
 start();
 })();
 </script>
