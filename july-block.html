@@ -89,6 +89,20 @@ button:focus-visible{outline:3px solid var(--ink)}
 .jb-curtain div{display:flex;gap:8px}
 .jb-curtain i{width:34px;height:34px;border-radius:8px;box-shadow:inset 0 -5px #0004,inset 0 4px #fff5}
 .jb-curtain b{font-size:40px;font-weight:800;color:#c2185b}
+.jb-make{width:min(380px,92vw);border:0;border-radius:20px;padding:20px;background:var(--cell);color:var(--ink)}
+.jb-make::backdrop{background:#2b1a3399}
+.jb-make h2{margin:0;font-size:20px}
+.jb-make fieldset{border:0;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jb-make legend{font-weight:700;margin-bottom:6px}
+.jb-make fieldset label{position:relative;cursor:pointer}
+.jb-make fieldset input{position:absolute;opacity:0}
+.jb-make fieldset span{display:block;text-align:center;padding:10px 4px;border-radius:10px;background:var(--board);font-weight:700;box-shadow:inset 0 -4px #0002}
+.jb-make input:checked+span{background:var(--accent);color:#fff}
+.jb-make input:focus-visible+span{outline:3px solid var(--ink)}
+.jb-make .nt{display:block;margin-top:14px;font-weight:700}
+.jb-make .nt input{width:100%;font:inherit;padding:10px;border:2px solid var(--board);border-radius:10px}
+.jb-make p{display:flex;gap:8px;justify-content:flex-end;margin:16px 0 0}
+#jb .invite span small{display:block;overflow-wrap:anywhere}
 /* ---- Bố cục mới: mỗi chức năng một khung riêng ---- */
 #jb .wrap{max-width:1080px;display:grid;gap:16px;align-items:start;justify-content:center;grid-template-columns:260px minmax(0,420px) 300px;grid-template-rows:auto 1fr;grid-template-areas:"lobby play rank" "music play rank"}
 #jb .top{display:contents}
@@ -123,6 +137,15 @@ dlg.innerHTML = `<div class="wrap"><div class="play">
 <div class="over" hidden><b>Hết chỗ đặt rồi!</b><button data-a="new">Chơi ván mới</button><div class="time"><i></i></div><button data-a="close">Thoát</button></div></div>
 <div class="top"><div class="lobby"><button data-a="invite">Tạo lời mời thách đấu</button><p class="msg" role="status"></p><h2>Phòng đang chờ</h2><div class="invites">Chưa có ai mời. Bấm nút trên để tạo phòng.</div></div><div class="vs"><div class="vsbar"><div><span>Bạn</span><b class="mine">0</b></div><b class="clock">5:00</b><div><span class="foename"></span><b class="theirs">0</b></div></div><img class="foepic" alt=""><div class="foe"></div><button data-a="give">Đầu hàng</button></div><div class="music"><div class="yt"><div id="ytp"></div></div><p><button data-a="next">Đổi bài ngẫu nhiên</button></p></div><div class="rank"><h2>Bảng xếp hạng</h2><div class="state"></div><ol></ol></div></div></div>`;
 document.body.append(dlg);
+const LEVEL = { easy: 'Dễ', normal: 'Thường', hard: 'Khó' };
+const radios = (name, list, on) => list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('');
+const make = dlg.appendChild(Object.assign(document.createElement('dialog'), { className: 'jb-make' }));
+make.innerHTML = `<form><h2>Tạo phòng thách đấu</h2>
+<fieldset><legend>Độ khó</legend>${radios('level', Object.entries(LEVEL), 'normal')}</fieldset>
+<fieldset><legend>Thời gian</legend>${radios('minutes', [['2', '2 phút'], ['5', '5 phút'], ['10', '10 phút']], '5')}</fieldset>
+<label class="nt">Ghi chú<input name="note" maxlength="80" placeholder="Ví dụ: ai thua mời trà sữa"></label>
+<p><button type="button" data-a="cancel">Huỷ</button><button data-a="send">Gửi lời mời</button></p></form>`;
+make.querySelector('form').onsubmit = e => e.preventDefault();
 const q = s => dlg.querySelector(s);
 const grid = q('.grid8'), tray = q('.tray');
 const cells = Array.from({ length: N * N }, () => grid.appendChild(Object.assign(document.createElement('div'), { className: 'c' })));
@@ -403,12 +426,12 @@ const blast = k => {
 };
 
 // Phát 4 hình: xếp thử từng hình lên bản sao của bàn, nên luôn tồn tại ít nhất một cách đặt hết cả bộ
-function deal(board) {
+function deal(board, level = duel?.on ? duel.level : 'normal') {
   let sim = [...board];
   // Mỗi bộ mới: 20% có 1 khối bom, 5% có 1 khối cầu vồng
   const special = [], at = rnd(4);
-  if (Math.random() < .2) special[at] = 'bomb';
-  if (Math.random() < .05) special[(at + 1 + rnd(3)) % 4] = 'rainbow';
+  if (Math.random() < ({ easy: .35, hard: .08 }[level] ?? .2)) special[at] = 'bomb';
+  if (Math.random() < ({ easy: .1, hard: 0 }[level] ?? .05)) special[(at + 1 + rnd(3)) % 4] = 'rainbow';
   const set = [0, 1, 2, 3].map(j => {
     if (special[j]) {
       const empty = sim.flatMap((v, k) => v === null ? [k] : []), k = empty[rnd(empty.length)];
@@ -423,7 +446,10 @@ function deal(board) {
         if (shp.every((row, y) => [...row].every((v, x) => v === '0' || sim[(r + y) * N + c + x] === null))) spots.push([r, c]);
       if (spots.length) options.push({ s, spots });
     });
-    const { s, spots } = options[rnd(options.length)], [r, c] = spots[rnd(spots.length)];
+    const size = o => SHAPES[o.s].join('').split('1').length - 1;
+    const fav = level === 'easy' ? options.filter(o => size(o) <= 3) : level === 'hard' ? options.filter(o => size(o) >= 4) : [];
+    const pool = fav.length && Math.random() < .75 ? fav : options;
+    const { s, spots } = pool[rnd(pool.length)], [r, c] = spots[rnd(spots.length)];
     SHAPES[s].forEach((row, y) => [...row].forEach((v, x) => { if (v === '1') sim[(r + y) * N + c + x] = 0; }));
     const full = new Set();
     for (let a = 0; a < N; a++) {
@@ -616,7 +642,7 @@ const playerName = () => {
 
 function save() {
   clearTimeout(timer);
-  if (!window.sb || !user || !g?.score) return queue;
+  if (!window.sb || !user || !g?.score || (duel?.on && duel.level === 'easy')) return queue;
   const row = { id: g.id, user_id: user.id, name: playerName(), avatar: myPic || null, score: g.score, lines: g.lines, max_combo: g.best,
     seconds: Math.round((Date.now() - g.start) / 1000), finished: isOver(), updated_at: new Date().toISOString() };
   return queue = queue.then(async () => {
@@ -768,7 +794,7 @@ const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.rando
 const nextWait = () => 120; // đúng 2 phút chơi là có câu hỏi
 let deck = [], wait = nextWait();
 setInterval(() => { // chỉ đếm khi đang thật sự chơi
-  if (document.hidden || !g || duel?.on || isOver() || document.querySelector('.jb-quiz,.jb-curtain,.jb-drag')) return;
+  if (document.hidden || !g || duel?.on || isOver() || document.querySelector('.jb-quiz,.jb-curtain,.jb-drag,.jb-make[open]')) return;
   if (--wait <= 0) ask();
 }, 1000);
 
@@ -847,12 +873,12 @@ const list = q('.invites'), note = q('.msg'), inviteBtn = q('[data-a=invite]'), 
 const foeCells = Array.from({ length: 64 }, () => foe.appendChild(document.createElement('i')));
 let veil = null, polling = false, ticks = 0;
 async function call(action, info = {}, id = duel?.id) {
-  const { data, error } = await window.sb.rpc('jb_duel', { action, duel: id || null, info });
+  const { data, error } = await window.sb.rpc('jb_duel2', { action, duel: id || null, info });
   if (error) throw error;
   return data;
 }
 const who = () => ({ name: playerName(), avatar: myPic || null });
-const explain = e => /jb_duel/.test(e.message) ? 'Chưa chạy file july-block-duel.sql trong Supabase.' : e.message;
+const explain = e => /jb_duel/.test(e.message) ? 'Chưa chạy file july-block-duel2.sql trong Supabase.' : e.message;
 const face = (img, name, src) => {
   img.onerror = () => { img.onerror = null; img.src = letter(name); };
   const url = src || letter(name);
@@ -889,7 +915,10 @@ function showInvites(items) {
     const join = Object.assign(document.createElement('button'), { textContent: 'Tham gia' });
     join.dataset.a = 'join';
     join.dataset.id = x.id;
-    row.append(img, Object.assign(document.createElement('span'), { textContent: x.name }), join);
+    const text = Object.assign(document.createElement('span'), { textContent: x.name });
+    text.append(Object.assign(document.createElement('small'), { textContent: `${x.minutes} phút, độ khó ${LEVEL[x.level]}` }));
+    if (x.note) text.append(Object.assign(document.createElement('small'), { textContent: `Ghi chú: ${x.note}` }));
+    row.append(img, text, join);
     return row;
   }));
 }
@@ -916,6 +945,7 @@ function startDuel() {
 
 function render(st) {
   if (!st.on) return;
+  duel.level = st.level;
   if (!duel.on) startDuel();
   duel.wait = st.wait;
   duel.over = !!st.result;
@@ -929,7 +959,7 @@ function render(st) {
     const why = me.dead ? 'Bạn hết chỗ đặt trước. ' : them.dead ? 'Đối thủ hết chỗ đặt trước. ' : '';
     showVeil({ win: 'Bạn thắng!', lose: 'Bạn thua', draw: 'Hoà' }[st.result], `${why}Điểm: ${me.score || 0} - ${them.score || 0}`, true);
     st.result === 'lose' ? sfx.over() : sfx.clear(4);
-  } else if (st.wait > 0) showVeil(Math.ceil(st.wait), 'Trận đấu sắp bắt đầu');
+  } else if (st.wait > 0) showVeil(Math.ceil(st.wait), `${st.minutes} phút, độ khó ${LEVEL[st.level]}${st.note ? '. ' + st.note : ''}`);
   else { veil?.remove(); veil = null; }
 }
 
@@ -954,12 +984,16 @@ function endDuel() {
 
 async function duelClick(a, el) {
   if (a === 'back') return endDuel();
-  if (!['invite', 'join', 'give'].includes(a)) return;
+  if (!['invite', 'send', 'cancel', 'join', 'give'].includes(a)) return;
+  if (a === 'cancel') return make.close();
   if (!user) { note.textContent = 'Đăng nhập ở Trang chính để thách đấu.'; return; }
   try {
-    if (a === 'invite') {
-      if (duel) { await call('leave'); resetLobby(); return; }
-      const st = await call('create', who());
+    if (a === 'invite' && duel) { await call('leave'); resetLobby(); }
+    else if (a === 'invite') make.showModal();
+    else if (a === 'send') {
+      const f = new FormData(make.querySelector('form'));
+      const st = await call('create', { ...who(), level: f.get('level'), minutes: +f.get('minutes'), note: f.get('note').trim() });
+      make.close();
       duel = { id: st.id };
       inviteBtn.textContent = 'Huỷ lời mời';
       note.textContent = 'Đang chờ người khác bấm Tham gia…';
@@ -972,7 +1006,7 @@ async function duelClick(a, el) {
       duel = { id: st.id };
       render(st);
     } else if (duel) render(await call('leave'));
-  } catch (e) { note.textContent = explain(e); }
+  } catch (e) { make.close(); note.textContent = explain(e); }
 }
 
 dlg.onclick = async e => {
