@@ -178,17 +178,49 @@ function word(title, detail) {
     { scale: 1.1, opacity: 0, transform: 'translateY(-60px)' }
   ], { duration: 1300 });
 }
-function effects(placed, gone, lines, bonus, clean) {
-  if (lines) {
-    const title = clean ? 'All Clear!' : ['Good!', 'Great!', 'Excellent!', 'Unbelievable!'][Math.min(lines, 4) - 1];
-    word(title, (g.combo > 1 ? `Combo x${g.combo}  ` : '') + `+${bonus}`);
+// Dải cầu vồng chạy ngang qua bàn chơi
+function rainbow() {
+  if (calm.matches) return;
+  const r = grid.getBoundingClientRect();
+  const box = dlg.appendChild(document.createElement('div'));
+  box.style.cssText = `position:fixed;pointer-events:none;z-index:8;overflow:hidden;border-radius:12px;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  const band = box.appendChild(document.createElement('i'));
+  band.style.cssText = 'position:absolute;top:0;bottom:0;left:0;width:200%;opacity:.8;background:linear-gradient(110deg,transparent 10%,#ff3b3b 22%,#ff9500 32%,#ffd60a 42%,#34c759 52%,#0a84ff 64%,#af52de 76%,transparent 90%)';
+  band.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(50%)' }],
+    { duration: 1300, easing: 'ease-in-out', fill: 'both' }).onfinish = () => box.remove();
+}
+
+// Đạt 1000 điểm: nốt nhạc bay lên phía dưới bảng (mỗi ván một lần)
+function milestone() {
+  if (g.noted || g.score < 1000) return;
+  g.noted = true;
+  if (calm.matches) return;
+  const r = tray.getBoundingClientRect(), colors = ['#ff3b3b', '#ff9500', '#e6a800', '#34c759', '#0a84ff', '#af52de'];
+  for (let i = 0; i < 28; i++) {
+    const note = dlg.appendChild(document.createElement('span'));
+    note.textContent = '♪♫♩♬'[i % 4];
+    note.setAttribute('aria-hidden', 'true');
+    note.style.cssText = `position:fixed;pointer-events:none;z-index:8;font-size:${22 + Math.random() * 20}px;color:${colors[i % 6]};left:${r.left + Math.random() * (r.width - 30)}px;top:${r.bottom - 40}px`;
+    const sway = (Math.random() - .5) * 60;
+    note.animate([
+      { transform: 'translate(0,0) rotate(-15deg)', opacity: 0 },
+      { transform: `translate(${sway}px,-40px) rotate(15deg)`, opacity: 1, offset: .3 },
+      { transform: `translate(${-sway}px,${-r.height}px) rotate(-10deg)`, opacity: 0 }
+    ], { duration: 1600 + Math.random() * 800, delay: i * 110, easing: 'ease-out', fill: 'both' }).onfinish = () => note.remove();
+  }
+}
+
+function effects(placed, gone, lines, bonus, clean, done, type) {
+  if (lines || done || type) {
+    const title = clean ? 'All Clear!' : type ? (type === 'bomb' ? 'Boom!' : 'Cầu vồng!') : done ? 'Good job!' : ['Good!', 'Great!', 'Excellent!', 'Unbelievable!'][Math.min(lines, 4) - 1];
+    word(title, bonus ? (g.combo > 1 ? `Combo x${g.combo}  ` : '') + `+${bonus}` : '');
   }
   if (calm.matches) return;
   // Ô vừa đặt nảy lên và loé sáng
   placed.filter(k => g.board[k] !== null).forEach((k, j) => cells[k].animate([
     { scale: 1.35, filter: 'brightness(2)' }, { scale: .88, offset: .6 }, { scale: 1, filter: 'brightness(1)' }
   ], { duration: 340, delay: j * 30, easing: 'ease-out' }));
-  if (!lines) return;
+  if (!gone.length) return;
   // Ô bị dọn loé trắng, co lại rồi vỡ vụn lần lượt
   gone.forEach(([k, color], j) => {
     const r = cells[k].getBoundingClientRect(), delay = j * 18;
@@ -265,7 +297,17 @@ function music() {
 }
 
 // ---- Âm thanh (tạo bằng Web Audio, không cần file) ----
-let ac;
+let ac, bus;
+// Đường tiếng chung: lọc bớt chói, thêm chút vang và giữ âm lượng đều
+function makeBus() {
+  const input = ac.createGain(), soft = ac.createBiquadFilter(), comp = ac.createDynamicsCompressor();
+  const echo = ac.createDelay(), back = ac.createGain(), wet = ac.createGain();
+  soft.type = 'lowpass'; soft.frequency.value = 3800;
+  echo.delayTime.value = .13; back.gain.value = .28; wet.gain.value = .3;
+  input.connect(soft); soft.connect(comp); comp.connect(ac.destination);
+  soft.connect(echo); echo.connect(back).connect(echo); echo.connect(wet).connect(comp);
+  return input;
+}
 function tone(freq, at, dur, type = 'triangle', vol = .25, slide) {
   try {
     ac ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -273,13 +315,53 @@ function tone(freq, at, dur, type = 'triangle', vol = .25, slide) {
     const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + at;
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    v.gain.setValueAtTime(.001, t); v.gain.linearRampToValueAtTime(vol, t + .015); // vào tiếng từ từ cho đỡ gắt
+    v.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(v).connect(bus ||= makeBus()); o.start(t); o.stop(t + dur);
+  } catch (e) {}
+}
+// Tiếng đặt khối giữ nguyên bản gốc: phát thẳng, không lọc, không vang
+function tap(freq, dur, type, vol, slide) {
+  try {
+    ac ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime;
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
     v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.001, t + dur);
     o.connect(v).connect(ac.destination); o.start(t); o.stop(t + dur);
   } catch (e) {}
 }
+
+// Mỗi giai điệu: [kiểu sóng, các nốt, khoảng cách giữa nốt, độ ngân]
+const TUNES = [
+  ['sine', [523, 659, 784, 1047], .08, .35],        // chuông trong
+  ['triangle', [587, 740, 880, 1175], .07, .25],    // đàn gỗ
+  ['sine', [1047, 880, 1319, 1568], .09, .4],       // hộp nhạc
+  ['triangle', [392, 523, 659, 784], .06, .22],     // bậc thang
+  ['sine', [659, 988, 831, 1319], .1, .3],          // giọt nước
+  ['sine', [440, 554, 659, 880], .05, .5]           // hợp âm ấm
+];
+let lastTune = -1;
 const sfx = {
-  place() { tone(320, 0, .12, 'sine', .45, 110); tone(900, 0, .04, 'square', .08); },
-  clear(n, clean) { [523, 659, 784, 1047, 1319, 1568].slice(0, clean ? 6 : n + 2).forEach((f, i) => tone(f, .08 + i * .07, .2)); },
+  place() { tap(320, .12, 'sine', .45, 110); tap(900, .04, 'square', .08); },
+  clear(n, clean, type) {
+    if (type === 'bomb') { tone(140, .03, .45, 'sine', .4, 40); tone(90, .05, .35, 'triangle', .2, 35); }
+    if (type === 'rainbow') [523, 587, 659, 784, 880, 1047, 1175, 1319].forEach((f, i) => tone(f, .05 + i * .05, .3, 'sine', .15));
+    if (type && !clean) return;
+    // Mỗi hàng bị phá phát một giai điệu, không trùng giai điệu liền trước
+    let at = .1;
+    if (n) tone(131, .08, .4, 'sine', .35, 65); // nhịp trầm cho đã tai
+    for (let line = 0; line < Math.max(1, Math.min(n, 4)); line++) {
+      let k;
+      do k = Math.random() * TUNES.length | 0; while (k === lastTune);
+      lastTune = k;
+      const [wave, notes, gap, dur] = TUNES[k];
+      notes.forEach((f, i) => { tone(f, at + i * gap, dur, wave, .18); tone(f / 2, at + i * gap, dur, 'sine', .08); });
+      at += notes.length * gap + .06;
+    }
+    if (clean) [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, at + i * .09, .5, 'sine', .15));
+  },
   over() { [440, 370, 294, 220].forEach((f, i) => tone(f, .35 + i * .18, .25, 'sine')); }
 };
 
@@ -312,10 +394,28 @@ const fits = (s, r, c) => SHAPES[s].every((row, y) => [...row].every((v, x) =>
 const canPlace = p => g.board.some((_, i) => fits(p.s, i / N | 0, i % N));
 const isOver = () => !g.pieces.some(p => p && canPlace(p));
 
+// Các ô trong vùng nổ 3x3 quanh ô k
+const blast = k => {
+  const r = k / N | 0, c = k % N, out = [];
+  for (let y = Math.max(0, r - 1); y <= Math.min(N - 1, r + 1); y++)
+    for (let x = Math.max(0, c - 1); x <= Math.min(N - 1, c + 1); x++) out.push(y * N + x);
+  return out;
+};
+
 // Phát 4 hình: xếp thử từng hình lên bản sao của bàn, nên luôn tồn tại ít nhất một cách đặt hết cả bộ
 function deal(board) {
   let sim = [...board];
-  const set = [0, 1, 2, 3].map(() => {
+  // Mỗi bộ mới: 20% có 1 khối bom, 5% có 1 khối cầu vồng
+  const special = [], at = rnd(4);
+  if (Math.random() < .2) special[at] = 'bomb';
+  if (Math.random() < .05) special[(at + 1 + rnd(3)) % 4] = 'rainbow';
+  const set = [0, 1, 2, 3].map(j => {
+    if (special[j]) {
+      const empty = sim.flatMap((v, k) => v === null ? [k] : []), k = empty[rnd(empty.length)];
+      if (special[j] === 'rainbow') sim.fill(null);
+      else blast(k).forEach(x => sim[x] = null);
+      return { s: 0, c: rnd(COLORS.length), type: special[j] };
+    }
     const options = [];
     SHAPES.forEach((shp, s) => {
       const spots = [];
@@ -373,6 +473,12 @@ function shape(p, cls, size) {
     const i = document.createElement('i');
     if (size) i.style.height = size + 'px';
     if (v === '1') { i.style.background = COLORS[p.c]; i.className = 'on'; }
+    if (p.type) {
+      i.style.background = p.type === 'bomb' ? '#2b2b35' : 'conic-gradient(#ff3b3b,#ff9500,#ffd60a,#34c759,#0a84ff,#af52de,#ff3b3b)';
+      i.textContent = p.type === 'bomb' ? '💣' : '';
+      i.style.cssText += `;display:grid;place-items:center;font-style:normal;line-height:1;font-size:${size ? size * .7 : 11}px`;
+      if (!size) i.style.cssText += ';width:18px;height:18px';
+    }
     box.append(i);
   }
   return box;
@@ -425,22 +531,34 @@ function place(i, r, c) {
     const row = [...Array(N)].map((_, b) => a * N + b), col = [...Array(N)].map((_, b) => b * N + a);
     for (const line of [row, col]) if (line.every(k => g.board[k] !== null)) { n++; line.forEach(k => clear.add(k)); }
   }
+  // Bom xoá vùng 3x3, cầu vồng xoá cả bàn; mỗi ô bị phá được 10 điểm
+  let extra = 0;
+  if (p.type) (p.type === 'rainbow' ? [...g.board.keys()] : blast(r * N + c)).forEach(k => {
+    if (g.board[k] === null) return;
+    if (!clear.has(k) && k !== r * N + c) extra += 10;
+    clear.add(k);
+  });
   const gone = [...clear].map(k => [k, COLORS[g.board[k]]]);
   clear.forEach(k => g.board[k] = null);
-  const clean = n > 0 && g.board.every(v => v === null);
+  const clean = clear.size > 0 && g.board.every(v => v === null);
   g.combo = n ? g.combo + 1 : 0;
   g.best = Math.max(g.best, g.combo);
   g.lines += n;
-  const bonus = n * n * 10 * Math.max(1, g.combo);
+  const bonus = n * n * 10 * Math.max(1, g.combo) + extra;
   g.score += bonus;
-  q('.sub').textContent = n ? `+${bonus}` + (g.combo > 1 ? `  Combo x${g.combo}` : '') : '';
+  q('.sub').textContent = bonus ? `+${bonus}` + (g.combo > 1 ? `  Combo x${g.combo}` : '') : '';
   g.pieces[i] = null;
-  if (g.pieces.every(x => !x)) g.pieces = deal(g.board);
+  const done = g.pieces.every(x => !x); // vừa xếp hết cả bộ hình
+  if (done || clean) g.pieces = deal(g.board); // xếp hết bộ hoặc dọn sạch bàn thì phát khối mới
   draw();
-  effects(placed, gone, n, bonus, clean);
+  const lucky = done && Math.random() < .2; // khoảng 2 trong 10 lần mới có Good job
+  effects(placed, gone, n, bonus, clean, lucky, p.type);
+  if (lucky || p.type === 'rainbow') rainbow();
+  if (lucky && !n && !p.type) sfx.clear(2);
+  milestone();
   sfx.place();
-  if (n) setTheme(theme + 1); // ghi điểm thưởng hoặc dọn sạch thì đổi màu
-  if (n) sfx.clear(n, clean);
+  if (n || clean) setTheme(theme + 1); // ghi điểm thưởng hoặc dọn sạch thì đổi màu
+  if (n || p.type) sfx.clear(n, clean, p.type);
   if (isOver()) sfx.over();
   push();
   if (!duel?.on) try { isOver() ? localStorage.removeItem(key()) : localStorage.setItem(key(), JSON.stringify(g)); } catch (e) {}
@@ -647,7 +765,7 @@ const allQuestions = () => [
 ];
 
 const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const nextWait = () => 60 + Math.random() * 61 | 0; // 1 đến 2 phút
+const nextWait = () => 120; // đúng 2 phút chơi là có câu hỏi
 let deck = [], wait = nextWait();
 setInterval(() => { // chỉ đếm khi đang thật sự chơi
   if (document.hidden || !g || duel?.on || isOver() || document.querySelector('.jb-quiz,.jb-curtain,.jb-drag')) return;
@@ -699,6 +817,7 @@ function ask() {
       buttons.find(x => x.textContent.slice(3) === right).classList.add('ok');
       g.score = Math.max(0, g.score + points); // điểm không xuống dưới 0
       q('.score').textContent = g.score;
+      milestone();
       try { localStorage.setItem(key(), JSON.stringify(g)); } catch (e) {}
       clearTimeout(timer);
       timer = setTimeout(save, 500);
