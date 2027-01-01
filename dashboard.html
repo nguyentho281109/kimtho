@@ -83,6 +83,10 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
 </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>.fi{width:20px;text-align:center;flex:none;font-size:15px}.fi.t{color:#23a55a}</style>
+<style>
+.jb-open{flex:none;white-space:nowrap;background:#3fa7ff;color:#000;font-weight:700;font-size:13px;text-decoration:none;border-radius:99px;padding:7px 14px}
+@media(max-width:700px){.jb-open{font-size:11px;padding:6px 9px}}
+</style>
 </head>
     <body>
         <aside>
@@ -97,6 +101,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
                 <a href="#reply">Trả lời tự động</a>
                 <a href="#shortcuts">Shortcuts</a>
             </nav>
+            <a class="jb-open" href="july-block.html" onclick="try{localStorage.setItem('july_name',this.closest('aside').querySelector('.an').textContent)}catch(e){}">July Block</a>
             <a class="back" data-ic="back" href="index.html#back" aria-label="Về trang chính">Trang chính</a>
         <button id="acb">Quản lý tài khoản</button><div class="me"><img id="me" alt=""><b class="an" style="margin-right:auto"></b><button id="dots" aria-label="Cài đặt">⋮</button></div>
 </aside>
@@ -1169,6 +1174,5 @@ $('#cfg').addEventListener('close', () => { const ui = saved && JSON.parse(saved
 </style>
 <script src="July-bot.js?v=3" charset="utf-8"></script>
 <script src="July-neya.js?v=4" charset="utf-8"></script>
-<script src="july-block.js?v=2" charset="utf-8"></script>
 </body>
 </html>
