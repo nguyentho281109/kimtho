@@ -89,6 +89,11 @@ button:focus-visible{outline:3px solid var(--ink)}
 .jb-curtain div{display:flex;gap:8px}
 .jb-curtain i{width:34px;height:34px;border-radius:8px;box-shadow:inset 0 -5px #0004,inset 0 4px #fff5}
 .jb-curtain b{font-size:40px;font-weight:800;color:#c2185b}
+.jb-neon{animation:jbNeon .9s linear infinite}
+@keyframes jbNeon{0%,100%{box-shadow:0 0 6px 2px #0ff;filter:hue-rotate(0deg)}50%{box-shadow:0 0 14px 5px #f0f;filter:hue-rotate(180deg)}}
+#jb.jb-noir .grid8,#jb.jb-noir .tray{filter:grayscale(1) contrast(1.2)}
+#jb.jb-noir .lobby,#jb.jb-noir .music,#jb.jb-noir .rank,#jb.jb-noir .vs{background:#ffffff14}
+#jb.jb-noir li.me{background:#ffffff26}
 .jb-make{width:min(380px,92vw);border:0;border-radius:20px;padding:20px;background:var(--cell);color:var(--ink)}
 .jb-make::backdrop{background:#2b1a3399}
 .jb-make h2{margin:0;font-size:20px}
@@ -162,6 +167,8 @@ const THEMES = [
 let theme = 0;
 function setTheme(i) {
   theme = i % THEMES.length;
+  dlg.classList.remove('jb-noir');
+  document.documentElement.style.removeProperty('--ink');
   ['--bg', '--board', '--cell', '--accent'].forEach((name, k) => document.documentElement.style.setProperty(name, THEMES[theme][k]));
 }
 
@@ -214,9 +221,52 @@ function rainbow() {
 }
 
 // Đạt 1000 điểm: nốt nhạc bay lên phía dưới bảng (mỗi ván một lần)
+// Mốc 1000: mọi khối nổ tung, dọn bàn rồi chuyển sang đen trắng
+function explode() {
+  const game = g;
+  const from = cells.map((el, i) => ({ r: el.getBoundingClientRect(), c: g.board[i] }));
+  g.board.fill(null);
+  draw();
+  setTimeout(() => {
+    if (g !== game) return;
+    dlg.classList.add('jb-noir');
+    ['--bg', '--board', '--cell', '--accent', '--ink'].forEach((v, k) => document.documentElement.style.setProperty(v, ['#050505', '#1c1c1c', '#363636', '#777777', '#f4f4f4'][k]));
+  }, 700);
+  word('1000!', 'Bùng nổ');
+  [880, 660, 440, 220, 110].forEach((f, i) => tone(f, i * .12, .6, 'sawtooth', .12, f / 2));
+  if (calm.matches) return;
+  rainbow();
+  from.forEach(({ r, c }, i) => {
+    const color = c === null ? `hsl(${i * 23 % 360} 100% 60%)` : COLORS[c];
+    const x = Math.random() * innerWidth - r.left, y = Math.random() * innerHeight - r.top;
+    const piece = bit(r.left, r.top, r.width, color);
+    piece.style.boxShadow = `0 0 18px ${color}`;
+    play(piece, [
+      { translate: '0 0', scale: 1, opacity: 1, filter: 'hue-rotate(0deg)' },
+      { translate: `${x}px ${y}px`, rotate: `${Math.random() * 720 - 360}deg`, scale: 1.3, opacity: 1, filter: 'hue-rotate(240deg)', offset: .6 },
+      { translate: `${x * 1.1}px ${y + 180}px`, rotate: '540deg', scale: 0, opacity: 0, filter: 'hue-rotate(360deg)' }
+    ], { duration: 2200, delay: i % 8 * 25, easing: 'cubic-bezier(.16,.8,.3,1)' });
+  });
+}
+// Khối neon: nhiễu glitch khắp màn hình
+function glitch() {
+  for (let i = 0; i < 14; i++) tone(100 + Math.random() * 1500, i * .06, .05, 'square', .08);
+  if (calm.matches) return;
+  q('.wrap').animate([0, 1, -1, .7, -.8, .4, 0].map(v => ({ translate: `${v * 18}px 0`, transform: `skewX(${v * 5}deg)`, filter: `hue-rotate(${v * 160}deg) saturate(${1 + Math.abs(v) * 2})` })),
+    { duration: 1000, easing: 'steps(18)' });
+  for (let i = 0; i < 26; i++) {
+    const bar = bit(0, Math.random() * innerHeight, 0, ['#00ffff', '#ff00cc', '#39ff14'][i % 3]);
+    bar.style.width = '100vw';
+    bar.style.height = 2 + Math.random() * 22 + 'px';
+    bar.style.mixBlendMode = 'difference';
+    play(bar, [0, 1, 2, 3, 4].map(k => ({ translate: `${k < 4 ? (Math.random() - .5) * 200 : 0}px 0`, opacity: k < 4 ? Math.random() * .8 : 0 })),
+      { duration: 600 + Math.random() * 500, easing: 'steps(8)' });
+  }
+}
 function milestone() {
   if (g.noted || g.score < 1000) return;
   g.noted = true;
+  explode();
   if (calm.matches) return;
   const r = tray.getBoundingClientRect(), colors = ['#ff3b3b', '#ff9500', '#e6a800', '#34c759', '#0a84ff', '#af52de'];
   for (let i = 0; i < 28; i++) {
@@ -235,7 +285,7 @@ function milestone() {
 
 function effects(placed, gone, lines, bonus, clean, done, type) {
   if (lines || done || type) {
-    const title = clean ? 'All Clear!' : type ? (type === 'bomb' ? 'Boom!' : 'Cầu vồng!') : done ? 'Good job!' : ['Good!', 'Great!', 'Excellent!', 'Unbelievable!'][Math.min(lines, 4) - 1];
+    const title = type === 'neon' ? 'GLITCH!' : clean ? 'All Clear!' : type ? (type === 'bomb' ? 'Boom!' : 'Cầu vồng!') : done ? 'Good job!' : ['Good!', 'Great!', 'Excellent!', 'Unbelievable!'][Math.min(lines, 4) - 1];
     word(title, bonus ? (g.combo > 1 ? `Combo x${g.combo}  ` : '') + `+${bonus}` : '');
   }
   if (calm.matches) return;
@@ -370,7 +420,7 @@ const sfx = {
   place() { tap(320, .12, 'sine', .45, 110); tap(900, .04, 'square', .08); },
   clear(n, clean, type) {
     if (type === 'bomb') { tone(140, .03, .45, 'sine', .4, 40); tone(90, .05, .35, 'triangle', .2, 35); }
-    if (type === 'rainbow') [523, 587, 659, 784, 880, 1047, 1175, 1319].forEach((f, i) => tone(f, .05 + i * .05, .3, 'sine', .15));
+    if (type === 'rainbow' || type === 'neon') [523, 587, 659, 784, 880, 1047, 1175, 1319].forEach((f, i) => tone(f, .05 + i * .05, .3, 'sine', .15));
     if (type && !clean) return;
     // Mỗi hàng bị phá phát một giai điệu, không trùng giai điệu liền trước
     let at = .1;
@@ -418,10 +468,10 @@ const canPlace = p => g.board.some((_, i) => fits(p.s, i / N | 0, i % N));
 const isOver = () => !g.pieces.some(p => p && canPlace(p));
 
 // Các ô trong vùng nổ 3x3 quanh ô k
-const blast = k => {
+const blast = (k, d = 1) => {
   const r = k / N | 0, c = k % N, out = [];
-  for (let y = Math.max(0, r - 1); y <= Math.min(N - 1, r + 1); y++)
-    for (let x = Math.max(0, c - 1); x <= Math.min(N - 1, c + 1); x++) out.push(y * N + x);
+  for (let y = Math.max(0, r - d); y <= Math.min(N - 1, r + d); y++)
+    for (let x = Math.max(0, c - d); x <= Math.min(N - 1, c + d); x++) out.push(y * N + x);
   return out;
 };
 
@@ -430,13 +480,13 @@ function deal(board, level = duel?.on ? duel.level : 'normal') {
   let sim = [...board];
   // Mỗi bộ mới: 20% có 1 khối bom, 5% có 1 khối cầu vồng
   const special = [], at = rnd(4);
-  if (Math.random() < ({ easy: .35, hard: .08 }[level] ?? .2)) special[at] = 'bomb';
-  if (Math.random() < ({ easy: .1, hard: 0 }[level] ?? .05)) special[(at + 1 + rnd(3)) % 4] = 'rainbow';
+  const r = { easy: [.2, .1, .04], hard: [.05, 0, 0] }[level] || [.1, .05, .02];
+  ['bomb', 'rainbow', 'neon'].forEach((t, i) => { if (Math.random() < r[i]) special[(at + i) % 4] = t; });
   const set = [0, 1, 2, 3].map(j => {
     if (special[j]) {
       const empty = sim.flatMap((v, k) => v === null ? [k] : []), k = empty[rnd(empty.length)];
-      if (special[j] === 'rainbow') sim.fill(null);
-      else blast(k).forEach(x => sim[x] = null);
+      if (special[j] === 'neon') sim.fill(null);
+      else blast(k, special[j] === 'rainbow' ? 2 : 1).forEach(x => sim[x] = null);
       return { s: 0, c: rnd(COLORS.length), type: special[j] };
     }
     const options = [];
@@ -502,6 +552,7 @@ function shape(p, cls, size) {
     if (p.type) {
       i.style.background = p.type === 'bomb' ? '#2b2b35' : 'conic-gradient(#ff3b3b,#ff9500,#ffd60a,#34c759,#0a84ff,#af52de,#ff3b3b)';
       i.textContent = p.type === 'bomb' ? '💣' : '';
+      if (p.type === 'neon') i.classList.add('jb-neon');
       i.style.cssText += `;display:grid;place-items:center;font-style:normal;line-height:1;font-size:${size ? size * .7 : 11}px`;
       if (!size) i.style.cssText += ';width:18px;height:18px';
     }
@@ -559,7 +610,7 @@ function place(i, r, c) {
   }
   // Bom xoá vùng 3x3, cầu vồng xoá cả bàn; mỗi ô bị phá được 10 điểm
   let extra = 0;
-  if (p.type) (p.type === 'rainbow' ? [...g.board.keys()] : blast(r * N + c)).forEach(k => {
+  if (p.type) (p.type === 'neon' ? [...g.board.keys()] : blast(r * N + c, p.type === 'rainbow' ? 2 : 1)).forEach(k => {
     if (g.board[k] === null) return;
     if (!clear.has(k) && k !== r * N + c) extra += 10;
     clear.add(k);
@@ -580,6 +631,7 @@ function place(i, r, c) {
   const lucky = done && Math.random() < .2; // khoảng 2 trong 10 lần mới có Good job
   effects(placed, gone, n, bonus, clean, lucky, p.type);
   if (lucky || p.type === 'rainbow') rainbow();
+  if (p.type === 'neon') glitch();
   if (lucky && !n && !p.type) sfx.clear(2);
   milestone();
   sfx.place();
