@@ -20,10 +20,10 @@ aside nav{min-width:0}
 #jb .grid8{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#0a1128;padding:5px;border-radius:12px;touch-action:none}
 #jb .c{aspect-ratio:1;border-radius:5px;background:#1b2752}
 #jb .c.on,.jb-drag i.on{box-shadow:inset 0 -4px #0004,inset 0 3px #fff5}
-#jb .tray{display:grid;grid-template-columns:repeat(3,1fr);height:120px;margin-top:12px}
+#jb .tray{display:grid;grid-template-columns:repeat(4,1fr);height:110px;margin-top:12px}
 #jb .slot{display:grid;place-content:center;touch-action:none;cursor:grab}
 #jb .mini,.jb-drag{display:grid;gap:2px}
-#jb .mini i{width:19px;height:19px;border-radius:4px}
+#jb .mini i{width:14px;height:14px;border-radius:4px}
 .jb-drag{position:fixed;pointer-events:none;z-index:9}.jb-drag i{border-radius:5px}
 #jb .top{width:min(340px,100%)}
 #jb li{display:flex;gap:10px;padding:8px 10px;border-radius:8px}
@@ -64,16 +64,39 @@ audio.onerror = () => { if (dlg.open && ++fails < TRACKS.length * 2) music(); };
 
 // ---- Trạng thái ván chơi ----
 let g, user = null, timer, queue = Promise.resolve();
-const key = () => 'july_block_' + (user?.id || 'guest');
+const key = () => 'july_block4_' + (user?.id || 'guest');
 const rnd = n => Math.random() * n | 0;
-const piece = () => ({ s: rnd(SHAPES.length), c: rnd(COLORS.length) });
 const fits = (s, r, c) => SHAPES[s].every((row, y) => [...row].every((v, x) =>
   v === '0' || (r + y >= 0 && c + x >= 0 && r + y < N && c + x < N && g.board[(r + y) * N + c + x] === null)));
 const canPlace = p => g.board.some((_, i) => fits(p.s, i / N | 0, i % N));
 const isOver = () => !g.pieces.some(p => p && canPlace(p));
 
+// Phát 4 hình: xếp thử từng hình lên bản sao của bàn, nên luôn tồn tại ít nhất một cách đặt hết cả bộ
+function deal(board) {
+  let sim = [...board];
+  const set = [0, 1, 2, 3].map(() => {
+    const options = [];
+    SHAPES.forEach((shp, s) => {
+      const spots = [];
+      for (let r = 0; r <= N - shp.length; r++) for (let c = 0; c <= N - shp[0].length; c++)
+        if (shp.every((row, y) => [...row].every((v, x) => v === '0' || sim[(r + y) * N + c + x] === null))) spots.push([r, c]);
+      if (spots.length) options.push({ s, spots });
+    });
+    const { s, spots } = options[rnd(options.length)], [r, c] = spots[rnd(spots.length)];
+    SHAPES[s].forEach((row, y) => [...row].forEach((v, x) => { if (v === '1') sim[(r + y) * N + c + x] = 0; }));
+    const full = new Set();
+    for (let a = 0; a < N; a++) {
+      const row = [...Array(N)].map((_, b) => a * N + b), col = [...Array(N)].map((_, b) => b * N + a);
+      for (const line of [row, col]) if (line.every(k => sim[k] !== null)) line.forEach(k => full.add(k));
+    }
+    full.forEach(k => sim[k] = null);
+    return { s, c: rnd(COLORS.length) };
+  });
+  return set.sort(() => Math.random() - .5);
+}
+
 function newGame() {
-  g = { id: crypto.randomUUID(), board: Array(64).fill(null), pieces: [piece(), piece(), piece()], score: 0, lines: 0, combo: 0, best: 0, start: Date.now() };
+  g = { id: crypto.randomUUID(), board: Array(64).fill(null), pieces: deal(Array(64).fill(null)), score: 0, lines: 0, combo: 0, best: 0, start: Date.now() };
   q('.sub').textContent = '';
   draw();
 }
@@ -165,7 +188,7 @@ function place(i, r, c) {
   g.score += bonus;
   q('.sub').textContent = n ? `+${bonus}` + (g.combo > 1 ? `  Combo x${g.combo}` : '') : '';
   g.pieces[i] = null;
-  if (g.pieces.every(x => !x)) g.pieces = [piece(), piece(), piece()];
+  if (g.pieces.every(x => !x)) g.pieces = deal(g.board);
   draw();
   try { isOver() ? localStorage.removeItem(key()) : localStorage.setItem(key(), JSON.stringify(g)); } catch (e) {}
   clearTimeout(timer);
