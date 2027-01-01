@@ -87,7 +87,30 @@ button:focus-visible{outline:3px solid var(--ink)}
 .jb-curtain{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:#ffd6e5}
 .jb-curtain div{display:flex;gap:8px}
 .jb-curtain i{width:34px;height:34px;border-radius:8px;box-shadow:inset 0 -5px #0004,inset 0 4px #fff5}
-.jb-curtain b{font-size:40px;font-weight:800;color:#c2185b}`;
+.jb-curtain b{font-size:40px;font-weight:800;color:#c2185b}
+/* ---- Bố cục mới: mỗi chức năng một khung riêng ---- */
+#jb .wrap{max-width:1080px;display:grid;gap:16px;align-items:start;justify-content:center;grid-template-columns:260px minmax(0,420px) 300px;grid-template-rows:auto 1fr;grid-template-areas:"lobby play rank" "music play rank"}
+#jb .top{display:contents}
+#jb .play{grid-area:play;justify-self:center;width:min(420px,100%,58dvh + 40px)}
+#jb .lobby,#jb .music,#jb .rank,#jb .vs{min-width:0;margin:0;padding:14px;border-radius:16px;background:#ffffff73}
+#jb .lobby{grid-area:lobby}#jb .music{grid-area:music}#jb .rank{grid-area:rank}
+#jb .vs{grid-area:1/1/3/2}
+#jb .top h2{margin:0 0 10px;font-size:18px}
+#jb .lobby h2{margin-top:14px}
+#jb .lobby>button,#jb .music button{width:100%}
+#jb .lobby .msg,#jb .rank .state{margin:6px 0 0}
+#jb .lobby .msg:empty,#jb .rank .state:empty{display:none}
+#jb .music p{margin:10px 0 0}
+#jb .rank ol{margin:0}
+@media(max-width:1059px){
+#jb .wrap{max-width:760px;grid-template-columns:minmax(0,420px) minmax(0,300px);grid-template-rows:auto auto 1fr;grid-template-areas:"play lobby" "play rank" "play music"}
+#jb .vs{grid-area:1/2/4/3}
+}
+@media(max-width:719px){
+#jb .wrap{grid-template-columns:minmax(0,420px);grid-template-rows:none;grid-template-areas:"play" "lobby" "rank" "music"}
+#jb .vs{grid-area:auto;order:-1}
+#jb.duel .wrap{grid-template-areas:none}#jb.duel .play{grid-area:auto}
+}`;
 document.head.append(css);
 
 const dlg = document.createElement('main');
@@ -97,7 +120,7 @@ dlg.innerHTML = `<div class="wrap"><div class="play">
 <div class="bar"><button data-a="close">Thoát</button><b class="who"></b><button data-a="mute">Tắt nhạc</button></div>
 <p class="score">0</p><div class="sub" role="status"></div><div class="grid8"></div><div class="tray"></div>
 <div class="over" hidden><b>Hết chỗ đặt rồi!</b><button data-a="new">Chơi ván mới</button><div class="time"><i></i></div><button data-a="close">Thoát</button></div></div>
-<div class="top"><div class="lobby"><button data-a="invite">Tạo lời mời thách đấu</button><p class="msg" role="status"></p><h2>Phòng đang chờ</h2><div class="invites">Chưa có ai mời. Bấm nút trên để tạo phòng.</div></div><div class="vs"><div class="vsbar"><div><span>Bạn</span><b class="mine">0</b></div><b class="clock">5:00</b><div><span class="foename"></span><b class="theirs">0</b></div></div><img class="foepic" alt=""><div class="foe"></div><button data-a="give">Đầu hàng</button></div><div class="yt"><div id="ytp"></div></div><p><button data-a="next">Đổi bài ngẫu nhiên</button></p><h2>Bảng xếp hạng</h2><div class="state"></div><ol></ol></div></div>`;
+<div class="top"><div class="lobby"><button data-a="invite">Tạo lời mời thách đấu</button><p class="msg" role="status"></p><h2>Phòng đang chờ</h2><div class="invites">Chưa có ai mời. Bấm nút trên để tạo phòng.</div></div><div class="vs"><div class="vsbar"><div><span>Bạn</span><b class="mine">0</b></div><b class="clock">5:00</b><div><span class="foename"></span><b class="theirs">0</b></div></div><img class="foepic" alt=""><div class="foe"></div><button data-a="give">Đầu hàng</button></div><div class="music"><div class="yt"><div id="ytp"></div></div><p><button data-a="next">Đổi bài ngẫu nhiên</button></p></div><div class="rank"><h2>Bảng xếp hạng</h2><div class="state"></div><ol></ol></div></div></div>`;
 document.body.append(dlg);
 const q = s => dlg.querySelector(s);
 const grid = q('.grid8'), tray = q('.tray');
@@ -216,7 +239,7 @@ function intro() {
     { scale: 0, rotate: '-45deg', opacity: 0 }, { scale: 1.18, opacity: 1, offset: .7 }, { scale: 1, rotate: '0deg', opacity: 1 }
   ], { duration: 500, delay: 1550 + (i % N + (i / N | 0)) * 70, fill: 'backwards' }));
   rise(tray, 2600);
-  rise(q('.top'), 2800);
+  dlg.querySelectorAll('.top>*').forEach(el => rise(el, 2800));
 }
 
 // ---- Nhạc YouTube ----
