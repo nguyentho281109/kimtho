@@ -59,6 +59,17 @@ button:focus-visible{outline:3px solid var(--ink)}
 .jb-fx{position:fixed;pointer-events:none;z-index:8;border-radius:5px}
 .jb-word{position:fixed;pointer-events:none;z-index:10;translate:-50% -50%;text-align:center;white-space:nowrap;font-weight:800;font-size:clamp(34px,11vw,56px);color:#ffd35c;paint-order:stroke fill;-webkit-text-stroke:6px #7a2d00;text-shadow:0 6px 0 #7a2d00,0 0 26px #ffb020}
 .jb-word small{display:block;font-size:.5em;color:#fff}
+.jb-quiz{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:16px;overflow:auto;background:#060a2aeb;color:#fff;text-align:center}
+.jb-quiz>div{width:min(620px,100%)}
+.jb-quiz h2{color:#ffd35c;font-size:19px}
+.jb-quiz p{font-size:21px;font-weight:700;padding:22px;border:2px solid #ffd35c;border-radius:40px;background:#101a5a}
+.jb-quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.jb-quiz .opts{grid-template-columns:1fr}}
+#jb .jb-quiz button{background:#101a5a;border:2px solid #7c8cff;padding:14px 18px;text-align:left;font-size:16px}
+#jb .jb-quiz button.pick{background:#b45f06;border-color:#ffd35c}
+#jb .jb-quiz button.ok{background:#15803d;border-color:#86efac;animation:jbPulse .35s 4 alternate}
+#jb .jb-quiz button.no{background:#b91c1c;border-color:#fca5a5}
+.jb-quiz b{display:block;min-height:28px;margin-top:16px;font-size:18px}
 .jb-curtain{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:#ffd6e5}
 .jb-curtain div{display:flex;gap:8px}
 .jb-curtain i{width:34px;height:34px;border-radius:8px;box-shadow:inset 0 -5px #0004,inset 0 4px #fff5}
@@ -510,6 +521,86 @@ document.addEventListener('visibilitychange', () => {
     save();
   } else if (resume) yt.playVideo();
 });
+// ---- Đố vui về Việt Nam: câu hỏi | đáp án đúng | 3 đáp án sai ----
+const QUIZ = `Thủ đô của Việt Nam là?|Hà Nội|Huế|Đà Nẵng|Cần Thơ
+Đỉnh núi cao nhất Việt Nam là?|Fansipan|Bạch Mã|Bà Đen|Langbiang
+Loài hoa nào thường được xem là quốc hoa của Việt Nam?|Hoa sen|Hoa mai|Hoa đào|Hoa cúc
+Bác Hồ đọc Tuyên ngôn Độc lập vào ngày nào?|2/9/1945|30/4/1975|19/8/1945|7/5/1954
+Tuyên ngôn Độc lập năm 1945 được đọc tại quảng trường nào?|Ba Đình|Lâm Viên|Đông Kinh Nghĩa Thục|Ngọ Môn
+Ai là tác giả Truyện Kiều?|Nguyễn Du|Nguyễn Trãi|Hồ Xuân Hương|Nguyễn Khuyến
+Chiến thắng Điện Biên Phủ diễn ra vào năm nào?|1954|1945|1968|1975
+Vịnh Hạ Long thuộc tỉnh nào?|Quảng Ninh|Thanh Hóa|Nghệ An|Khánh Hòa
+Ai đánh tan quân Nam Hán trên sông Bạch Đằng năm 938?|Ngô Quyền|Lê Hoàn|Đinh Bộ Lĩnh|Lý Thường Kiệt
+Vị vua nào dời đô từ Hoa Lư ra Thăng Long?|Lý Thái Tổ|Lê Thái Tổ|Trần Thái Tông|Đinh Tiên Hoàng
+Ai là tác giả bài Tiến quân ca?|Văn Cao|Trịnh Công Sơn|Phạm Tuyên|Đỗ Nhuận
+Nhạc cụ truyền thống nào chỉ có một dây?|Đàn bầu|Đàn tranh|Đàn nguyệt|Đàn tỳ bà
+Loại bánh Tết hình vuông gói bằng lá dong là?|Bánh chưng|Bánh tét|Bánh giầy|Bánh ít
+Công trình nào là biểu tượng của phố cổ Hội An?|Chùa Cầu|Chùa Một Cột|Tháp Rùa|Cầu Tràng Tiền
+Kinh đô của triều Nguyễn đặt ở đâu?|Huế|Hà Nội|Hoa Lư|Thanh Hóa
+Con vật nào được ví là “đầu cơ nghiệp” của nhà nông?|Con trâu|Con lợn|Con ngựa|Con gà
+Vua Quang Trung đại phá quân Thanh vào năm nào?|1789|1771|1802|1858
+Thành phố nào được gọi là “thành phố ngàn hoa”?|Đà Lạt|Sa Đéc|Hải Phòng|Vũng Tàu
+Đảo lớn nhất Việt Nam là?|Phú Quốc|Cát Bà|Côn Đảo|Lý Sơn
+Dòng sông nào chảy qua thành phố Huế?|Sông Hương|Sông Hàn|Sông Hồng|Sông Lam
+Trường được xem là đại học đầu tiên của Việt Nam?|Quốc Tử Giám|Quốc học Huế|Đại học Đông Dương|Trường Bưởi
+Đơn vị tiền tệ của Việt Nam là?|Đồng|Xu|Quan|Lượng`.split('\n').map(line => line.split('|'));
+
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const nextWait = () => 60 + Math.random() * 61 | 0; // 1 đến 2 phút
+let deck = [], wait = nextWait();
+setInterval(() => { // chỉ đếm khi đang thật sự chơi
+  if (document.hidden || !g || isOver() || document.querySelector('.jb-quiz,.jb-curtain,.jb-drag')) return;
+  if (--wait <= 0) ask();
+}, 1000);
+
+function ask() {
+  if (!deck.length) deck = mix([...QUIZ]);
+  const [text, right, ...wrong] = deck.pop();
+  const box = dlg.appendChild(document.createElement('div'));
+  box.className = 'jb-quiz';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'Câu hỏi đố vui');
+  box.innerHTML = '<div><h2>Đố vui Việt Nam: đúng được 100 điểm</h2><p></p><div class="opts"></div><b role="status"></b></div>';
+  box.querySelector('p').textContent = text;
+  const buttons = mix([right, ...wrong]).map((answer, i) => {
+    const b = Object.assign(document.createElement('button'), { textContent: `${'ABCD'[i]}. ${answer}` });
+    b.onclick = () => {
+      buttons.forEach(x => x.disabled = true);
+      b.classList.add('pick');
+      tone(440, 0, .3);
+      setTimeout(() => {
+        const good = answer === right;
+        buttons.find(x => x.textContent.slice(3) === right).classList.add('ok');
+        if (good) {
+          g.score += 100;
+          q('.score').textContent = g.score;
+          setTheme(theme + 1);
+          try { localStorage.setItem(key(), JSON.stringify(g)); } catch (e) {}
+          clearTimeout(timer);
+          timer = setTimeout(save, 500);
+          sfx.clear(4);
+        } else { b.classList.add('no'); sfx.over(); }
+        box.querySelector('b').textContent = good ? 'Chính xác! +100 điểm' : `Chưa đúng. Đáp án là ${right}.`;
+        setTimeout(async () => {
+          await box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished;
+          box.remove();
+          wait = nextWait();
+        }, 2000);
+      }, 1100);
+    };
+    return b;
+  });
+  box.querySelector('.opts').append(...buttons);
+  tone(262, 0, .25); tone(392, .18, .35);
+  if (calm.matches) return;
+  const move = (el, from, delay) => el.animate([{ opacity: 0, translate: from }, { opacity: 1, translate: '0 0' }],
+    { duration: 650, delay, easing: smooth, fill: 'backwards' });
+  box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+  move(box.querySelector('h2'), '0 -30px', 150);
+  move(box.querySelector('p'), '0 -50px', 300);
+  buttons.forEach((b, i) => move(b, i % 2 ? '80px 0' : '-80px 0', 650 + i * 160));
+}
+
 dlg.onclick = async e => {
   const a = e.target.dataset.a;
   if (a === 'close') {
